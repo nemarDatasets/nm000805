@@ -1,0 +1,73 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Buccino, Alessio": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.1619640",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1371/journal.pone.0146610",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000805",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000805",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "nirs"
+  ],
+  "resource_type_specific": "fNIRS Dataset",
+  "sizes": [
+    "66.79 MB (9 files)"
+  ],
+  "formats": [
+    ".json",
+    ".snirf",
+    ".tsv"
+  ],
+  "description": "This dataset contains hybrid EEG and fNIRS recordings from eight participants performing motor execution tasks (right arm, left arm, right hand, left hand) alongside rest periods, in the context of sensorimotor rhythm brain-computer interface research. This copy provides the continuous-wave fNIRS recordings converted to BIDS-NIRS (SNIRF), with 34 channels at two wavelengths and event markers for the cued tasks. The EEG data are not converted and remain available from the original release.",
+  "methods_description": "fNIRS was acquired with a NIRx NIRScout system using 12 sources and 12 detectors combined in 34 channels, at 760 and 850 nm and a sampling frequency of 10.42 Hz. Participants performed cued motor execution trials of the right arm, left arm, right hand and left hand, organized in 5 blocks of 20 trials each with rest cues. The raw signal tables were converted to SNIRF without filtering or resampling.",
+  "keywords": [
+    {
+      "term": "fNIRS"
+    },
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "brain-computer interface"
+    },
+    {
+      "term": "motor execution"
+    },
+    {
+      "term": "sensorimotor rhythm"
+    },
+    {
+      "term": "hybrid BCI"
+    },
+    {
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
+    }
+  ],
+  "source_hash": "4a716289f289a4cdaf4d5eae34ec9498de9a04fd34b8b9639f5b129a97fa5824"
+}
