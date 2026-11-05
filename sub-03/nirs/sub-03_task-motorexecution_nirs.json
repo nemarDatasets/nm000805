@@ -1,0 +1,11 @@
+{
+  "TaskName": "motorexecution",
+  "SamplingFrequency": 10.42,
+  "NIRSChannelCount": 68,
+  "NIRSSourceOptodeCount": 34,
+  "NIRSDetectorOptodeCount": 34,
+  "RecordingDuration": 1491.07,
+  "RecordingType": "continuous",
+  "Manufacturer": "NIRx",
+  "ManufacturersModelName": "NIRScout"
+}
