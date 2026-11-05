@@ -1,4 +1,4 @@
-# EEG-fNIRShybrid SMR BCI data S1-S8
+# Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)
 
 Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
 
@@ -55,3 +55,10 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 - 34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes.
 - EEG (data{1}) not converted; signal unit not stated -> n/a.
 
+## Source data, code and quality checks (version 1.0.1)
+
+- sourcedata/figshare_1619640/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
+- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
+- sourcedata/paper/10.1371_journal.pone.0146610.pdf: open-access PDF of the paper (CC-BY).

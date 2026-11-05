@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8",
+  "Name": "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",

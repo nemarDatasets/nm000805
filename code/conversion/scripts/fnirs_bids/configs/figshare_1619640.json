@@ -1,0 +1,45 @@
+{
+ "reader": "arrays",
+ "include_regex": "EEG-fNIRS hybrid SMR BCI data S1-S8/S\\d+\\.mat$",
+ "subject_regex": "/S(\\d+)\\.mat$",
+ "task": "motorexecution",
+ "arrays": {
+  "container": "mat",
+  "signals": [
+   {
+    "var": "data[1][4]",
+    "kind": "raw:760"
+   },
+   {
+    "var": "data[1][5]",
+    "kind": "raw:850"
+   }
+  ],
+  "time_var": "data[1][3]",
+  "labels_var": "data[1][2]",
+  "events": [
+   {
+    "var": "data[2]",
+    "mode": "onset_code"
+   }
+  ]
+ },
+ "trial_type_map": {
+  "10": "block_start",
+  "1": "rest",
+  "3": "right_arm",
+  "4": "left_arm",
+  "7": "right_hand",
+  "8": "left_hand"
+ },
+ "table_note": "MATLAB cell per subject (S<k>.mat): DataOrganization.txt \"data{2,1} = nirs; ... nirs{1,1} = Fsnirs; nirs{2,1} = nnirschan; nirs{3,1} = nirslabels; nirs{4,1} = ttnirs; %% Raw signals (Time points x Nchannels) wavelength 1 NIRS nirs{5,1} = wl1; %% Raw signals (Time points x Nchannels) wavelength 2 NIRS nirs{6,1} = wl2;\"; events data{3,1} = evt: \"1st column: time of the events (starting from 0 and synchronzed with EEG and NIRS signals) 2nd column: code of the events: 10 -> starting block event (5 blocks of 20 trials each) 1 -> REST cue 3 -> RIGHT ARM 4 -> LEFT ARM 7 -> RIGHT HAND 8 -> LEFT HAND\". Paper (PLoS One 2016, PMC4701662): \"NIRScout 8-16, NIRx ... 12 sources and 12 detectors combined in 34 channels\", \"the sampling frequency was fnirs = 10.42 Hz, and the wavelength used were 760 nm and 850 nm\".",
+ "sidecar_meta": {
+  "ManufacturerName": "NIRx",
+  "Model": "NIRScout"
+ },
+ "known_gaps": [
+  "wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm)",
+  "34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes",
+  "EEG (data{1}) not converted; signal unit not stated -> n/a"
+ ]
+}

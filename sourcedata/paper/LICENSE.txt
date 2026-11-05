@@ -1,0 +1,9 @@
+Paper: Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks
+DOI: https://doi.org/10.1371/journal.pone.0146610
+Journal / year: PLoS ONE 2016
+File: 10.1371_journal.pone.0146610.pdf (sha256 6967b819d5f2ba19b755e2521fc7c7decc1dacdd382ba13781196bf7ed381c2c, 5446215 bytes)
+Downloaded from: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable (final URL https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable)
+Version: publishedVersion
+Licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
+Source of the licence statement: OpenAlex work https://openalex.org/W2231596722 location https://doi.org/10.1371/journal.pone.0146610 field "license" = 'cc-by'; retrieved 2026-11-05T11:17:04Z.
+The PDF is included unchanged. Please cite the paper; the licence terms above apply to this file.
