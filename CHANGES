@@ -1,3 +1,7 @@
+1.0.5
+  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
+  - sourcedata/figshare_1619641/ added through the enrichment original-file path: S9-S15 ZIP (189,852,513 bytes), CC BY 4.0, repository md5 verified, pipeline screen plus interim birth-date/person-name column and member-naming check (0 direct-identifier hits, COMPLETE coverage). The EEG added by modal1108 is preserved.
+
 1.0.4
   - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
   - sourcedata/subject_map.tsv: 7 new source-code -> BIDS-label rows added (8 -> 15); every existing mapping unchanged.

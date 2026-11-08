@@ -1,0 +1,365 @@
+{
+ "files": [
+  {
+   "path": "sub-01/eeg/sub-01_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-01/eeg/sub-01_task-motorexecution_events.tsv",
+   "sha256": "a9f9f053d0301065b2e97c438244c6abd0fa08ed7929f079049fe68add2dfba3"
+  },
+  {
+   "path": "sub-01/nirs/sub-01_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-01/nirs/sub-01_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-01/nirs/sub-01_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-01/nirs/sub-01_task-motorexecution_events.tsv",
+   "sha256": "d05ea8407f3c5387884ea4493b4de66688714887d7ab2b3829f531837bca371d"
+  },
+  {
+   "path": "sub-02/eeg/sub-02_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-02/eeg/sub-02_task-motorexecution_events.tsv",
+   "sha256": "bf02eca62f503f5920ecc1730c362e097a6e198fdee90caa5757bcb6a6db1332"
+  },
+  {
+   "path": "sub-02/nirs/sub-02_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-02/nirs/sub-02_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-02/nirs/sub-02_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-02/nirs/sub-02_task-motorexecution_events.tsv",
+   "sha256": "bf5047653c308aded55b30b54baa586d7acbe8502da5be638760638dc3d921f2"
+  },
+  {
+   "path": "sub-03/eeg/sub-03_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-03/eeg/sub-03_task-motorexecution_events.tsv",
+   "sha256": "fd6f844dd8b90727a0b8a22e1bd528604ce4d34cd468c7c756276b1430743897"
+  },
+  {
+   "path": "sub-03/nirs/sub-03_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-03/nirs/sub-03_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-03/nirs/sub-03_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-03/nirs/sub-03_task-motorexecution_events.tsv",
+   "sha256": "4c3cf3c386471a95d016e7ed5a68eda584782884b341f66c804e3a676ce83667"
+  },
+  {
+   "path": "sub-04/eeg/sub-04_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-04/eeg/sub-04_task-motorexecution_events.tsv",
+   "sha256": "514b7dc2f104e1f2b7179f1aa3486a90d0d3379f942ffb287aace23cac402cda"
+  },
+  {
+   "path": "sub-04/nirs/sub-04_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-04/nirs/sub-04_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-04/nirs/sub-04_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-04/nirs/sub-04_task-motorexecution_events.tsv",
+   "sha256": "5de1dbdca5860c6fd57872073e320239122137c07c22073b1d51c2f93d3008a7"
+  },
+  {
+   "path": "sub-05/eeg/sub-05_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-05/eeg/sub-05_task-motorexecution_events.tsv",
+   "sha256": "8056b25da3f48f8cc1290117f98f2c6615532b02b72f005fa1681d0f3ee416ec"
+  },
+  {
+   "path": "sub-05/nirs/sub-05_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-05/nirs/sub-05_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-05/nirs/sub-05_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-05/nirs/sub-05_task-motorexecution_events.tsv",
+   "sha256": "1627d8e57db6f4f731542af64f0fce34c96a7712f7b28e78c4790567fd3de11e"
+  },
+  {
+   "path": "sub-06/eeg/sub-06_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-06/eeg/sub-06_task-motorexecution_events.tsv",
+   "sha256": "d5c564907053e0e541502bcf5c1eb47216896d3bdb23c09778cd100a466c008d"
+  },
+  {
+   "path": "sub-06/nirs/sub-06_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-06/nirs/sub-06_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-06/nirs/sub-06_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-06/nirs/sub-06_task-motorexecution_events.tsv",
+   "sha256": "480caea1227409321cb0bb9c7f84773c27fd280a06036dd2511e2b7beb746598"
+  },
+  {
+   "path": "sub-07/eeg/sub-07_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-07/eeg/sub-07_task-motorexecution_events.tsv",
+   "sha256": "97bc0ad15d39e29174b29e106acfc22cc7e9161c85c0f39056a36cf8ced6d5d9"
+  },
+  {
+   "path": "sub-07/nirs/sub-07_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-07/nirs/sub-07_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-07/nirs/sub-07_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-07/nirs/sub-07_task-motorexecution_events.tsv",
+   "sha256": "61c97ab3cc0d428be8bf009ece1f1513af338eb2a73f4e743a8cafbe5b84d89b"
+  },
+  {
+   "path": "sub-08/eeg/sub-08_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-08/eeg/sub-08_task-motorexecution_events.tsv",
+   "sha256": "1f19afea06f3d63d1c018621e91ae823641d29dbb25440652cd5a1c113699fea"
+  },
+  {
+   "path": "sub-08/nirs/sub-08_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-08/nirs/sub-08_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-08/nirs/sub-08_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-08/nirs/sub-08_task-motorexecution_events.tsv",
+   "sha256": "7ed9065838b9fae02953f280ba586a91a842bc09b11e6a6aa0ca6105e54c1a1f"
+  },
+  {
+   "path": "sub-09/eeg/sub-09_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-09/eeg/sub-09_task-motorexecution_events.tsv",
+   "sha256": "186fe65f4e857830d9dab2794bdf2603cdc10f91864933eb48c6b23dd8b725a5"
+  },
+  {
+   "path": "sub-09/nirs/sub-09_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-09/nirs/sub-09_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-09/nirs/sub-09_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-09/nirs/sub-09_task-motorexecution_events.tsv",
+   "sha256": "8e1e258eed6021b222abc06e9b9fb8ccdfe1e208566ae014cff273ffeaa2c228"
+  },
+  {
+   "path": "sub-10/eeg/sub-10_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-10/eeg/sub-10_task-motorexecution_events.tsv",
+   "sha256": "6faa42b9c04606138cd30a1b00bd384080e6b184c4b1a70e43fe1c509f188909"
+  },
+  {
+   "path": "sub-10/nirs/sub-10_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-10/nirs/sub-10_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-10/nirs/sub-10_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-10/nirs/sub-10_task-motorexecution_events.tsv",
+   "sha256": "ab97d3c3fa1842883c227ac495ad957fa1f6d3aad1a631dc988704a0b000dbda"
+  },
+  {
+   "path": "sub-11/eeg/sub-11_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-11/eeg/sub-11_task-motorexecution_events.tsv",
+   "sha256": "90bf692a2faa2032487700f86ec6b1b5ce983eb9c2c6496c57cbc8fdc0ca2628"
+  },
+  {
+   "path": "sub-11/nirs/sub-11_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-11/nirs/sub-11_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-11/nirs/sub-11_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-11/nirs/sub-11_task-motorexecution_events.tsv",
+   "sha256": "2ab096bb2b0e292e96586abdef01b6b4869a4d53292d739126dee48cc737746b"
+  },
+  {
+   "path": "sub-12/eeg/sub-12_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-12/eeg/sub-12_task-motorexecution_events.tsv",
+   "sha256": "92190190ce3926e2ce51ec57db744c0d7982129cb114f8e449da36d9bd5c070d"
+  },
+  {
+   "path": "sub-12/nirs/sub-12_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-12/nirs/sub-12_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-12/nirs/sub-12_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-12/nirs/sub-12_task-motorexecution_events.tsv",
+   "sha256": "37b997194ad99591241b2ef20d05157a3ef08506a823b1d1dce0d34c2b103aa0"
+  },
+  {
+   "path": "sub-13/eeg/sub-13_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-13/eeg/sub-13_task-motorexecution_events.tsv",
+   "sha256": "fb680bf1c050bde4bb00a0b629ffdd1ce6dde1a3c0bdeac0f80adae290725b73"
+  },
+  {
+   "path": "sub-13/nirs/sub-13_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-13/nirs/sub-13_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-13/nirs/sub-13_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-13/nirs/sub-13_task-motorexecution_events.tsv",
+   "sha256": "24a83b619f6a51a07f73364b196ab32280e62ddee5d63888dc14b8b6571ce471"
+  },
+  {
+   "path": "sub-14/eeg/sub-14_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-14/eeg/sub-14_task-motorexecution_events.tsv",
+   "sha256": "7daeb3ab3e30fdbea6f40d0bceac8ae8f39759adac56ec542687ece0cc9e5777"
+  },
+  {
+   "path": "sub-14/nirs/sub-14_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-14/nirs/sub-14_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-14/nirs/sub-14_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-14/nirs/sub-14_task-motorexecution_events.tsv",
+   "sha256": "7f0c23d3dc6882e1c5200ff435fa73d2f695880a9a1eb28bd9d7d6573a6666f9"
+  },
+  {
+   "path": "sub-15/eeg/sub-15_task-motorexecution_channels.tsv",
+   "sha256": "9b045b6f120be068c8209e401dcdda2911e2451efe12bf631a0d6b71fedc695b"
+  },
+  {
+   "path": "sub-15/eeg/sub-15_task-motorexecution_events.tsv",
+   "sha256": "9c4fd502a8d4727458731d5904b37dd60ec263ee106160925c991c172d2b46a5"
+  },
+  {
+   "path": "sub-15/nirs/sub-15_coordsystem.json",
+   "sha256": "204f932b84abab5b15076235d0b542f43326521377dd51a52f779d9fc85d0d35"
+  },
+  {
+   "path": "sub-15/nirs/sub-15_optodes.tsv",
+   "sha256": "22abf9e880ed550f7da39dd9ebcb5ad8dc4fee911fd9b137176dd6f823157348"
+  },
+  {
+   "path": "sub-15/nirs/sub-15_task-motorexecution_channels.tsv",
+   "sha256": "c345e099578b2e002f15f39fcea9127127f72f33554aef5bd8f4af19d971adbd"
+  },
+  {
+   "path": "sub-15/nirs/sub-15_task-motorexecution_events.tsv",
+   "sha256": "9c0ab7b9d9baf7dcfad08ef93f7bc2f8161156609ef05bc515c0d04392c8f28f"
+  }
+ ],
+ "note": "Every listed table must be re-derived from the source and match before any post-conversion curation overlay."
+}

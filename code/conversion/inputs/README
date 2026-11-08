@@ -1,0 +1,2 @@
+Conversion inputs are kept under sourcedata/conversion_inputs/ because they hold original source paths/codes.
+run.sh reads them from that location. No source-code -> BIDS-label map is in code/.

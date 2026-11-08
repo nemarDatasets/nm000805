@@ -23,6 +23,10 @@ for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--comm
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+a.out=os.path.abspath(a.out);a.work=os.path.abspath(a.work)
+for dest in (a.out,a.work):
+    if os.path.commonpath([os.path.realpath(dest),os.path.realpath(ROOT)]) in (os.path.realpath(dest),os.path.realpath(ROOT)):
+        raise ValueError('output/work must not overlap the input deposit')
 sys.path.insert(0, os.path.join(HERE, 'scripts'))
 from fnirs_bids import convert as C
 plan = json.load(open(os.path.join(a.inputs, 'plan_row.json')))
@@ -116,8 +120,21 @@ if a.id == 'figshare_1619640' and os.path.isdir(os.path.join(ROOT, 'code', 'moda
     M.convert(ctx)
     if len(ctx.report['items']) != 15:
         raise RuntimeError('EEG reproduction did not produce all 15 recordings')
-# Apply only the deposited post-conversion metadata, with an integrity check. No signal file is allowed here.
+# Independently verify source-derived events/channels/optodes/coordinate tables BEFORE the curation overlay.
+# Missing tables or a changed field must fail; the overlay must never make a source-converter mismatch tautological.
 import hashlib
+expected=json.load(open(os.path.join(HERE,'source_derived_metadata.json')))
+bad=[]
+for r in expected['files']:
+    p=os.path.join(a.out,r['path'])
+    if not os.path.isfile(p):bad.append('missing source-derived table')
+    elif hashlib.sha256(open(p,'rb').read()).hexdigest()!=r['sha256']:bad.append('different source-derived table')
+if bad:
+    from collections import Counter
+    print('REPRO12_SOURCE_METADATA_FAIL',dict(Counter(bad)))
+    raise ValueError('source-derived metadata differs before curation overlay')
+print('REPRO12_SOURCE_METADATA_OK',len(expected['files']))
+# Apply only the deposited post-conversion metadata, with an integrity check. No signal file is allowed here.
 ov = os.path.join(HERE, 'metadata_overlay')
 manifest = json.load(open(os.path.join(HERE, 'metadata_overlay.json')))
 for r in manifest['files']:
