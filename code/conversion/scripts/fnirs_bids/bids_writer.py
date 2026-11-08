@@ -88,9 +88,11 @@ def channels_rows(rec: Recording):
     return ['name', 'type', 'source', 'detector', 'wavelength_nominal', 'units', 'status'], rows
 
 
-def merge_source_channels(head, rows, src):
+def merge_source_channels(head, rows, src, skip_cols=(), extra_cols=()):
     """Take type/units/status/status_description from a source BIDS channels.tsv (head, rows) when its channel names
-    are exactly ours; the source's own statement beats our dataType-derived defaults. Returns (head, rows, n_merged)."""
+    are exactly ours; the source's own statement beats our dataType-derived defaults. Returns (head, rows, n_merged).
+    skip_cols: source columns not taken (dataset config source_channels_skip_cols, e.g. a source that types every
+    CW amplitude channel MISC: ds006377, ds006459, ds006460, ds004830)."""
     sh, sr = src
     if 'name' not in sh:
         return head, rows, 0
@@ -124,14 +126,15 @@ def merge_source_channels(head, rows, src):
         if len(ours) != len(rows) or any(len(theirs.get(k, [])) != 1 for k in ours):
             return head, rows, 0
         si = {ours[k]: theirs[k][0] for k in ours}
-    extra = [c for c in ('status_description', 'short_channel', 'component') if c in sh and c not in head]
+    # extra_cols (dataset config source_channels_extra_cols): further source columns carried as is (e.g. low_cutoff)
+    extra = [c for c in ('status_description', 'short_channel', 'component') + tuple(extra_cols) if c in sh and c not in head]
     head = head + extra
     out = []
     for r in rows:
         s_ = si[r[0]]
         r = list(r)
         for col in ('type', 'units', 'status'):
-            if col in sh and s_[sh.index(col)].strip():
+            if col in sh and col not in skip_cols and s_[sh.index(col)].strip():
                 r[head.index(col)] = s_[sh.index(col)].strip()
         for col in extra:
             r.append(s_[sh.index(col)].strip() or 'n/a')

@@ -21,3 +21,9 @@ Every original file was screened (archives and office files member by member, HD
 
 - 10.1371_journal.pone.0146610.pdf: Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks (https://doi.org/10.1371/journal.pone.0146610), publishedVersion, licence CC-BY; licence statement and source in paper/LICENSE.txt.
 
+
+## figshare_1619641/: the second half of the original release
+
+- Source: figshare 1619641 (https://doi.org/10.6084/m9.figshare.1619641), by Alessio Buccino; CC BY 4.0. Published 41 s after figshare 1619640, with the same file layout; S9-S15 are distinct subjects.
+- EEG-fNIRS hybrid SMR BCI data S9-S15.zip: 189,852,513 bytes, repository md5 matched; sha256/md5 in figshare_1619641/MANIFEST.tsv. Archive kept byte-for-byte as released (7 MATLAB files and DataOrganization.txt).
+- Pipeline original-file screen and interim check (fixed table/MAT field screen bbf31cf544, birth-date/person-name columns and archive member names): 0 direct-identifier hits, COMPLETE coverage, 9 synthetic controls passed. One report-only naming outlier was the organization document among the seven S<k>.mat siblings; no MATLAB name outlier.

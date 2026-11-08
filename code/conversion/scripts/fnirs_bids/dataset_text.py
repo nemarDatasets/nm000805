@@ -10,6 +10,7 @@ import csv
 import io
 import os
 import re
+from collections import Counter
 
 from . import bids_writer as bw
 
@@ -30,6 +31,9 @@ def scrub(text):
     t = _DATE_SCRUB[0].sub(lambda m: f'{m.group(1)}-{m.group(2)}', t)
     t = _DATE_SCRUB[1].sub(lambda m: f'{int(m.group(1)):02d}/{m.group(2)}', t)
     t = _DATE_SCRUB[2].sub(lambda m: f'{m.group(1)}{m.group(2)}', t)
+    # 'March 31, 2017' -> 'March 2017' (privacy gate mond_date; mendeley_dy89c6hg5b description)
+    t = re.sub(r'\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*) +\d{1,2}(?:st|nd|rd|th)?,? +((?:19|20)\d\d)\b',
+               r'\1 \2', t)
     return t
 
 
@@ -104,7 +108,9 @@ def description(row, plan, commit, cfg, src_dd=None):
     if cfg.get('authors'):
         authors = list(cfg['authors'])
     refs = []
-    src = doi_url(row.get('doi'))
+    # config source_doi: the release's own dataset DOI when the census row has none (reviewed, with evidence)
+    sdoi = row.get('doi') if known(row.get('doi')) else cfg.get('source_doi')
+    src = doi_url(sdoi)
     if src:
         refs.append(src)
     if known(row.get('url')) and row['url'] not in refs:
@@ -112,6 +118,10 @@ def description(row, plan, commit, cfg, src_dd=None):
     pd, _ = paper_doi(row, cfg)
     if pd and doi_url(pd) and doi_url(pd) not in refs:
         refs.append(doi_url(pd))
+    # config references: further reviewed DOIs/URLs (e.g. a data descriptor paper besides the study paper)
+    for x in cfg.get('references') or []:
+        x = str(x).strip()
+        refs.append(x if x.startswith('http') and 'doi.org/' not in x.lower() else doi_url(x))
     refs = [r_ for r_ in refs if r_]
     low, uniq = set(), []
     for r_ in refs:
@@ -129,14 +139,43 @@ def description(row, plan, commit, cfg, src_dd=None):
         'GeneratedBy': [{'Name': 'fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)',
                          'Version': commit, 'CodeURL': CONVERTER_URL,
                          'Description': 'Conversion of the public release to BIDS-NIRS for a private NEMAR copy'}],
-        'SourceDatasets': [{k: v for k, v in (('DOI', (doi_url(row.get('doi')) or '').replace('https://doi.org/', 'doi:') or None),
+        'SourceDatasets': [{k: v for k, v in (('DOI', (doi_url(sdoi) or '').replace('https://doi.org/', 'doi:') or None),
                                               ('URL', row.get('url') if known(row.get('url')) else None)) if v}],
     }
+    if cfg.get('carry_source_dd') and src_dd:
+        # fixed private copies: the source's own funding / acknowledgement / ethics statements (placeholders dropped)
+        def _real(v):
+            return isinstance(v, str) and v.strip() and not v.strip().lower().startswith(('enter ', 'provide ', '[unspecified'))
+        for k_ in ('Acknowledgements', 'Funding', 'EthicsApprovals'):
+            v_ = src_dd.get(k_)
+            v_ = [x for x in v_ if _real(x)] if isinstance(v_, list) else (v_ if _real(v_) else None)
+            if v_:
+                d[k_] = v_
+    if is_derivative(cfg):
+        # BIDS: a derivative dataset states how it was generated; the release itself is preprocessed / epoched by the
+        # depositor, this conversion only rewrites it
+        d['DatasetType'] = 'derivative'
+        d['GeneratedBy'].insert(0, {'Name': 'Depositor processing (as released)',
+                                    'Description': derivative_text(cfg)})
     if pd:
         d['HowToAcknowledge'] = f'Please cite the original data release and the associated paper (doi:{pd}).'
     else:
         d['HowToAcknowledge'] = 'Please cite the original data release (see SourceDatasets).'
     return d
+
+
+def is_derivative(cfg):
+    dt = str(cfg.get('dataset_type') or 'raw').strip().lower()
+    if dt not in ('raw', 'derivative'):
+        raise ValueError(f'dataset_type must be raw or derivative, got {dt!r}')
+    return dt == 'derivative'
+
+
+def derivative_text(cfg):
+    """Config dataset_type 'derivative' (lane 9 E): dataset_type_note says what the depositor did (with evidence)."""
+    base = 'Preprocessed/epoched as released by the depositor: this copy converts the released derivative files, not a raw recording.'
+    note = str(cfg.get('dataset_type_note') or '').strip()
+    return base + (' ' + note if note else '')
 
 
 def coordsystem(rec, row, cfg):
@@ -200,9 +239,31 @@ DROP_COL = re.compile(r'(?i)name|birth|dob|date|email|phone|address|comment|note
 KEEP_COLS = {'age': 'age', 'sex': 'sex', 'gender': 'sex', 'handedness': 'handedness', 'group': 'group'}
 
 
+def split_participant_column(rows, spec):
+    """Dataset config participants_split {column, into}: a source participants.tsv column that merges several
+    variables with spaces (ds004973: 'sex   driving_experience subjective_evaluations') is split on runs of
+    whitespace into the named columns. Every row must split into exactly len(into) tokens; otherwise ValueError (no
+    guessing). Other columns are unchanged."""
+    if not spec:
+        return rows
+    col, into = spec['column'], list(spec['into'])
+    out = []
+    for r in rows:
+        r = dict(r)
+        k = next((k for k in r if k and ' '.join(k.split()) == ' '.join(col.split())), None)
+        if k is not None:
+            v = (r.pop(k) or '').strip()
+            toks = v.split()
+            if len(toks) != len(into):
+                raise ValueError(f'participants_split: {len(toks)} tokens for {len(into)} columns')
+            r.update(zip(into, toks))
+        out.append(r)
+    return out
+
+
 def participants(subs, labeler, meas, stager, cfg, extra=None):
     src_side = []
-    src = _read_source_participants(meas, stager, cfg, src_side)
+    src = split_participant_column(_read_source_participants(meas, stager, cfg, src_side), cfg.get('participants_split'))
     by = {}
     for lab_, v in (extra or {}).items():
         by[lab_] = dict(v)
@@ -276,14 +337,108 @@ EXT_FMT = {'snirf': ('.snirf',), 'nirs': ('.nirs',), 'nirx': ('.wl1', '.wl2', '.
            '.dat', '.avg'), 'table': ()}
 
 
-def release_other_files(meas, fmt, cfg):
-    """Counts of file types in the release (census inventory) outside the converted format."""
-    ex = meas.get('exts') or {}
-    conv = EXT_FMT.get(fmt, ())
+def release_other_files(meas, fmt, cfg, report=None):
+    """Counts of file types in the release (census inventory) outside the converted format. For table-family
+    formats (no fixed extension) the converted source files of the report (`src_exts`) are subtracted."""
+    ex = dict(meas.get('exts') or {})
+    if report is not None and not EXT_FMT.get(fmt):
+        from collections import Counter as _C
+        done = _C(e for r in report.get('recordings') or [] if r.get('ok') for e in (r.get('src_exts') or []))
+        for e, n in done.items():
+            for k in [k for k in ex if k.lower() == e]:
+                ex[k] = max(0, int(ex[k]) - n)
+        ex = {k: v for k, v in ex.items() if v}
+    conv = tuple(EXT_FMT.get(fmt, ())) + (('.fif',) if cfg.get('reader') == 'mne_fif' else ())
     skip = {'json', 'tsv', 'txt', 'md', 'readme', 'verified'}
     out = {k: v for k, v in sorted(ex.items(), key=lambda kv: -kv[1])
            if ('.' + k.lower()) not in conv and k.lower() not in skip}
     return out
+
+
+def snirf_edit_lines(report):
+    """README lines for the SNIRF sanitized-copy edits outside metaDataTags (and unit tags written or respelled),
+    with the number of files each touched (SNIRF v1.1 wording in snirf_io)."""
+    def n(k):
+        return sum(1 for r in report['recordings'] if (r.get('edits') or {}).get(k))
+    out = []
+    if n('landmarkLabels_1d'):
+        out.append(f"- In {n('landmarkLabels_1d')} files /nirs/probe/landmarkLabels was stored as a 2-D (1 x N) string "
+                   'array; it is written as the 1-D string array SNIRF v1.1 specifies (same labels, same order), so '
+                   'readers such as MNE-Python can read the landmarks.')
+    if n('dropped_stale_pos3D'):
+        out.append(f"- In {n('dropped_stale_pos3D')} files /nirs/probe/sourcePos3D and detectorPos3D had fewer rows than "
+                   'the sources and detectors the measurement lists use (they belong to another montage; the source '
+                   'labels and 2-D positions match the channels); the two 3-D arrays are left out of the SNIRF copy, '
+                   'the 2-D positions are kept unchanged. Signal values unchanged.')
+    if n('dropped_dataUnit_dimensionless'):
+        out.append(f"- In {n('dropped_dataUnit_dimensionless')} files the optional measurementList dataUnit held "
+                   "'dimensionless', which is not an SI unit in CMIXF-12 encoding (SNIRF v1.1); the field is left out "
+                   'of the SNIRF copy, signal values unchanged.')
+    for t, eg in (('LengthUnit', 'mm'), ('TimeUnit', 's')):
+        if n(t + '_symbol'):
+            out.append(f"- In {n(t + '_symbol')} files metaDataTags {t} spelled the unit name out; it is written as "
+                       f'its SI symbol (SNIRF v1.1: case-sensitive SI unit such as "{eg}"), same unit.')
+    if n('added_TimeUnit'):
+        out.append(f"- In {n('added_TimeUnit')} files the required metaDataTags TimeUnit was absent; it is written as "
+                   '"s" (see the description for the evidence when stated).')
+    if n('forced_LengthUnit'):
+        # fix1108: dataset config length_unit_override (+ _regex) with evidence (unit decided from the data)
+        fu = sorted({r.get('length_unit_forced') for r in report['recordings'] if r.get('length_unit_forced')})
+        out.append(f"- In {n('forced_LengthUnit')} files metaDataTags LengthUnit is written as {', '.join(fu) or 'the configured unit'}: "
+                   'the source states another unit for positions whose values fit only this one (see Known issues for the '
+                   'test); position values unchanged.')
+    npr = [r for r in report['recordings'] if r.get('ok') and r.get('probe_from_run')]
+    if npr:
+        # fix1108: dataset config probe_from_session_run (repeated optode coordinates)
+        on_ = sorted({x for r in npr for x in r.get('probe_optodes_replaced') or []}, key=lambda x: (x[0], int(x[1:])))
+        out.append(f"- In {len(npr)} files the source probe repeats optode coordinates (optodes {', '.join(on_)} stored at "
+                   'the positions of other optodes); their 3-D probe positions (sourcePos3D, detectorPos3D) were replaced by '
+                   'those of another run of the same session (same optode counts; every replaced optode was a copy of an '
+                   "optode whose position equals the other run's). Signal values unchanged; see Known issues.")
+    return out
+
+
+_MNE_REASONS = [
+    ('0 wavelengths', 'the SNIRF files carry no probe wavelengths and mne.io.read_raw_snirf needs at least two'),
+    ('optical density or HbO/HbR', 'HbT (or another processed type) is in the main SNIRF data block and mne.io.read_raw_snirf '
+                                    'reads only optical density or HbO/HbR there'),
+    ('multiple of', 'mne.io.read_raw_snirf expects every source-detector pair at the same set of wavelengths'),
+]
+
+
+def _mne_reason(err):
+    for k, txt in _MNE_REASONS:
+        if k in (err or ''):
+            return txt
+    return 'MNE error: ' + (err or 'unknown').split('\n')[0][:160].rstrip('.')
+
+
+def facts_readme_lines(cfg):
+    """README '## Data provenance' table from the config facts block (lane facts)."""
+    from . import facts as _f
+    return _f.readme_lines(cfg)
+
+
+def known_issues_lines(cfg, report=None):
+    """README section '## Known issues': config key known_issues (list of sentences, or one string) states what is
+    missing in the release (e.g. Hb unit not stated) or what limits its use; each sentence must be backed by the
+    review / load-check evidence. A line on the converted files that do not open in MNE-Python (with the reason, from
+    the conversion report) is added first, so it stays true after a rerun."""
+    ki = cfg.get('known_issues') or []
+    if isinstance(ki, str):
+        ki = [ki]
+    ki = [str(s).strip() for s in ki if s and str(s).strip()]
+    if report:
+        ok = [r for r in report.get('recordings') or [] if r.get('ok')]
+        bad = [r for r in ok if r.get('mne_ok') is False]
+        if bad:
+            why = Counter(_mne_reason(r.get('mne_error')) for r in bad)
+            ki.insert(0, f"{len(bad)} of {len(ok)} converted files do not open with mne.io.read_raw_snirf (MNE-Python): "
+                      + '; '.join(f'{w} ({n} files)' if len(why) > 1 else w for w, n in why.most_common())
+                      + ' (the BIDS validator accepts them)')
+    if not ki:
+        return []
+    return ['## Known issues\n'] + [f"- {s if s.endswith('.') else s + '.'}" for s in ki] + ['']
 
 
 def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
@@ -292,6 +447,14 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
     L.append(f'# {t}\n')
     L.append('Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). '
              'It is not for publication by this deposit; please obtain and cite the original release.\n')
+    if is_derivative(cfg):
+        L.append('## Dataset type: derivative\n')
+        L.append('- ' + derivative_text(cfg))
+        L.append('- dataset_description.json therefore says DatasetType "derivative", with this statement in GeneratedBy.')
+        if cfg.get('epochs'):
+            L.append('- Each released epoch (trial segment) is its own run (sidecar RecordingType "epoched"); epochs are '
+                     'separate segments, they were not joined, and the time between them is not in the release.')
+        L.append('')
     if cfg.get('description') or cfg.get('no_source_description'):
         # reviewed replacement: the repository text was not about this dataset (e.g. a bundled tool's README)
         if cfg.get('description'):
@@ -305,8 +468,11 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
         L.append(dsc + '\n')
     L.append('## Source\n')
     L.append(f"- Repository: {row.get('repository')} ({row.get('cid')})")
-    if doi_url(row.get('doi')):
-        L.append(f"- Dataset DOI: {doi_url(row.get('doi'))}")
+    sdoi = row.get('doi') if known(row.get('doi')) else cfg.get('source_doi')
+    if doi_url(sdoi):
+        L.append(f"- Dataset DOI: {doi_url(sdoi)}" + ('' if known(row.get('doi')) else ' (from the release, dataset config)'))
+    for x in cfg.get('references') or []:
+        L.append(f"- Also cited: {doi_url(x) if not str(x).startswith('http') or 'doi.org/' in str(x).lower() else x}")
     if _v(row, 'url'):
         L.append(f"- URL: {row['url']}")
     if _v(row, 'creators'):
@@ -336,13 +502,25 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
                  f"doi:{row['paper_link_doi']}" + (f" ({row['paper_link_title']})" if known(row.get('paper_link_title')) else ''))
     L.append('')
     L.append('## Contents of this copy\n')
+    nfill = (report.get('formats_seen') or {}).get('nirx_only_added') or 0
     L.append(f"- Recordings converted: {report['n_ok']} of {report['n_selected']} selected ({fmt} files in the "
-             f"release); subjects: {report['subjects']}; total duration: {report['hours']} h" +
+             f"release" + (f', plus {nfill} NIRx raw sets that have no {fmt} export' if nfill else '') +
+             f"); subjects: {report['subjects']}; total duration: {report['hours']} h" +
              (' (files that differ only in the acq entity are one acquisition and are counted once).'
               if report.get('hours_acq_counted_once') else '.'))
     if report['formats_seen']:
-        fs = {k: v for k, v in report['formats_seen'].items() if v and k != 'duplicates_by_fingerprint'}
-        L.append(f"- fNIRS recording files found by the census, by format: {fs}. Only the {fmt} files were converted.")
+        fs = {k: v for k, v in report['formats_seen'].items() if v and k not in ('duplicates_by_fingerprint', 'added_from_archive_listing',
+                                                                                'nirx_only_added', 'nirx_with_nirs')}
+        L.append(f"- fNIRS recording files found by the census, by format: {fs}. Only the "
+                 f"{'MNE-Python FIF' if cfg.get('reader') == 'mne_fif' else fmt} files were converted"
+                 + (', plus the NIRx raw sets of the folders without a .nirs export (next line).' if nfill else '.'))
+        if nfill:
+            nfr = sum(1 for r in report['recordings'] if r.get('nirx_fill') and r.get('ok'))
+            L.append(f"- {nfill} recording folders of the release hold only a NIRx raw set (.hdr + .wl1/.wl2), no Homer .nirs "
+                     f"export; {nfr} of them were converted from the NIRx files. The other "
+                     f"{report['formats_seen'].get('nirx_with_nirs') or 0} NIRx sets sit in folders that also hold a .nirs file "
+                     'and hold the same recording (' + str((cfg.get('nirx_fill') or {}).get('evidence') or 'see the dataset config')
+                     + '); those sessions are converted once, from the .nirs file.')
         nmerged = sum(1 for r in report['recordings'] if r.get('stim_copies_merged'))
         if report['formats_seen'].get('duplicates_by_fingerprint') and nmerged:
             L.append(f"- {report['formats_seen']['duplicates_by_fingerprint']} files hold the same signal as another file "
@@ -354,7 +532,10 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
     if report['formats_seen'].get('added_from_listing'):
         L.append(f"- {report['formats_seen']['added_from_listing']} {fmt} files missing from the census inventory (same "
                  'name and size as another file but different content) were found in the archive listing and converted.')
-    other = release_other_files(meas or {}, fmt, cfg)
+    if report['formats_seen'].get('added_from_archive_listing'):
+        L.append(f"- {report['formats_seen']['added_from_archive_listing']} files were selected from the archive's own "
+                 'member list, because the census inventory lists at most 3000 entries of this release.')
+    other = release_other_files(meas or {}, fmt, cfg, report)
     if other:
         L.append(f"- Other files in the release, not converted (file type: count, from the census inventory): {other}. "
                  'They stay available from the source repository.')
@@ -384,7 +565,7 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
     if types:
         if not nsc:
             L.append(f"- BIDS channel types in the converted files (channel count over all runs): {types}. "
-                     'channels.tsv units are n/a unless the SNIRF file states a dataUnit.')
+                     'channels.tsv units are n/a unless the SNIRF file states a dataUnit' + (' or the Data provenance section below gives the unit.' if (cfg.get('facts') or {}).get('hb_unit') else '.'))
     L.append('')
     L.append('## Participants\n')
     cols = [c for c in part['header'] if c != 'participant_id']
@@ -414,24 +595,36 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
             continue             # an all-zero age range is a placeholder of the source, not a value
         if cfg.get('participants_note') and k in ('age_range', 'sex_split'):
             continue             # the configured participant statement (with evidence) replaces census estimates
+        if k == 'population' and cfg.get('census_population') is False:
+            continue             # reviewed: the census population value contradicts the release (figshare_7251785)
         if _v(row, k) and not _v(row, k + '_paper') and 'assumed' not in str(row.get(k)).lower():
             L.append(f"- Census value, {lab}: {row[k]} (source: {row.get(k.split('_')[0] + '_src') or 'census'}).")
     L.append('')
     L.append('## Conversion\n')
     if fmt == 'snirf':
+        ed_lines = snirf_edit_lines(report)
         L.append('- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups '
-                 'unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate '
+                 'unchanged' + ('' if not ed_lines else ', except the SNIRF-layout fixes listed below') + '). '
+                 + ('Only /nirs/metaDataTags was rewritten' if not ed_lines else '/nirs/metaDataTags was rewritten')
+                 + ': SubjectID set to the BIDS label, MeasurementDate '
                  'reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical '
                  'allow-list (units, manufacturer, model, software version, measurement time of day) dropped.')
         nren = sum(1 for r in report['recordings'] if (r.get('edits') or {}).get('renamed_block'))
         if nren:
             L.append(f'- In {nren} files the single data block was named /nirs1 in the source; it is stored as /nirs '
                      '(the name SNIRF readers open), content unchanged.')
+        L += ed_lines
     elif fmt == 'nirs':
         L.append('- Homer .nirs files (MATLAB) were written to SNIRF 1.1: raw intensity `d` -> dataTimeSeries '
                  '(dataType 1), `t` -> time, SD.MeasList -> measurementList, SD.Lambda -> wavelengths, SD.SrcPos/DetPos '
                  '-> probe positions when non-zero, `s` onsets -> stim groups (CondNames when present). Durations are '
                  'not stored in Homer `s`, so events.tsv duration is n/a.')
+        if (report.get('formats_seen') or {}).get('nirx_only_added'):
+            L.append('- NIRx raw sets without a .nirs export (.hdr + .wl1/.wl2) were written to SNIRF 1.1: channels are the '
+                     'S-D-Mask pairs in S-D-Key order, time = sample index / SamplingRate, events from the header marker '
+                     'table (or the .evt file); durations are n/a. The NIRx header stores no optode positions (the '
+                     'probeInfo.mat files of the release are not converted), so these runs have no positions in the SNIRF '
+                     'file (see Optode positions).')
     elif fmt == 'nirx':
         L.append('- NIRx exports (.hdr + .wl1/.wl2) were written to SNIRF 1.1: channels are the S-D-Mask pairs in '
                  'S-D-Key order, time = sample index / SamplingRate, events from the header marker table (or .evt '
@@ -447,6 +640,8 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
         rd = cfg.get('reader', 'table')
         desc = {'shimadzu_txt': 'Shimadzu LABNIRS/FOIRE text exports', 'nirskit_mat': 'NIRS-KIT-style MATLAB structs',
                 'homer_mat': 'Homer-format MATLAB files (.mat)', 'hitachi_csv': 'Hitachi ETG csv exports',
+                'mne_fif': 'MNE-Python FIF raw files',
+                'epochs': 'Epoch-only release files (each epoch written as its own run)',
                 'table': 'signal tables'}.get(rd, 'signal tables')
         nts = ' '.join(str(r.get('notes')) for r in report['recordings'])
         hdr_pairs = 'pairs from the export header' in nts
@@ -472,7 +667,11 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
         sig = []
         if tys & {'NIRSCWHBO', 'NIRSCWHBR'} or 'MISC' in tys and not tys & {'NIRSCWAMPLITUDE', 'NIRSCWOPTICALDENSITY'}:
             sig.append('Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel '
-                       'HbO/HbR/HbT; BIDS types NIRSCWHBO/NIRSCWHBR, HbT as MISC)')
+                       + ('HbO/HbR/HbT; BIDS types NIRSCWHBO/NIRSCWHBR, HbT as MISC'
+                          + ('; some HbT columns were left out, see the notes)' if cfg.get('exclude_hbt') else ')')
+                          if 'MISC' in tys
+                          else 'HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR; the HbT columns were left out, see the notes)'
+                          if cfg.get('exclude_hbt') else 'HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR)'))
         if 'NIRSCWAMPLITUDE' in tys:
             sig.append('Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, one channel per '
                        'source-detector pair and wavelength)')
@@ -487,9 +686,12 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
             L.append('- ' + cfg['table_note'])
     L.append('- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder '
              'names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.')
-    L.append('- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every '
-             'output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and '
-             'by counting events independently in the source.')
+    L.append('- No signal was filtered, resampled, cropped or rescaled' + (' by this conversion (the released files '
+             'are already processed by the depositor, see Dataset type)' if is_derivative(cfg) else '') + '. The conversion was checked by re-reading every '
+             'output SNIRF and comparing samples, time vector and channel list with the source file (all equal'
+             + ('; for channels left out by the dataset config, see the notes, the comparison is with the source '
+                'without them' if (cfg.get('exclude_hbt') or cfg.get('drop_pairs')) else '')
+             + '), and by counting events independently in the source.')
     nm = sum(1 for r in report['recordings'] if r.get('ok') and r.get('mne_ok'))
     L.append(f"- {nm} of {report['n_ok']} converted files open with mne.io.read_raw_snirf (MNE-Python).")
     L.append('- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and '
@@ -498,6 +700,8 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
     if notes:
         L.append('- Notes from the readers: ' + '; '.join(notes) + '.')
     L.append('')
+    L += facts_readme_lines(cfg)
+    L += known_issues_lines(cfg, report)
     L.append('## Optode positions\n')
     dims = {r.get('pos_dim') for r in report['recordings'] if r.get('ok')}
     if dims == {2}:

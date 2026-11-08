@@ -272,21 +272,29 @@ def read_nirx(hdr_path, marker_pairs: bool = False) -> Recording:
         if a.shape[1] != len(pairs) and a.shape[1] != ns * nd and a.shape[1] % ns == 0 and w == 1:
             # header Detectors smaller than the detector grid of the data (review mendeley_d68zj7z7nf: 16 x 23 columns,
             # Detectors=16): every source x detector combination, source-major, over the detectors the data imply.
-            # Accepted only when the S-D-Mask channels carry clearly more light than the other columns.
+            # Accepted when the S-D-Mask channels carry clearly more light than the other columns, or when the
+            # header's own GainSettings matrix (one row per source, one column per detector, written by NIRStar) has
+            # exactly ns x nd_eff entries and the mask channels are still brighter (review mendeley_d68zj7z7nf
+            # TRE008 V2: Gains 16 x 27, Detectors=16; the two other 432-column exports state Detectors=27).
             nd_eff = a.shape[1] // ns
+            g_rows = _rows(blocks.get('Gains'))
+            gains_grid = bool(g_rows) and len(g_rows) == ns and all(len(r) == nd_eff for r in g_rows)
             full = [(si, di) for si in range(1, ns + 1) for di in range(1, nd_eff + 1)]
             sel_ = [i for i, (s_, d_) in enumerate(full)
                     if mask is not None and s_ - 1 < mask.shape[0] and d_ - 1 < mask.shape[1] and mask[s_ - 1, d_ - 1] == 1]
             uns = [i for i in range(len(full)) if i not in set(sel_)]
             m_in = float(np.nanmean(np.abs(a[:, sel_]))) if sel_ else 0.0
             m_out = float(np.nanmean(np.abs(a[:, uns]))) if uns else 0.0
-            if not sel_ or not (m_in > 3 * m_out):
+            if not sel_ or not (m_in > 3 * m_out or (gains_grid and m_in > 1.5 * m_out)):
                 raise ValueError(f'{os.path.basename(fn)} has {a.shape[1]} columns, S-D-Key has {len(pairs)}; '
-                                 f'detector grid {nd_eff} not confirmed by the S-D-Mask (mean {m_in:.3g} vs {m_out:.3g})')
+                                 f'detector grid {nd_eff} not confirmed by the S-D-Mask (mean {m_in:.3g} vs {m_out:.3g})'
+                                 f'{"" if gains_grid else " nor by the header Gains matrix"}')
             pairs, sel = full, sel_
             notes_grid = (f'header Detectors={nd} inconsistent with the data columns ({a.shape[1]} = {ns} sources x '
-                          f'{nd_eff} detectors); columns read source-major over {nd_eff} detectors, S-D-Mask channels '
-                          f'(mean |x| {m_in:.3g} vs {m_out:.3g} elsewhere)')
+                          f'{nd_eff} detectors); columns read source-major over {nd_eff} detectors'
+                          + (f', the detector grid stated by the header GainSettings matrix ({ns} x {nd_eff})'
+                             if gains_grid else '')
+                          + f', S-D-Mask channels (mean |x| {m_in:.3g} vs {m_out:.3g} elsewhere)')
             nd = nd_eff
         if a.shape[1] != len(pairs):
             raise ValueError(f'{os.path.basename(fn)} has {a.shape[1]} columns, S-D-Key has {len(pairs)}')

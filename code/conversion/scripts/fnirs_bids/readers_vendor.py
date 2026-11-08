@@ -115,8 +115,9 @@ def read_shimadzu_txt(path) -> Recording:
     rec.meta['ManufacturerName'] = 'Shimadzu'
     rec.meta['_forbidden'] = forb
     dt = next((l for l in header if 'Data Type' in l), '')
-    rec.notes.append('Shimadzu text export (Hb values as exported; unit not stated in the file); source/detector '
-                     'indices are the Shimadzu channel numbers; Mark column codes -> events')
+    rec.notes.append('Shimadzu text export (Hb values as exported; unit not stated in the file); '
+                     + ('' if use_pairs else 'source/detector indices are the Shimadzu channel numbers; ')
+                     + 'Mark column codes -> events')
     if 'Hb' not in dt:
         rec.notes.append('Shimadzu Data Type line not found')
     del ti

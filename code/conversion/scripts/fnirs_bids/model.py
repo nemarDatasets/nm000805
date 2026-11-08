@@ -65,6 +65,13 @@ class Recording:
     source_format: str = ''
     notes: list[str] = field(default_factory=list)
     moment_orders: list[int] = field(default_factory=list)   # SNIRF probe/momentOrders (TD moments data)
+    # > 0: the first n_block1 channels go to /nirs/data1, the rest to /nirs/data2 (same time vector); 0 = one block.
+    # Used to keep HbT out of data1 (MNE reads data1 only and refuses HbT) without dropping it (config hbt_separate_block)
+    n_block1: int = 0
+    # SNIRF /nirs/auxN groups written next to the data, on the data time vector: (name, values (n_time,), unit).
+    # Used to keep source values that the converter replaced, e.g. the original stamps when the time vector is
+    # rebuilt from a frame counter (config table.regular_time_from_frame)
+    aux: list = field(default_factory=list)
 
     @property
     def n_times(self) -> int:

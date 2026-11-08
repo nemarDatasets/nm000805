@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import io
 import json
 import os
 import re
@@ -25,14 +27,21 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from . import bids_writer as bw
+from .model import PROCESSED
 from . import dataset_text
+from . import facts as facts_mod
 from .readers import read_homer_nirs, read_nirx
-from .readers_table import read_table
+from .readers_table import read_table, source_row_count
 from .readers_extra import read_arrays, read_group, read_mne_fif
+from .readers_epochs import epoch_keys, read_epoch
 from .readers_vendor import HITACHI_RX, read_hitachi_csv, read_homer_mat, read_nirskit_mat, read_shimadzu_txt
+from .readers_artinis import read_artinis_oxy
+from .readers_shimadzu_omm import read_shimadzu_omm
 
-VENDOR = {'shimadzu_txt': read_shimadzu_txt, 'nirskit_mat': read_nirskit_mat, 'homer_mat': read_homer_mat}
-from .snirf_io import apply_type_override, read_snirf, sanitized_copy, source_event_rows, write_snirf
+VENDOR = {'shimadzu_txt': read_shimadzu_txt, 'nirskit_mat': read_nirskit_mat, 'homer_mat': read_homer_mat,
+          'artinis_oxy': read_artinis_oxy, 'shimadzu_omm': read_shimadzu_omm}
+from .snirf_io import (apply_type_override, read_snirf, read_snirf_all_blocks, sanitized_copy, source_event_rows,
+                       write_snirf)
 from .stage import Stager
 
 R5 = '/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103'
@@ -41,7 +50,7 @@ CENSUS = f'{R5}/census/fnirs_datasets_papers.csv'
 RECDIR = f'{R5}/census/measure3/rec'
 FORMAT_PRIORITY = ['snirf', 'nirs', 'nirx']
 CENSUS_WHY = {'shimadzu_txt': r'Time\(sec\)', 'hitachi_csv': r'Sampling Period', 'nirskit_mat': r'(?i)nirs_?data\.',
-              'homer_mat': r'Homer'}
+              'homer_mat': r'Homer', 'shimadzu_omm': r'(?i)omm recording file'}
 BIDS_ENT = re.compile(r'(?<![A-Za-z0-9])(sub|ses|task|run|acq)-([A-Za-z0-9]+)')
 SAFE_LABEL = re.compile(r'^(?:\d{1,5}|[A-Za-z]{1,3}\d{1,4}[A-Za-z]?|[A-Za-z]\d{1,4}[A-Za-z]\d{1,3})$')
 
@@ -84,7 +93,10 @@ def load_measure(cid):
 def select_recordings(meas, cfg):
     if cfg.get('table') or cfg.get('reader'):
         # signal tables / vendor exports: the census lists them as generic:<ext>; the config's include_regex picks the signal files
-        recs = [dict(r, format='table') for r in meas['recordings'] if str(r.get('format', '')).startswith('generic')]
+        if cfg.get('reader') == 'artinis_oxy':   # the census parsed the oxy headers (format 'artinis')
+            recs = [dict(r, format='table') for r in meas['recordings'] if r.get('format') == 'artinis']
+        else:
+            recs = [dict(r, format='table') for r in meas['recordings'] if str(r.get('format', '')).startswith('generic')]
         why = cfg.get('census_why_regex') or CENSUS_WHY.get(cfg.get('reader'))
         if why:   # keep only files the census measured as this vendor's signal table
             recs = [r for r in recs if re.search(why, f"{r.get('why') or ''} {r.get('fs_src') or ''}")]
@@ -104,7 +116,7 @@ def select_recordings(meas, cfg):
         return None, [], by
     sel = sorted([r for r in recs if r['format'] == fmt], key=lambda r: r['path'])
     if fmt == 'table' and cfg.get('extra_files'):
-        sel += [{'format': 'table', 'path': p, 'fp': None} for p in cfg['extra_files']]
+        sel += [{'format': 'table', 'path': p, 'fp': None, 'extra_file': True} for p in cfg['extra_files']]
         sel.sort(key=lambda r: r['path'])
     seen, out, dup, cross = {}, [], 0, 0
     for r in sel:                                  # identical data in two places (fingerprint) -> converted once
@@ -161,6 +173,78 @@ def _subject_map(cfg):
                     m[k] = v
         _SMAP[fn] = m
     return _SMAP[fn]
+
+
+def load_label_pin(cfg, root):
+    """Dataset config `subject_label_pin` {path, deposit_repo, ref} (fix1108, coordinator item 12a): the deposit's own
+    source-code -> label map (sourcedata/subject_map.tsv, written from this converter's subject_map.tsv), so a
+    re-conversion keeps every deposited subject label. Read from the deposit checkout when the release root is
+    <deposit>/sourcedata/<release> (run.sh), else with `git show <ref>:<path>` in the deposit repository (campaign).
+    Returns ({source_code: label}, provenance) or (None, None) when not configured; an unreadable or inconsistent map
+    raises (never a silent re-labelling)."""
+    spec = cfg.get('subject_label_pin')
+    if not spec:
+        return None, None
+    if isinstance(spec, str):
+        spec = {'path': spec}
+    path = spec.get('path') or 'sourcedata/subject_map.tsv'
+    txt = prov = None
+    parent = os.path.dirname(os.path.abspath(root).rstrip('/'))
+    if os.path.basename(parent) == 'sourcedata':
+        cand = os.path.join(os.path.dirname(parent), path)
+        if os.path.exists(cand):
+            txt, prov = open(cand, encoding='utf-8').read(), f'deposit checkout {path}'
+    if txt is None and spec.get('deposit_repo'):
+        import subprocess
+        ref = spec.get('ref') or 'origin/main'
+        r_ = subprocess.run(['git', '-C', spec['deposit_repo'], 'show', f'{ref}:{path}'], capture_output=True)
+        h_ = subprocess.run(['git', '-C', spec['deposit_repo'], 'rev-parse', ref], capture_output=True)
+        if r_.returncode == 0:
+            txt = r_.stdout.decode('utf-8')
+            prov = f"git {ref}:{path} ({h_.stdout.decode().strip()[:12] if h_.returncode == 0 else 'rev n/a'})"
+    if txt is None:
+        raise ValueError(f'subject_label_pin: {path} not readable (deposit checkout or git {spec.get("deposit_repo")})')
+    pin = {}
+    for r_ in csv.DictReader(io.StringIO(txt), delimiter='\t'):
+        sc, lb = (r_.get('source_code') or '').strip(), (r_.get('bids_label') or '').strip()
+        if not sc and not lb:
+            continue
+        if not sc or not re.fullmatch(r'[A-Za-z0-9]+', lb or ''):
+            raise ValueError('subject_label_pin: a row without a source code or with a label that is not alphanumeric')
+        if sc in pin and pin[sc] != lb:
+            raise ValueError('subject_label_pin: one source code with two labels')
+        pin[sc] = lb
+    if not pin:
+        raise ValueError('subject_label_pin: the map is empty')
+    if len(set(pin.values())) != len(pin):
+        raise ValueError('subject_label_pin: one label for two source codes')
+    prov += f", {len(pin)} codes, sha256 {hashlib.sha256(txt.encode('utf-8')).hexdigest()[:16]}"
+    return pin, prov
+
+
+def apply_extra_files_alt(recs, root, alt):
+    """Dataset config `extra_files_alt` {prefix: [alternative prefix, ...]} (fix1108, figshare_1619640): release files of
+    a second repository record listed in extra_files by a path relative to the release root (e.g. '../1619641/...' in the
+    campaign download area) may sit under another name next to the root (sourcedata/figshare_1619641/ of a deposit, read
+    by run.sh). A path whose file or archive does not exist under root is rewritten to the first alternative that does.
+    Returns the number of rewritten paths."""
+    n = 0
+    for r in recs:
+        if not r.get('extra_file'):
+            continue
+        arch = r['path'].split('!')[0]
+        if os.path.exists(os.path.join(root, arch)):
+            continue
+        for pre, alts in (alt or {}).items():
+            if not arch.startswith(pre):
+                continue
+            for a_ in ([alts] if isinstance(alts, str) else alts):
+                if os.path.exists(os.path.join(root, a_ + arch[len(pre):])):
+                    r['path'] = a_ + r['path'][len(pre):]
+                    n += 1
+                    break
+            break
+    return n
 
 
 def task_from_conditions(rec, cfg):
@@ -258,9 +342,15 @@ class Labeler:
     """Source subject codes -> BIDS labels. Safe codes (digits, short letter+digit codes) are kept (alnum only);
     anything else (names, initials, dates) becomes p001, p002 ... and its raw text is added to the forbidden tokens."""
 
-    def __init__(self, context_words=()):
+    def __init__(self, context_words=(), pin=None):
         self.map, self.tokens = {}, set()
         self.context = {w.lower() for w in context_words}
+        # fix1108 (coordinator 8 Nov, item 12a): raw source code -> BIDS label pinned from the deposit's own
+        # sourcedata/subject_map.tsv, so a re-conversion of a deposited dataset keeps every deposited label even when the
+        # labelling rules changed since. Survives map.clear() (regrouping); pinned labels are reserved for their codes.
+        self.pin = dict(pin or {})
+        self.pin_labels = set(self.pin.values())
+        self.pin_used = set()
 
     def add_tokens(self, raw):
         """Forbidden tokens of a raw source code: ASCII words (>= 3 letters, not stop/context words) and every run of
@@ -273,6 +363,11 @@ class Labeler:
                 self.tokens.add(t)
         for t in re.findall(r'[^\x00-\x7f\W\d_]{2,}', raw):
             self.tokens.add(t)
+        # full dates in a replaced code (e.g. a birth date after a name; the digit-only parts are skipped above, and the
+        # generic date scan ignores day 01): the date text as written is a forbidden token (review mendeley_7tcrj59w2p
+        # NEEDS_CODE-3)
+        for m in re.finditer(r'(?<!\d)(?:19|20)\d\d([-_./]?)(?:0[1-9]|1[0-2])\1(?:0[1-9]|[12]\d|3[01])(?!\d)', raw):
+            self.tokens.add(m.group(0))
 
     def __call__(self, raw, bids=False):
         """bids=True: the code is a source BIDS sub- label (public label chosen by the depositor), kept when alnum."""
@@ -285,13 +380,26 @@ class Labeler:
             s = s.zfill(2)
         # a code with non-ASCII letters (e.g. a CJK name before a number) is never kept: slug() would drop the name
         # and keep the number, hiding the name from the forbidden-token list
-        if (SAFE_LABEL.match(s) or (bids and re.fullmatch(r'[A-Za-z0-9]{1,24}', s))) and not re.search(r'(19|20)\d\d[01]\d', s) \
-                and not re.search(r'[^\x00-\x7f]', raw):
+        safe = (SAFE_LABEL.match(s) or (bids and re.fullmatch(r'[A-Za-z0-9]{1,24}', s))) and not re.search(r'(19|20)\d\d[01]\d', s) \
+            and not re.search(r'[^\x00-\x7f]', raw)
+        if raw in self.pin:
+            # pinned (deposited) label; the forbidden tokens of a code the rules would replace are kept as without the pin
+            if not safe:
+                self.add_tokens(raw)
+            self.pin_used.add(raw)
+            self.map[raw] = self.pin[raw]
+            return self.pin[raw]
+        if safe:
             lab = s
         else:
             lab = f'p{len([v for v in self.map.values() if v.startswith("p") and v[1:].isdigit()]) + 1:03d}'
+            if self.pin:
+                n_ = 1
+                while f'p{n_:03d}' in self.pin_labels or f'p{n_:03d}' in self.map.values():
+                    n_ += 1
+                lab = f'p{n_:03d}'
             self.add_tokens(raw)
-        while lab in self.map.values():
+        while lab in self.map.values() or lab in self.pin_labels:
             lab = lab + 'b'
         self.map[raw] = lab
         return lab
@@ -324,13 +432,29 @@ def compare(src, out):
         r['data_exact'] = r['data_close'] = False
     r['fs_src'], r['fs_out'] = src.sampling_frequency(), out.sampling_frequency()
     r['fs_ok'] = r['time_equal']
-    r['channels_equal'] = [(c.source, c.detector, c.wavelength, c.data_type) for c in src.channels] == \
-                          [(c.source, c.detector, c.wavelength, c.data_type) for c in out.channels]
+    # dataTypeLabel too: HbO/HbR/HbT share wavelength 0 and dataType 99999 (a label swap or wrong selection must fail)
+    r['channels_equal'] = [(c.source, c.detector, c.wavelength, c.data_type, (c.data_type_label or '').strip().lower())
+                           for c in src.channels] == \
+                          [(c.source, c.detector, c.wavelength, c.data_type, (c.data_type_label or '').strip().lower())
+                           for c in out.channels]
     r['events_src'] = int(sum(np.asarray(s.data).shape[0] for s in src.stims if np.asarray(s.data).size))
     r['events_out'] = int(sum(np.asarray(s.data).shape[0] for s in out.stims if np.asarray(s.data).size))
     r['ok'] = bool(r['n_times_ok'] and r['n_ch_ok'] and r['time_equal'] and r['data_close'] and r['channels_equal']
                    and r['events_src'] == r['events_out'])
     return r
+
+
+def check_source_rows(cmp_, path, tcfg, n_out):
+    """Independent source-row count (streamed csv tables only, see readers_table.source_row_count): stored as
+    n_times_src_independent; a difference from n_times of the written SNIRF fails the recording. No-op otherwise."""
+    n = source_row_count(path, tcfg)
+    if n is None:
+        return cmp_
+    cmp_['n_times_src_independent'] = n
+    cmp_['n_times_src_independent_ok'] = n == n_out
+    if n != n_out:
+        cmp_['ok'] = False
+    return cmp_
 
 
 def bids_root_file(vpath, name):
@@ -390,8 +514,23 @@ EV_RENAME = {'onset': 'onset', 'duration': 'duration', 'trial': 'trial_type', 't
              'trialtype': 'trial_type', 'value': 'value', 'sample': 'sample'}
 
 
+# dataset config source_bids_no_nirs_suffix (ds004569): the source BIDS names its SNIRF files <entities>.snirf without the
+# _nirs suffix; its sidecars (<entities>_events.tsv, _channels.tsv) are then found from <entities> (set in main)
+SOURCE_NO_NIRS_SUFFIX = False
+
+
+def _snirf_base(vpath):
+    if vpath.endswith('_nirs.snirf'):
+        return vpath[: -len('_nirs.snirf')]
+    if SOURCE_NO_NIRS_SUFFIX and vpath.endswith('.snirf') and '_task-' in os.path.basename(vpath.split('!')[-1]):
+        return vpath[: -len('.snirf')]
+    return None
+
+
 def _source_sibling(st, vpath, suffix):
-    base = vpath[: -len('_nirs.snirf')]
+    base = _snirf_base(vpath)
+    if base is None:
+        return None
     # per-run sibling first, then the BIDS-inherited file of the same folder without run (and acq) entities
     cands = [base + suffix, base.replace('_task-', '_tasks-') + suffix]
     for b2 in (re.sub(r'_run-[A-Za-z0-9]+', '', base), re.sub(r'_(run|acq)-[A-Za-z0-9]+', '', base)):
@@ -431,9 +570,9 @@ def source_events_tsv(st, vpath):
     """(header, rows) of the BIDS events.tsv next to a source *_nirs.snirf, or None. Accepts a sibling whose name has
     the 'tasks-' typo, header names in any case (Onset, Duration, trial -> trial_type), and drops rows whose
     trial_type is empty (no event label)."""
-    if not vpath.endswith('_nirs.snirf'):
+    base = _snirf_base(vpath)
+    if base is None:
         return None
-    base = vpath[: -len('_nirs.snirf')]
     cands = [base + '_events.tsv', base.replace('_task-', '_tasks-') + '_events.tsv']
     # a source events.tsv whose name lost part of the subject label (sub-sub_task-Motor_run-1_events.tsv next to
     # sub-sub_3_task-Motor_run-1_nirs.snirf, review figshare_30953618): the single file of the same folder with the
@@ -560,6 +699,114 @@ def add_census_gaps(recs, fmt, root, work, cfg, known=()):
     return out, len(added), copies
 
 
+def add_archive_members(recs, root, work, cfg):
+    """Dataset config `list_archive_members` [archive, ...] (table readers): the census measure record lists at most
+    3000 entries per release (figshare_32022984: 136 of 1228 MES exports), so signal files are also taken from the
+    archive's own member list (include_regex / exclude_regex). Returns (recordings, number added)."""
+    st = Stager(root, work)
+    have = {r['path'] for r in recs}
+    inc = re.compile(cfg['include_regex']) if cfg.get('include_regex') else None
+    exc = re.compile(cfg['exclude_regex']) if cfg.get('exclude_regex') else None
+    added = []
+    for arch in cfg['list_archive_members']:
+        for m in st.members([arch]):
+            v = f'{arch}!{m}'
+            if v in have or '__MACOSX' in v or '/._' in v:
+                continue
+            if (inc and not inc.search(v)) or (exc and exc.search(v)):
+                continue
+            added.append({'format': 'table', 'path': v, 'fp': None, 'from_archive_listing': True})
+    return sorted(recs + added, key=lambda r: r['path']), len(added)
+
+
+def _vdir(vpath):
+    """Folder of a virtual path ('a.zip!x/y/f.nirs' -> 'a.zip!x/y'; 'x/y/f.nirs' -> 'x/y')."""
+    arch, sep, mem = vpath.rpartition('!')
+    return arch + sep + os.path.dirname(mem)
+
+
+def add_nirx_fill(recs, root, work, cfg):
+    """Dataset config `nirx_fill` {evidence, [include_regex]} (fix1108): the release holds a NIRx raw set (.hdr + .wl1 +
+    .wl2) in every recording folder but Homer .nirs exports for only some folders. A review compared every .nirs with
+    the NIRx set of its folder (equal values, NaN pattern included; evidence in the config). A NIRx set whose folder
+    holds no selected .nirs recording is converted from the NIRx raw files; a folder with a .nirs keeps the .nirs (one
+    session, converted once). The added recordings are planned after the .nirs ones, so the optodes.tsv of a subject
+    with .nirs runs still comes from a .nirs run. Archive members and plain release files are both searched.
+    Returns (recordings, number added, number of NIRx sets skipped because their folder has a .nirs)."""
+    st = Stager(root, work)
+    have = {_vdir(r['path']) for r in recs}
+    rx = re.compile(cfg['nirx_fill']['include_regex']) if cfg['nirx_fill'].get('include_regex') else None
+    cands = []
+    for arch in sorted({r['path'].split('!')[0] for r in recs if '!' in r['path']}):
+        mem = st.members([arch])
+        low = {m.lower(): m for m in mem}
+        cands += [(f'{arch}!{m}', bool(low.get(m[:-4].lower() + '.hdr') and low.get(m[:-4].lower() + '.wl2')))
+                  for m in mem if m.lower().endswith('.wl1')]
+    for dp, _, fns in os.walk(root):
+        low = {f.lower() for f in fns}
+        for f in fns:
+            if f.lower().endswith('.wl1'):
+                b = f[:-4].lower()
+                cands.append((os.path.relpath(os.path.join(dp, f), root), b + '.hdr' in low and b + '.wl2' in low))
+    added, both = [], 0
+    for v, complete in sorted(cands):
+        if not complete or '__MACOSX' in v or '/._' in v or (rx and not rx.search(v)):
+            continue
+        if _vdir(v) in have:
+            both += 1
+            continue
+        added.append({'format': 'nirx', 'path': v, 'fp': None, 'nirx_fill': True})
+    per_dir = Counter(_vdir(r['path']) for r in added)
+    if any(n > 1 for n in per_dir.values()):
+        raise ValueError('nirx_fill: a folder holds more than one NIRx set; the folder rule cannot pair it with a .nirs')
+    return recs + added, len(added), both
+
+
+def _probe_pos3d(path):
+    import h5py
+    with h5py.File(path, 'r') as f:
+        g = f[[k for k in f.keys() if re.fullmatch(r'nirs\d*', k)][0]]
+        pr = g['probe']
+        return (np.asarray(pr['sourcePos3D'][()], dtype=float) if 'sourcePos3D' in pr else None,
+                np.asarray(pr['detectorPos3D'][()], dtype=float) if 'detectorPos3D' in pr else None)
+
+
+def probe_from_session_run(out_snirf, src_path, donor_path):
+    """Dataset config `probe_from_session_run` {regex, evidence} (fix1108, OpenNeuro ds007554): the source probe of a
+    run repeats optode coordinates (one optode set stored at the positions of another set). The output SNIRF gets the
+    3-D probe positions of another run of the same session (the donor) only when: same source and detector counts; the
+    donor repeats no coordinate; every optode whose position differs from the donor's is, in this file, a copy of an
+    optode whose position equals the donor's (so the two files share the montage and the frame, and only the repeated
+    optodes change). Returns the list of optode names changed, or a reason string when nothing is changed."""
+    import h5py
+    s1, d1 = _probe_pos3d(src_path)
+    s2, d2 = _probe_pos3d(donor_path)
+    if s1 is None or d1 is None or s2 is None or d2 is None:
+        return 'no 3-D probe positions'
+    if s1.shape != s2.shape or d1.shape != d2.shape:
+        return 'different optode counts or dimensions'
+
+    def dup(a):
+        return any(np.allclose(a[i], a[j], atol=1e-9) for i in range(len(a)) for j in range(i + 1, len(a)))
+    if dup(s2) or dup(d2):
+        return 'the donor repeats coordinates'
+    names = []
+    for pre, a, b in (('S', s1, s2), ('D', d1, d2)):
+        chg = [i for i in range(len(a)) if not np.allclose(a[i], b[i], atol=1e-9)]
+        same = [i for i in range(len(a)) if i not in chg]
+        for i in chg:
+            if not any(np.allclose(a[i], a[j], atol=1e-9) for j in same):
+                return f'{pre}{i + 1} differs from the donor and is not a copy of an unchanged optode'
+        names += [f'{pre}{i + 1}' for i in chg]
+    if not names:
+        return 'positions equal the donor'
+    with h5py.File(out_snirf, 'r+') as f:
+        pr = f[[k for k in f.keys() if re.fullmatch(r'nirs\d*', k)][0]]['probe']
+        pr['sourcePos3D'][...] = s2
+        pr['detectorPos3D'][...] = d2
+    return names
+
+
 def external_events(st, vpath, cfg, out, task, stem=None):
     """Events stated outside the recording file (dataset config):
     * events_file {from, to, format: nirx_evt|table, ...}: a release file found by re.sub(from, to, <virtual path>);
@@ -590,8 +837,16 @@ def external_events(st, vpath, cfg, out, task, stem=None):
             lines = [l for l in open(lp, encoding='latin-1').read().splitlines() if l.strip()]
             if ef.get('skip_header'):
                 lines = lines[int(ef['skip_header']):]
+            mkey = None
+            if ef.get('match_regex'):
+                # one release table for all recordings: keep the rows whose match_col equals the code that
+                # match_regex captures from this recording's path (e.g. participant_id C001 <- .../C001.npz)
+                mm_ = re.search(ef['match_regex'], vpath)
+                mkey = mm_.group(1) if mm_ else None
             for l in lines:
-                c = [x for x in re.split(r'[\s,;]+', l.strip()) if x]
+                c = [x.strip('"') for x in re.split(r'[\s,;]+', l.strip()) if x]   # quoted csv cells
+                if mkey is not None and (len(c) <= int(ef['match_col']) or c[int(ef['match_col'])] != mkey):
+                    continue
                 if ef.get('format') == 'nirx_evt':
                     smp = float(c[0])
                     code = str(int(sum(int(float(b)) << k for k, b in enumerate(c[1:9]))))
@@ -619,6 +874,13 @@ def external_events(st, vpath, cfg, out, task, stem=None):
         return None
     rows.sort(key=lambda x: x[0])
     return ['onset', 'duration', 'trial_type', 'value'], rows, n_src, '+'.join(how)
+
+
+def wants_event_columns(cfg):
+    """True when the config asks to match extra events.tsv columns from a release table (candidates_regex set).
+    A config with only `descriptions` (events.json text for columns the source events.tsv already has, e.g. the
+    OpenNeuro copies) must not trigger the table match (ds004973 rerun 09:28Z: KeyError candidates_regex on 197/197)."""
+    return bool((cfg.get('events_columns_from') or {}).get('candidates_regex'))
 
 
 _ECF = {}
@@ -723,11 +985,90 @@ def drop_pairs(src, pairs, evidence=''):
     return src
 
 
+def exclude_hbt(src, evidence=''):
+    """Dataset config `exclude_hbt`: leave out the HbT channel of every source-detector pair that also has HbO and HbR,
+    when that HbT equals HbO+HbR of the pair (relative difference <= 1e-4 over the finite samples), because MNE-Python
+    reads processed SNIRF only as optical density or HbO/HbR (read_raw_snirf refuses 'fhbt'). Nothing is invented or
+    recomputed. Kept: HbT of incomplete pairs (it may be the only route back to a missing HbR), HbT that differs from
+    HbO+HbR (independent information), HbT without finite samples to compare, and every channel of HbT-only/HbO-only
+    files. The round-trip check then compares against the source without the left-out channels."""
+    lab = [c.data_type_label.strip().lower() if c.data_type == PROCESSED else '' for c in src.channels]
+    if 'hbt' not in lab:
+        return src
+    pos = {}
+    for i, (c, l_) in enumerate(zip(src.channels, lab)):
+        if l_ in ('hbo', 'hbr', 'hbt'):
+            pos.setdefault((c.source, c.detector), {}).setdefault(l_, []).append(i)
+    drop, n_incomplete, n_differs, n_nofinite = [], 0, 0, 0
+    for d_ in pos.values():
+        if 'hbt' not in d_:
+            continue
+        if not {'hbo', 'hbr'} <= set(d_) or any(len(v) != 1 for v in d_.values()):
+            n_incomplete += 1
+            continue
+        t_ = src.data[:, d_['hbt'][0]]
+        s_ = src.data[:, d_['hbo'][0]] + src.data[:, d_['hbr'][0]]
+        ok_ = np.isfinite(t_) & np.isfinite(s_)
+        if not ok_.any():
+            n_nofinite += 1
+            continue
+        sc = max(float(np.max(np.abs(t_[ok_]))), 1e-30)
+        if float(np.max(np.abs(t_[ok_] - s_[ok_]))) / sc <= 1e-4:
+            drop.append(d_['hbt'][0])
+        else:
+            n_differs += 1
+    if not drop and not (n_incomplete or n_differs or n_nofinite):
+        return src
+    keep = [i for i in range(len(src.channels)) if i not in set(drop)]
+    src.data = src.data[:, keep]
+    src.channels = [src.channels[i] for i in keep]
+    parts = []
+    if drop:
+        parts.append('HbT channels that equal HbO+HbR of the same source-detector pair (relative difference <= 1e-4) '
+                     'are not converted, because mne.io.read_raw_snirf reads processed SNIRF only as optical density '
+                     'or HbO/HbR (dataset config exclude_hbt)' + (f' ({evidence[:200]})' if evidence else ''))
+    kept = []
+    if n_incomplete:
+        kept.append('pairs without both HbO and HbR')
+    if n_differs:
+        kept.append('pairs whose HbT differs from HbO+HbR')
+    if n_nofinite:
+        kept.append('pairs without finite samples to compare')
+    if kept:
+        parts.append('HbT is kept for ' + ', '.join(kept) + ' (such files do not load in MNE-Python)')
+    src.notes.extend(parts)   # separate notes: the README de-duplicates identical notes across recordings
+    return src
+
+
+def hbt_separate_block(src, evidence=''):
+    """Dataset config `hbt_separate_block`: HbT channels (SNIRF 99999/HbT) go to /nirs/data2 with the same time vector,
+    every other channel stays in /nirs/data1 in source order. mne.io.read_raw_snirf reads data1 only and refuses HbT
+    ('fhbt'); HbT that is not HbO+HbR would be lost by exclude_hbt. Values unchanged; the round trip re-reads both
+    blocks and compares every channel."""
+    isht = [c.data_type == PROCESSED and c.data_type_label.strip().lower() == 'hbt' for c in src.channels]
+    if not any(isht) or all(isht):
+        return src
+    order = [i for i, h in enumerate(isht) if not h] + [i for i, h in enumerate(isht) if h]
+    src.data = src.data[:, order]
+    src.channels = [src.channels[i] for i in order]
+    src.n_block1 = sum(not h for h in isht)
+    src.notes.append('HbT channels are stored in a second SNIRF data block (/nirs/data2, same time vector); /nirs/data1 '
+                     'holds the other channels, because mne.io.read_raw_snirf reads only data1 and refuses HbT '
+                     '(dataset config hbt_separate_block' + (f': {evidence[:200]}' if evidence else '') + ')')
+    return src
+
+
 def prepare(src, cfg, vpath):
-    """Dataset-config edits of a read recording before it is written: drop_pairs, then wavelengths/length unit."""
+    """Dataset-config edits of a read recording before it is written: drop_pairs, exclude_hbt, then wavelengths/length
+    unit."""
     for rx, pairs in (cfg.get('drop_pairs') or {}).items():
         if re.search(rx, vpath):
             src = drop_pairs(src, pairs, cfg.get('drop_pairs_evidence', ''))
+    if cfg.get('exclude_hbt'):
+        src = exclude_hbt(src, cfg.get('exclude_hbt_evidence', ''))
+    if cfg.get('hbt_separate_block'):
+        src = hbt_separate_block(src, cfg.get('hbt_separate_block_evidence', ''))
+    src = facts_mod.apply_recording(src, cfg)   # facts.hb_unit (lane facts): SNIRF dataUnit or path-length note
     return fix_length_unit(src, cfg)
 
 
@@ -772,6 +1113,16 @@ def pair_by_time(items, rx, max_gap_s):
     return out
 
 
+def expand_epochs(recs, cfg, resolve):
+    """One planned recording per epoch of each release file (cfg `epochs`, see readers_epochs): part = {'epoch': 0-based
+    index, 'epoch_label': label}; the run entity comes from cfg epochs.entities (e.g. {"run": "{epoch_label}"})."""
+    out = []
+    for r in recs:
+        keys = epoch_keys(resolve(r['path']), cfg['epochs'])
+        out += [dict(r, part={'epoch': i, 'epoch_label': lab}, fp=None) for i, lab in keys]
+    return out
+
+
 def mne_check(path, n_times=None):
     try:
         import mne
@@ -786,6 +1137,54 @@ def mne_check(path, n_times=None):
         return {'mne_ok': False, 'mne_error': type(ex).__name__ + ': ' + str(ex)[:160]}
 
 
+
+# participants_csv columns that may never be carried, whatever the config says (acquisition date/time, device serials)
+PARTICIPANTS_DENY = re.compile(r'(?i)date|serial|birth|\bdob\b|^\s*(time|clock|time ?stamp)\s*$|device|address|phone|e-?mail|'
+                               r'^\s*(first|last|full|sur)?[ _]?name\s*$')
+
+
+def participants_table_rows(path, pc):
+    """Rows (dicts header -> cell text) of a release participant table for config participants_csv: csv/tsv, or xlsx
+    (pc['sheet'] name or index, default the first sheet; first non-empty row = header). Only the id column and the
+    columns listed in pc['cols'] are returned (allow-list). A listed column whose name looks like a date, time, serial
+    or identity field, or that holds a date/time cell, raises ValueError: those are never carried."""
+    import datetime as _dt
+    keep = [pc['id_col']] + list(pc['cols'])
+    for c in pc['cols']:
+        if PARTICIPANTS_DENY.search(str(c)) or PARTICIPANTS_DENY.search(str(pc['cols'][c])):
+            raise ValueError(f'participants_csv column {c!r} is a date/time/serial/identity field: never carried')
+    if str(path).lower().endswith(('.xlsx', '.xlsm')):
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        sh = pc.get('sheet', 0)
+        ws = wb.worksheets[sh] if isinstance(sh, int) else wb[sh]
+        rows = [r for r in ws.iter_rows(values_only=True) if any(v not in (None, '') for v in r)]
+        wb.close()
+        if not rows:
+            return []
+        head = [str(h).strip() if h is not None else '' for h in rows[0]]
+        missing = [c for c in keep if c and c not in head]
+        if missing:
+            raise ValueError(f'participants_csv columns not in the sheet header: {missing}')
+        out = []
+        for r in rows[1:]:
+            d = {}
+            for c in keep:
+                if not c:
+                    continue
+                v = r[head.index(c)] if head.index(c) < len(r) else None
+                if isinstance(v, (_dt.datetime, _dt.date, _dt.time, _dt.timedelta)):
+                    raise ValueError(f'participants_csv column {c!r} holds a date/time cell: never carried')
+                if isinstance(v, float) and v.is_integer():
+                    v = int(v)
+                d[c] = '' if v is None else str(v).strip()
+            out.append(d)
+        return out
+    import io as _io
+    txt = open(path, encoding='utf-8-sig', errors='replace').read()
+    dl = '\t' if txt.count('\t') > txt.count(',') else ','
+    return [{c: r_.get(c, '') for c in keep} for r_ in csv.DictReader(_io.StringIO(txt), delimiter=dl)]
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--id', required=True)
@@ -799,6 +1198,17 @@ def main(argv=None):
     plan = load_plan(a.id)
     row = load_row(plan['cid'])
     cfg = json.load(open(a.config)) if a.config and os.path.exists(a.config) else {}
+    if cfg.get('source_release'):
+        # dataset config (fixed private copies of OpenNeuro datasets): the snapshot actually copied (DOI, URL, year) beats
+        # the census row, which can name an older snapshot (review openneuro_ds004830/ds006460/ds007420 P1-1)
+        row = dict(row)
+        for k_, rk_ in (('doi', 'doi'), ('url', 'url'), ('year', 'publication_year')):
+            if cfg['source_release'].get(k_):
+                row[rk_] = str(cfg['source_release'][k_])
+    global SOURCE_NO_NIRS_SUFFIX
+    SOURCE_NO_NIRS_SUFFIX = bool(cfg.get('source_bids_no_nirs_suffix'))
+    facts_mod.merge_file(cfg, a.id)
+    facts_mod.apply_config(cfg)   # facts block (lane facts): wavelengths with provenance; validates every fact
     if not cfg.get('wavelengths'):
         # device wavelengths stated by the source metadata or the paper (census fields): hemoglobin-only exports
         # carry none, and MNE's SNIRF reader refuses files without probe wavelengths
@@ -816,6 +1226,17 @@ def main(argv=None):
     if (fmt in ('snirf', 'nirs') or (fmt == 'nirx' and cfg.get('enumerate_nirx'))) and not cfg.get('no_enumerate'):
         recs, by['added_from_listing'], by['listing_copies'] = add_census_gaps(recs, fmt, (plan.get('local_path') if plan.get('local_path') and os.path.isdir(plan['local_path']) else row['local_path']), a.work, cfg,
                                                                               known=[x.get('path') for x in meas.get('recordings', []) if x.get('path')])
+    if cfg.get('nirx_fill'):
+        if fmt != 'nirs':
+            print(f'CONVERT_FAIL nirx_fill needs the nirs format (selected format {fmt})')
+            return 3
+        recs, by['nirx_only_added'], by['nirx_with_nirs'] = add_nirx_fill(
+            recs, (plan.get('local_path') if plan.get('local_path') and os.path.isdir(plan['local_path'])
+                   else row['local_path']), a.work, cfg)
+    if fmt == 'table' and cfg.get('list_archive_members'):
+        recs, by['added_from_archive_listing'] = add_archive_members(
+            recs, (plan.get('local_path') if plan.get('local_path') and os.path.isdir(plan['local_path'])
+                   else row['local_path']), a.work, cfg)
     os.makedirs(a.work, exist_ok=True)
     if os.path.exists(a.out) and os.listdir(a.out):
         print(f'CONVERT_FAIL output exists and is not empty: {a.out}')
@@ -841,7 +1262,9 @@ def main(argv=None):
         for r in recs:
             m = krx.search(r['path'])
             if m:
-                grp.setdefault(m.group('key'), []).append(r['path'])
+                key_ = m.group('key') if 'key' in krx.groupindex else ''.join(g for g in m.groups() if g)
+                if r['path'] not in grp.setdefault(key_, []):
+                    grp[key_].append(r['path'])
         for k, v in grp.items():
             # release files of the recording the census did not list as tables (e.g. the event file): re.sub on the
             # first grouped path
@@ -850,10 +1273,29 @@ def main(argv=None):
                 if extra not in v:
                     v.append(extra)
         recs = [{'format': 'table', 'path': sorted(v)[0], 'files': sorted(v), 'fp': None} for k, v in sorted(grp.items())]
+    if cfg.get('expand'):
+        # one release file holds several recordings (cell array subject x task, HDF5 group per participant): one
+        # planned recording per index combination; the reader formats its variable paths with the 0-based indices
+        import itertools
+        axes = cfg['expand']['axes']
+        recs = [dict(r, part=dict(zip(axes, combo)), fp=None) for r in recs
+                for combo in itertools.product(*[(list(v) if isinstance(v, list) else range(int(v))) for v in axes.values()])]
+    root = (plan.get('local_path') if plan.get('local_path') and os.path.isdir(plan['local_path']) else row['local_path'])
+    n_alt = apply_extra_files_alt(recs, root, cfg.get('extra_files_alt')) if cfg.get('extra_files_alt') else 0
+    if n_alt:
+        recs.sort(key=lambda r: r['path'])
+    try:
+        pin, pin_prov = load_label_pin(cfg, root)
+    except ValueError as ex:
+        print(f'CONVERT_FAIL {ex}')
+        return 4
+    st = Stager(root, a.work)
+    if cfg.get('epochs'):
+        # epoch-only release (lane 9 E): every epoch (trial segment) of a file is its own planned recording -> its own
+        # run; segments are never concatenated
+        recs = expand_epochs(recs, cfg, lambda v: st.resolve_many([v])[v])
     if a.limit:
         recs = recs[: a.limit]
-    root = (plan.get('local_path') if plan.get('local_path') and os.path.isdir(plan['local_path']) else row['local_path'])
-    st = Stager(root, a.work)
     csub = census_subject_fn()
     ctx = re.findall(r'[A-Za-z]{3,}', ' '.join(row.get(k) or '' for k in (
         'dataset_title', 'description_short', 'tasks', 'paradigm', 'device', 'repository', 'creators', 'paper_title',
@@ -862,10 +1304,11 @@ def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
     tmpl = re.findall(r'[A-Za-z]{3,}', ''.join(open(os.path.join(here, f), encoding='utf-8').read()
                                               for f in ('dataset_text.py', 'bids_writer.py', 'readers.py',
-                                                        'readers_vendor.py', 'readers_table.py')))
+                                                        'readers_vendor.py', 'readers_table.py', 'readers_artinis.py',
+                                                        'readers_shimadzu_omm.py')))
     ctx += tmpl + [str(k) for k in (meas.get('exts') or {})]     # our own template words and file extensions
     ctx += [str(cfg.get('task') or '')] + re.findall(r'[A-Za-z]{3,}', str(cfg.get('task_regex') or ''))
-    lab = Labeler(ctx)
+    lab = Labeler(ctx, pin=pin)
     # census task labels from title/description keywords are guesses (a review found a wrong 'motorimagery'):
     # only labels the census read from file names / BIDS entities are used; otherwise 'unknown' unless configured
     default_task = cfg.get('task') or (bw.slug((row.get('tasks') or '').split(';')[0], 'unknown')
@@ -874,6 +1317,14 @@ def main(argv=None):
     planned = []
     for r in recs:
         e = entities(r['path'], cfg, csub(r['path'].replace('!', '/')))
+        if r.get('part') is not None:
+            pv = {k: (v + 1 if isinstance(v, int) else v) for k, v in r['part'].items()}   # 1-based in labels
+            ents_ = (cfg.get('expand') or cfg.get('epochs') or {}).get('entities') or {}
+            for k_, tmpl in ents_.items():
+                e[k_] = str(tmpl).format(**pv)
+            if 'sub' in ents_:
+                e['_sub_rule'] = 'regex'
+                e.pop('_cand', None)
         sub = lab(e['sub'], bids=e.get('_sub_rule') == 'bids')
         ses = bw.slug(e['ses']) if e.get('ses') else None
         task = bw.slug(task_from_conditions(r, cfg) or e.get('task') or default_task)
@@ -933,8 +1384,28 @@ def main(argv=None):
                 len({p['run'] for p in items}) < len(items):
             for i, p in enumerate(sorted(items, key=lambda x: x['rec']['path']), 1):
                 p['run'] = i
+    if cfg.get('optodes_avoid_regex'):
+        # dataset config with evidence (optodes_avoid_evidence): runs whose source probe positions differ from the
+        # positions every other run of the session shares (e.g. one optode set copied onto another) are processed last,
+        # so the session optodes.tsv / coordsystem.json come from a run with the shared positions; labels and run
+        # numbers are already fixed above, the files of the avoided runs keep their positions as released
+        arx_ = re.compile(cfg['optodes_avoid_regex'])
+        planned.sort(key=lambda p_: bool(arx_.search(p_['rec']['path'])))
     report = {'id': a.id, 'cid': plan['cid'], 'format': fmt, 'formats_seen': dict(by), 'n_selected': len(recs),
               'recordings': [], 'errors': [], 'subject_rules': dict(Counter(p['sub_rule'] for p in planned))}
+    if n_alt:
+        report['extra_files_alt_used'] = n_alt
+    if pin is not None:
+        # every planned recording of a pinned code carries the deposited label (by construction; checked here so that a
+        # later code path that re-labels cannot pass silently)
+        bad_ = [r_ for r_, l_ in lab.map.items() if r_ in pin and l_ != pin[r_]]
+        bad_ += [l_ for l_, n_ in Counter(lab.map.values()).items() if n_ > 1]
+        if bad_:
+            print(f'CONVERT_FAIL subject_label_pin: {len(bad_)} recordings would not keep the deposited label')
+            return 4
+        report['label_pin'] = {'provenance': pin_prov, 'codes': len(pin), 'used': len(lab.pin_used),
+                               'new_codes': sorted(v for k, v in lab.map.items() if k not in pin),
+                               'deposited_labels_absent': len(set(pin.values()) - {p['sub'] for p in planned})}
     optodes_done = {}
     part_extra = {}
     n_ok = 0
@@ -947,9 +1418,16 @@ def main(argv=None):
         ddir = os.path.join(a.out, f"sub-{p['sub']}", *( [f"ses-{p['ses']}"] if p['ses'] else []), 'nirs')
         os.makedirs(ddir, exist_ok=True)
         out_snirf = os.path.join(ddir, stem + '_nirs.snirf')
-        rr = {'bids': os.path.relpath(out_snirf, a.out), 'format': fmt}
+        rfmt = 'nirx' if r.get('nirx_fill') else fmt     # nirx_fill: NIRx raw sets without a .nirs export
+        rr = {'bids': os.path.relpath(out_snirf, a.out), 'format': rfmt}
+        if r.get('nirx_fill'):
+            rr['nirx_fill'] = True
+        lp = None
+        # file extensions of the converted source files (README inventory: converted table/mat/fif sources are not
+        # "other files"); no source path is kept
+        rr['src_exts'] = [os.path.splitext(inner_path(f_))[1].lower().lstrip('.') for f_ in (r.get('files') or [r['path']])]
         try:
-            if fmt == 'nirx':
+            if rfmt == 'nirx':
                 vps = st.siblings(r['path'], nirx_ext)
                 loc = st.resolve_many(vps)
                 d = os.path.join(a.work, 'nirx', f'{i:05d}')
@@ -978,6 +1456,8 @@ def main(argv=None):
                 if src.meta.get('_participant'):
                     part_extra.setdefault(p['sub'], src.meta['_participant'])
                 src.meta.pop('_participant', None)
+                if cfg.get('sidecar_meta'):   # device fields stated by the release (was dropped here, dans_zym_vewk)
+                    src.meta.update(cfg['sidecar_meta'])
                 write_snirf(prepare(src, cfg, r['path']), out_snirf, p['sub'])
                 rr['source_files'] = len(r['files'])
             else:
@@ -991,12 +1471,42 @@ def main(argv=None):
                                          f"{cfg['data_type_override'].get('dataType')}"
                                          f"{('/' + cfg['data_type_override']['dataTypeLabel']) if cfg['data_type_override'].get('dataTypeLabel') else ''} "
                                          f"({cfg['data_type_override'].get('evidence', 'dataset config')}); values unchanged")
+                    if cfg.get('exclude_hbt') or cfg.get('hbt_separate_block'):
+                        raise ValueError('exclude_hbt / hbt_separate_block are not implemented for SNIRF sources '
+                                         '(sanitized copy)')
+                    if (cfg.get('facts') or {}).get('hb_unit'):
+                        raise ValueError('facts.hb_unit is not implemented for SNIRF sources (sanitized copy)')
+                    # length_unit_override_regex (fix1108, figshare_collection_6429713): the override applies only to
+                    # the release paths it matches (studies of one release recorded with different probe files)
+                    luo = cfg.get('length_unit_override') if not cfg.get('length_unit_override_regex') or \
+                        re.search(cfg['length_unit_override_regex'], r['path']) else None
+                    if luo:
+                        rr['length_unit_forced'] = luo
                     rr['edits'] = sanitized_copy(lp, out_snirf, p['sub'], cfg.get('length_unit'),
-                                                 force_unit=cfg.get('length_unit_override'),
+                                                 force_unit=luo,
                                                  data_type_override=cfg.get('data_type_override'))
                     if rr['edits'].get('transposed_data'):
                         src.notes.append('dataTimeSeries stored channel x time in the source is written time x channel '
                                          '(SNIRF layout); values unchanged')
+                    pfr = cfg.get('probe_from_session_run')
+                    if pfr and re.search(pfr['regex'], r['path']):
+                        donor = next((q for q in planned if q['sub'] == p['sub'] and q['ses'] == p['ses']
+                                      and not re.search(pfr['regex'], q['rec']['path'])), None)
+                        if donor is None:
+                            rr['probe_from_run_skipped'] = 'no other run in the session'
+                        else:
+                            dlp = st.resolve_many([donor['rec']['path']])[donor['rec']['path']]
+                            got_ = probe_from_session_run(out_snirf, lp, dlp)
+                            dst_ = f"task-{donor['task']}" + (f"_acq-{donor['acq']}" if donor['acq'] else '') + \
+                                (f"_run-{donor['run']}" if donor['run'] is not None else '')
+                            if isinstance(got_, list):
+                                rr['probe_from_run'] = dst_
+                                rr['probe_optodes_replaced'] = got_
+                                src.notes.append('in files whose source probe repeats optode coordinates, the 3-D probe '
+                                                 'positions are those of another run of the same session (dataset config '
+                                                 'probe_from_session_run, see Known issues)')
+                            else:
+                                rr['probe_from_run_skipped'] = got_
                     rr['events_src_raw'], rr['events_src_unique'] = source_event_rows(lp)
                 elif fmt == 'table':
                     rd = cfg.get('reader', 'table')
@@ -1004,11 +1514,13 @@ def main(argv=None):
                         src = read_homer_mat(lp, stim_from_aux=bool(cfg.get('stim_from_aux')),
                                              aux_columns=cfg.get('aux_columns'), aux_threshold=cfg.get('aux_threshold'))
                     elif rd == 'arrays':
-                        src = read_arrays(lp, cfg['arrays'])
+                        src = read_arrays(lp, cfg['arrays'], part=r.get('part'))
                     elif rd == 'mne_fif':
-                        src = read_mne_fif(lp)
+                        src = read_mne_fif(lp, kind_map=cfg.get('fif_kind_map'))
+                    elif rd == 'epochs':
+                        src = read_epoch(lp, cfg['epochs'], r['part'])
                     else:
-                        src = VENDOR[rd](lp) if rd != 'table' else read_table(lp, cfg['table'])
+                        src = VENDOR[rd](lp, **(cfg.get('reader_kw') or {})) if rd != 'table' else read_table(lp, cfg['table'])
                     if src.meta.get('_participant'):
                         part_extra.setdefault(p['sub'], src.meta['_participant'])
                     src.meta.pop('_participant', None)
@@ -1043,28 +1555,44 @@ def main(argv=None):
                     write_snirf(prepare(src, cfg, r['path']), out_snirf, p['sub'])
             if src.n_times < 2:
                 raise ValueError('zero-size recording: fewer than 2 samples in the source file')
-            out = read_snirf(out_snirf)
+            # hbt_separate_block: every data block is re-read so the round trip compares every channel
+            out = read_snirf_all_blocks(out_snirf) if cfg.get('hbt_separate_block') else read_snirf(out_snirf)
             out.meta.update({k: v for k, v in src.meta.items() if not k.startswith('_')})
             for s_out, s_src in zip(out.stims, src.stims):
                 s_out.duration_known = s_src.duration_known
             cmp_ = compare(src, out)
+            # single-file table sources only (file groups / NIRx have no single source path: lp is unset there)
+            if fmt == 'table' and cfg.get('reader', 'table') == 'table' and not r.get('files'):
+                check_source_rows(cmp_, lp, cfg['table'], out.n_times)
             rr.update(cmp_)
             rr.update(mne_check(out_snirf))
             rr['notes'] = src.notes
+            if src.meta.get('_regular_time_from_frame'):
+                rr['regular_time_from_frame'] = src.meta['_regular_time_from_frame']
             # sidecars
             side = bw.nirs_sidecar(out, p['task'], cfg.get('sidecar_extra'))
+            side.update(facts_mod.sidecar(cfg))
+            if cfg.get('epochs'):
+                # one released epoch per file (BIDS RecordingType epoched + EpochLength)
+                side['RecordingType'] = 'epoched'
+                side['EpochLength'] = side['RecordingDuration']
             bw.write_json(os.path.join(ddir, stem + '_nirs.json'), side)
             h, rows = bw.channels_rows(out)
-            if fmt == 'snirf' and r['path'].endswith('_nirs.snirf'):
+            if fmt == 'snirf' and _snirf_base(r['path']) is not None:
                 sc_ = source_bids_tsv(st, r['path'], '_channels.tsv')
                 if sc_:
-                    h, rows, nm_ = bw.merge_source_channels(h, rows, sc_)
+                    h, rows, nm_ = bw.merge_source_channels(h, rows, sc_, tuple(cfg.get('source_channels_skip_cols') or ()),
+                                                             tuple(cfg.get('source_channels_extra_cols') or ()))
                     rr['channels_from_source'] = nm_
                 sj_ = source_bids_json(st, r['path'], '_nirs.json')
                 if sj_:
+                    # source_nirs_json_drop (dataset config): source sidecar keys not carried over (ds006673:
+                    # SourceDataRawFileName holds the acquisition date and time)
                     keep = {k: v for k, v in sj_.items() if k not in side and k not in (
                         'TaskName', 'SamplingFrequency', 'NIRSChannelCount', 'NIRSSourceOptodeCount',
-                        'NIRSDetectorOptodeCount', 'RecordingDuration')}
+                        'NIRSDetectorOptodeCount', 'RecordingDuration') and k not in (cfg.get('source_nirs_json_drop') or ())}
+                    if cfg.get('source_nirs_json_drop'):
+                        rr['nirs_json_dropped'] = sorted(k for k in sj_ if k in cfg['source_nirs_json_drop'])
                     if keep:
                         side.update(keep)
                         bw.write_json(os.path.join(ddir, stem + '_nirs.json'), side)
@@ -1088,14 +1616,33 @@ def main(argv=None):
                                                  '; which channels are short is not stated in the source')
                 bw.write_json(os.path.join(ddir, stem + '_nirs.json'), side)
                 rr.setdefault('notes', []).append('ShortChannelCount moved to ShortChannelCountNote (no short_channel column)')
+            rows = facts_mod.channels_units(h, rows, cfg)
             bw.write_tsv(os.path.join(ddir, stem + '_channels.tsv'), h, rows)
             est = {}
             h, rows = bw.events_rows(out, est)
             rr['events_stats'] = est
-            src_ev = source_events_tsv(st, r['path']) if fmt == 'snirf' else None
+            # config source_events_tsv: false -> build events.tsv from the SNIRF stim groups even when the source is BIDS
+            # (ds008798: the source events.tsv gives onsets in samples)
+            src_ev = source_events_tsv(st, r['path']) if fmt == 'snirf' and cfg.get('source_events_tsv', True) else None
             if src_ev is not None:
                 # BIDS source: its events.tsv is the curated event list (copied as is; the SNIRF stim stays in the file)
                 h, rows = src_ev
+                if cfg.get('source_events_samples'):
+                    # dataset config (NeuroDOT exports ds007473/ds007463/ds007816): the source events.tsv gives onset and
+                    # duration in samples although BIDS requires seconds; onset_s = onset / fs and duration_s = duration / fs
+                    # (sample index 0 = time[0]: checked against the SNIRF stim onsets, events_tsv_onsets_in_stim below)
+                    fs_ = out.sampling_frequency()
+                    oi_s = h.index('onset')
+                    di_s = h.index('duration') if 'duration' in h else None
+                    conv_ = []
+                    for x in rows:
+                        x = list(x)
+                        x[oi_s] = f'{float(x[oi_s]) / fs_:.6f}'.rstrip('0').rstrip('.')
+                        if di_s is not None and x[di_s] not in ('', 'n/a'):
+                            x[di_s] = f'{float(x[di_s]) / fs_:.6f}'.rstrip('0').rstrip('.')
+                        conv_.append(x)
+                    rows = conv_
+                    rr['events_samples_to_s'] = fs_
                 try:
                     oi = h.index('onset')
                     son = np.array(sorted({float(x[0]) - float(out.time[0]) for st_ in out.stims
@@ -1123,12 +1670,36 @@ def main(argv=None):
                 rr['events_replaced_stim_rows'] = est.get('raw_rows', 0)
                 rr['notes'] = list(rr.get('notes') or []) + [cfg.get('events_source_note') or
                                                              f"events.tsv from {rr['events_from']} (dataset config)"]
-            if rows and cfg.get('events_columns_from'):
+            if rows and wants_event_columns(cfg):
                 h, rows, hit_ = events_columns_from(root, cfg, h, rows)
                 rr['events_columns_from'] = hit_
                 if not hit_:
                     raise ValueError('events_columns_from: no unique release event table matches this recording')
+            tmap_ = cfg.get('trial_type_map') or {}
+            if rows and tmap_ and 'trial_type' in h and rr.get('events_from') != 'source_events_tsv':
+                # SNIRF sources keep their stim names in the file; events.tsv gets the configured spelling (ds008798)
+                ti_ = h.index('trial_type')
+                rows = [list(x[:ti_]) + [tmap_.get(str(x[ti_]), x[ti_])] + list(x[ti_ + 1:]) for x in rows]
             rr['events_tsv'] = len(rows)
+            # largest onset / onset+duration in s and unparsable onsets (gate: values far beyond the recording mean a
+            # wrong unit, e.g. samples; ds008798 source onsets and durations were in samples)
+            oi_ = h.index('onset') if 'onset' in h else 0
+            di_ = h.index('duration') if 'duration' in h else None
+            ons_, ends_, bad_ = [], [], 0
+            for x in rows:
+                try:
+                    o_ = float(x[oi_])
+                except (TypeError, ValueError, IndexError):
+                    bad_ += 1
+                    continue
+                ons_.append(o_)
+                try:
+                    ends_.append(o_ + float(x[di_])) if di_ is not None else None
+                except (TypeError, ValueError, IndexError):
+                    pass
+            rr['events_max_onset_s'] = max(ons_ + ends_) if (ons_ or ends_) else None
+            rr['events_min_onset_s'] = min(ons_) if ons_ else None
+            rr['events_onset_unparsable'] = bad_
             if rows:
                 bw.write_tsv(os.path.join(ddir, stem + '_events.tsv'), h, rows)
             okey = (p['sub'], p['ses'])
@@ -1213,6 +1784,8 @@ def main(argv=None):
     report['subjects'] = len(subs)
     report['subjects_census'] = row.get('subjects_measured')
     report['subjects_expected'] = cfg.get('subjects_expected')
+    # runs whose source stim marks run past the signal (stated in known_issues with evidence): gate warns instead of failing
+    report['events_beyond_recording_ok'] = list(cfg.get('events_beyond_recording_ok') or [])
     if cfg.get('acq_same_recording'):
         # dataset config: files that differ only in acq are one acquisition stored twice (e.g. raw moments and
         # processed moments): the duration is counted once per sub/ses/task/run
@@ -1238,10 +1811,7 @@ def main(argv=None):
     if pc:                           # a per-subject table of the release that is not a BIDS participants.tsv
         try:
             lp = st.resolve_many([pc['path']])[pc['path']]
-            import io as _io
-            txt = open(lp, encoding='utf-8-sig', errors='replace').read()
-            dl = '\t' if txt.count('\t') > txt.count(',') else ','
-            for r_ in csv.DictReader(_io.StringIO(txt), delimiter=dl):
+            for r_ in participants_table_rows(lp, pc):
                 raw = str(r_.get(pc['id_col'], '')).strip()
                 m = re.search(pc.get('id_regex', '(.*)'), raw)
                 if not m:
@@ -1270,10 +1840,22 @@ def main(argv=None):
     with open(os.path.join(a.out, 'README'), 'w', encoding='utf-8') as f:
         f.write(dataset_text.readme(row, plan, report, fmt, tasks, cfg, part, meas, src_dd))
     ev_tasks = {p['task'] for p, rr in zip(planned, report['recordings']) if rr.get('ok') and rr.get('events_tsv')}
-    ejs = dict(bw.EVENTS_JSON)
-    for c_, d_ in ((cfg.get('events_columns_from') or {}).get('descriptions') or {}).items():
-        ejs[c_] = d_ if isinstance(d_, dict) else {'Description': str(d_)}
     for tk in sorted(ev_tasks):
+        ejs = dict(bw.EVENTS_JSON)
+        if cfg.get('source_events_json'):
+            # dataset config: column descriptions of the source per-run *_events.json files of this task are carried
+            # into task-<task>_events.json (onset/duration keep our text unless the config describes them)
+            for p_, rr_ in zip(planned, report['recordings']):
+                if p_['task'] != tk or not rr_.get('ok'):
+                    continue
+                sj_ = source_bids_json(st, p_['rec']['path'], '_events.json') or {}
+                for c_, d_ in sj_.items():
+                    if c_ not in ('onset', 'duration') and isinstance(d_, dict) and c_ not in ejs:
+                        ejs[c_] = d_
+                    elif c_ not in ('onset', 'duration') and isinstance(d_, dict) and c_ in bw.EVENTS_JSON and ejs[c_] is bw.EVENTS_JSON[c_]:
+                        ejs[c_] = d_
+        for c_, d_ in ((cfg.get('events_columns_from') or {}).get('descriptions') or {}).items():
+            ejs[c_] = d_ if isinstance(d_, dict) else {'Description': str(d_)}
         bw.write_json(os.path.join(a.out, f'task-{tk}_events.json'), ejs)
     os.makedirs(os.path.join(a.out, 'code'), exist_ok=True)
     report['allow_failures'] = bool(cfg.get('allow_failures'))
@@ -1285,6 +1867,9 @@ def main(argv=None):
                                    'rt_all')}
     summ['converter_commit'] = a.commit
     bw.write_json(os.path.join(a.out, 'code', 'summary.json'), summ)
+    if facts_mod.code_json(cfg):
+        bw.write_json(os.path.join(a.out, 'code', 'facts.json'), facts_mod.code_json(cfg))
+        report['facts'] = {k: {'value': v['value'], 'confidence': v['confidence']} for k, v in cfg['facts'].items()}
     bw.write_json(os.path.join(a.work, 'conversion_report.json'), report)
     tf = os.path.join(a.work, 'forbidden_tokens.txt')
     with open(tf, 'w', encoding='utf-8') as f:

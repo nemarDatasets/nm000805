@@ -2,7 +2,7 @@
 
 * read_arrays(path, cfg)  MATLAB / NumPy .npz containers holding the signals as separate arrays (one per wavelength or
   Hb kind, or one channel x time array with a names array). Config block `arrays`:
-    container   mat | npz
+    container   mat | npz | h5 (plain HDF5, read lazily; '@name' walks an attribute; datasets as stored)
     signals     list of {var, kind, transpose} (kind HbO|HbR|HbT|raw:<nm>, one array = one kind, column k = channel k)
                 or {var, transpose, names_var, kind_regex {kind: regex on the name}, pair_regex (2 groups: source,
                 detector)}; `var` walks struct fields / dict keys with '.', cells / lists with '[i]' (0-based)
@@ -40,7 +40,14 @@ def walk(obj, path):
     o = obj
     for name, idx in _TOK.findall(path):
         if name:
-            if isinstance(o, dict):
+            if name == '*' and isinstance(o, dict):
+                ks = [k for k in o if not str(k).startswith('__')]
+                if len(ks) != 1:
+                    raise KeyError(f'* needs exactly one top-level variable, found {ks}')
+                o = o[ks[0]]           # the file's single variable, whatever its name (cnt_<task>)
+            elif name.startswith('@'):
+                o = o.attrs[name[1:]]          # HDF5 attribute
+            elif isinstance(o, dict) or (hasattr(o, 'keys') and hasattr(o, 'attrs')):
                 o = o[name]
             elif isinstance(o, np.ndarray) and o.dtype.names and name in o.dtype.names:
                 o = o[name]
@@ -56,6 +63,9 @@ def walk(obj, path):
 
 
 def _load(path, container):
+    if container == 'h5':
+        import h5py
+        return h5py.File(path, 'r')          # read lazily: only the walked datasets are loaded
     if container == 'npz':
         z = np.load(path, allow_pickle=False)
         return {k: z[k] for k in z.files}
@@ -64,8 +74,10 @@ def _load(path, container):
 
 
 def _names(v):
+    if isinstance(v, bytes):
+        v = v.decode('utf-8', 'replace')
     if isinstance(v, str):
-        return [v]
+        return [v] if '\n' not in v else [x for x in v.splitlines() if x.strip()]
     a = np.asarray(v, dtype=object).ravel()
     out = []
     for x in a:
@@ -73,7 +85,7 @@ def _names(v):
             x = x.ravel()
             x = x[0] if x.size == 1 and not np.issubdtype(x.dtype, np.number) else \
                 ''.join(map(chr, x.astype(int))) if x.dtype.kind in 'iuf' else ''.join(map(str, x))
-        out.append(str(x).strip())
+        out.append(x.decode('utf-8', 'replace').strip() if isinstance(x, bytes) else str(x).strip())
     return out
 
 
@@ -118,8 +130,27 @@ def _stims_from(m, t, evs):
     return stims
 
 
-def read_arrays(path, cfg) -> Recording:
-    m = _load(path, cfg.get('container', 'mat'))
+def _fmt_paths(cfg, part):
+    """Variable paths with '{axis}' placeholders filled by the 0-based indices of one expanded recording."""
+    if not part:
+        return cfg
+    import json as _json
+    txt = _json.dumps(cfg)
+    for k, v in part.items():
+        txt = txt.replace('{' + k + '}', str(v))
+    return _json.loads(txt)
+
+
+_CACHE = {}
+
+
+def read_arrays(path, cfg, part=None) -> Recording:
+    cfg = _fmt_paths(cfg, part)
+    key = (path, cfg.get('container', 'mat'))
+    if key not in _CACHE:          # one file read once for all its expanded recordings
+        _CACHE.clear()
+        _CACHE[key] = _load(path, key[1])
+    m = _CACHE[key]
     if cfg.get('skip_if_zero_var'):
         try:
             z = np.asarray(walk(m, cfg['skip_if_zero_var']), dtype=float)
@@ -155,7 +186,10 @@ def read_arrays(path, cfg) -> Recording:
                     sds.append(None)
             parts.append((a, kinds, sds))
         else:
-            parts.append((a, [sp['kind']] * a.shape[1], [None] * a.shape[1]))
+            # 'channel': the release states which channel this one-column array is (cell column k = channel k)
+            parts.append((a, [sp['kind']] * a.shape[1],
+                          [(int(sp['channel']), int(sp['channel']))] if 'channel' in sp and a.shape[1] == 1 else
+                          [None] * a.shape[1]))
     nt = {p[0].shape[0] for p in parts}
     if len(nt) != 1:
         raise ValueError(f'signal arrays differ in samples: {sorted(nt)}')
@@ -195,6 +229,9 @@ def read_arrays(path, cfg) -> Recording:
     rec.notes.append(fs_note)
     if plist is not None:
         rec.notes.append(f"source/detector of each channel as stated by the release ({cfg.get('pairs_source', 'config')})")
+    elif any('channel' in sp for sp in cfg['signals']):
+        rec.notes.append(f"one array per channel and wavelength; source/detector indices are the release's channel numbers "
+                         f"({cfg.get('channels_source', 'dataset config')})")
     elif all(s is None for p in parts for s in p[2]):
         rec.notes.append('signal arrays without a probe layout: source/detector indices are the channel numbers')
     else:
@@ -206,8 +243,18 @@ def read_arrays(path, cfg) -> Recording:
     return rec
 
 
-def read_mne_fif(path) -> Recording:
+def read_mne_fif(path, kind_map=None) -> Recording:
+    """kind_map (dataset config `fif_kind_map`): re-types FIF channel labels the release itself documents as something
+    else, e.g. {"hbr": {"kind": "dOD", "wavelength": 760}, "hbo": {"kind": "dOD", "wavelength": 850},
+    "evidence": "<quote/location>"}. Only kind 'dOD' (optical density, SNIRF 99999/dOD with a wavelength) is supported;
+    values are written unchanged."""
     import mne
+    km = {k: v for k, v in (kind_map or {}).items() if k != 'evidence'}
+    for k, v in km.items():
+        if not isinstance(v, dict) or v.get('kind') != 'dOD' or not v.get('wavelength'):
+            raise ValueError(f'fif_kind_map[{k!r}]: only {{"kind": "dOD", "wavelength": <nm>}} is supported')
+    if km and not (kind_map or {}).get('evidence'):
+        raise ValueError('fif_kind_map needs an "evidence" quote from the release')
     raw = mne.io.read_raw_fif(path, preload=True, verbose='ERROR')
     picks = mne.pick_types(raw.info, fnirs=True, exclude=[])
     if not len(picks):
@@ -221,10 +268,13 @@ def read_mne_fif(path) -> Recording:
             raise ValueError(f"fnirs channel name {info['ch_names'][p]!r} is not 'S<s>_D<d> <kind>'")
         sd.append((int(mm.group(1)), int(mm.group(2))))
         kinds.append(mm.group(3))
-    wl = sorted({float(k) for k in kinds if k not in ('hbo', 'hbr')})
+    wl = sorted({float(km[k]['wavelength']) if k in km else float(k) for k in kinds if k in km or k not in ('hbo', 'hbr')})
     x = raw.get_data(picks=picks).T
     chans = []
     for (s, d), k, p in zip(sd, kinds, picks):
+        if k in km:          # release-documented optical density at a stated wavelength (config fif_kind_map)
+            chans.append(Channel(s, d, wl.index(float(km[k]['wavelength'])) + 1, PROCESSED, 'dOD', ''))
+            continue
         unit = 'M' if k in ('hbo', 'hbr') else ''      # MNE stores hbo/hbr in mol/L (FIFF unit 'mol')
         chans.append(Channel(s, d, 0, PROCESSED, {'hbo': 'HbO', 'hbr': 'HbR'}[k], unit) if k in ('hbo', 'hbr') else
                      Channel(s, d, wl.index(float(k)) + 1, CW_AMPLITUDE, '', ''))
@@ -253,8 +303,15 @@ def read_mne_fif(path) -> Recording:
         rec.notes.append(f'optode positions from the FIF channel locations (metres, coordinate frame {frame})')
     else:
         rec.notes.append('FIF channel locations incomplete: no optode positions written')
-    rec.notes.append('MNE-Python FIF raw read with mne.io.read_raw_fif; source/detector from the channel names; '
-                     'hbo/hbr values in mol/L as stored by MNE; annotations -> events (onsets relative to the first sample)')
+    if km:
+        rec.notes.append('MNE-Python FIF raw read with mne.io.read_raw_fif; source/detector from the channel names; '
+                         'annotations -> events (onsets relative to the first sample)')
+        rec.notes.append('FIF channel labels re-typed as optical density (SNIRF dataType 99999, dataTypeLabel dOD), values '
+                         'unchanged: ' + ', '.join(f"'{k}' -> {float(v['wavelength']):g} nm" for k, v in km.items()) +
+                         f" ({kind_map['evidence']}); BIDS channel names carry the wavelength")
+    else:
+        rec.notes.append('MNE-Python FIF raw read with mne.io.read_raw_fif; source/detector from the channel names; '
+                         'hbo/hbr values in mol/L as stored by MNE; annotations -> events (onsets relative to the first sample)')
     rec.meta['_forbidden'] = []
     return rec
 

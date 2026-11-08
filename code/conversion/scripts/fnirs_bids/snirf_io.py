@@ -25,6 +25,28 @@ DATE_RX = re.compile(r'^\s*(\d{4})-(\d{2})-(\d{2})')
 
 STIM_RX = re.compile(r'stim[^/]*')      # stim1, stim01, and non-standard names such as stim1.1 or stim_A
 
+# SNIRF v1.1 metaDataTags LengthUnit/TimeUnit: "case-sensitive SI ... unit", samples "mm", "cm", "m" / "s", "ms".
+# Some writers spell the unit out (OpenNeuro ds007714/ds007719: LengthUnit 'millimeter'); MNE accepts only the
+# symbols. The spelled-out SI name is written as its symbol (same unit, value unchanged).
+UNIT_WORDS = {'millimeter': 'mm', 'millimeters': 'mm', 'millimetre': 'mm', 'millimetres': 'mm',
+              'centimeter': 'cm', 'centimeters': 'cm', 'centimetre': 'cm', 'centimetres': 'cm',
+              'meter': 'm', 'meters': 'm', 'metre': 'm', 'metres': 'm',
+              'second': 's', 'seconds': 's', 'millisecond': 'ms', 'milliseconds': 'ms'}
+# SNIRF v1.1 measurementList dataUnit: optional, "International System of Units (SI units) identifier ... should
+# follow the CMIXF-12 standard". 'dimensionless' is not a CMIXF-12 unit (a dimensionless quantity has no unit
+# symbol), so the optional field is left out of the copy; BIDS channels.tsv units then read n/a.
+NON_SI_DATA_UNITS = {'dimensionless'}
+
+
+def unit_symbol(v: str) -> str:
+    """SI symbol for a spelled-out length/time unit name (see UNIT_WORDS); anything else unchanged."""
+    return UNIT_WORDS.get(str(v).strip().lower(), v) if v else v
+
+
+def data_unit(v: str) -> str:
+    """measurementList dataUnit as kept: '' for the non-SI tokens of NON_SI_DATA_UNITS."""
+    return '' if str(v).strip().lower() in NON_SI_DATA_UNITS else v
+
 
 def _stim_key(k):
     m = re.match(r'stim(\d+)', k)
@@ -98,13 +120,14 @@ def read_snirf(path, block: str | None = None, data: str | None = None) -> Recor
                                      int(ml['wavelengthIndex'][i]) if 'wavelengthIndex' in ml else 0,
                                      int(ml['dataType'][i]),
                                      _s(ml['dataTypeLabel'][i]) if 'dataTypeLabel' in ml else '',
-                                     _s(ml['dataUnit'][i]) if 'dataUnit' in ml else '',
+                                     data_unit(_s(ml['dataUnit'][i])) if 'dataUnit' in ml else '',
                                      int(ml['dataTypeIndex'][i]) if 'dataTypeIndex' in ml else 0))
         else:
             for m in ml:
                 chans.append(Channel(_int(m, 'sourceIndex'), _int(m, 'detectorIndex'), _int(m, 'wavelengthIndex'),
                                      _int(m, 'dataType', 1), _s(m['dataTypeLabel']) if 'dataTypeLabel' in m else '',
-                                     _s(m['dataUnit']) if 'dataUnit' in m else '', _int(m, 'dataTypeIndex', 0)))
+                                     data_unit(_s(m['dataUnit'])) if 'dataUnit' in m else '',
+                                     _int(m, 'dataTypeIndex', 0)))
         if len(t) == 2 and x.shape[0] != 2:          # SNIRF allows [start, step]
             t = t[0] + t[1] * np.arange(x.shape[0])
         pr = g['probe']
@@ -139,11 +162,31 @@ def read_snirf(path, block: str | None = None, data: str | None = None) -> Recor
         if 'metaDataTags' in g:
             for k in g['metaDataTags'].keys():
                 meta[k] = _s(g['metaDataTags'][k])
-    lu = meta.get('LengthUnit', '')
+    lu = unit_symbol(meta.get('LengthUnit', ''))
     rec = Recording(x, t, chans, wl, ns, nd, sp, dp, dim, lu, sl, dl, stims,
                     {k: v for k, v in meta.items() if k in ('ManufacturerName', 'Model')}, 'snirf')
     rec.moment_orders = mo_
     rec.meta['_raw_tags'] = meta
+    return rec
+
+
+def read_snirf_all_blocks(path) -> Recording:
+    """Recording of every /nirs/dataN block of the first nirs group, channels concatenated in block order (data1,
+    data2, ...); all blocks must share one time vector. n_block1 = channel count of data1 (0 for a single block)."""
+    with h5py.File(path, 'r') as f:
+        nb = nirs_blocks(f)
+        dbs = data_blocks(f[nb[0]]) if nb else []
+    rec = read_snirf(path, data=dbs[0] if dbs else None)
+    if len(dbs) < 2:
+        return rec
+    n1 = len(rec.channels)
+    for db in dbs[1:]:
+        r2 = read_snirf(path, data=db)
+        if not np.array_equal(r2.time, rec.time):
+            raise ValueError(f'{db}: time vector differs from {dbs[0]}')
+        rec.data = np.column_stack([rec.data, r2.data])
+        rec.channels = rec.channels + r2.channels
+    rec.n_block1 = n1
     return rec
 
 
@@ -167,25 +210,40 @@ def write_snirf(rec: Recording, path, subject_id: str, date: str = 'unknown', ti
         for k in ('ManufacturerName', 'Model'):
             if rec.meta.get(k):
                 _wstr(md, k, rec.meta[k])
-        d = g.create_group('data1')
-        d.create_dataset('dataTimeSeries', data=np.asarray(rec.data, dtype=np.float64))
-        d.create_dataset('time', data=np.asarray(rec.time, dtype=np.float64))
-        for i, c in enumerate(rec.channels, 1):
-            m = d.create_group(f'measurementList{i}')
-            m.create_dataset('sourceIndex', data=np.int32(c.source))
-            m.create_dataset('detectorIndex', data=np.int32(c.detector))
-            m.create_dataset('wavelengthIndex', data=np.int32(c.wavelength))
-            m.create_dataset('dataType', data=np.int32(c.data_type))
-            m.create_dataset('dataTypeIndex', data=np.int32(0))
-            if c.data_type_label:
-                _wstr(m, 'dataTypeLabel', c.data_type_label)
-            if c.data_unit:
-                _wstr(m, 'dataUnit', c.data_unit)
+        nch = len(rec.channels)
+        n1 = rec.n_block1 if 0 < rec.n_block1 < nch else nch
+        for bi, (lo, hi) in enumerate(((0, n1), (n1, nch)), 1):
+            if hi <= lo:
+                continue
+            d = g.create_group(f'data{bi}')
+            d.create_dataset('dataTimeSeries', data=np.asarray(rec.data[:, lo:hi], dtype=np.float64))
+            d.create_dataset('time', data=np.asarray(rec.time, dtype=np.float64))
+            for i, c in enumerate(rec.channels[lo:hi], 1):
+                m = d.create_group(f'measurementList{i}')
+                m.create_dataset('sourceIndex', data=np.int32(c.source))
+                m.create_dataset('detectorIndex', data=np.int32(c.detector))
+                m.create_dataset('wavelengthIndex', data=np.int32(c.wavelength))
+                m.create_dataset('dataType', data=np.int32(c.data_type))
+                m.create_dataset('dataTypeIndex', data=np.int32(0))
+                if c.data_type_label:
+                    _wstr(m, 'dataTypeLabel', c.data_type_label)
+                if c.data_unit:
+                    _wstr(m, 'dataUnit', c.data_unit)
         for i, s in enumerate(rec.stims, 1):
             sg = g.create_group(f'stim{i}')
             _wstr(sg, 'name', s.name)
             dd = np.asarray(s.data, dtype=np.float64)
             sg.create_dataset('data', data=dd if dd.size else np.zeros((0, 3)))
+        for i, (aname, avals, aunit) in enumerate(rec.aux, 1):
+            av = np.asarray(avals, dtype=np.float64).ravel()
+            if av.shape[0] != len(rec.time):
+                raise ValueError(f'aux {aname!r} has {av.shape[0]} values, {len(rec.time)} time points')
+            ag = g.create_group(f'aux{i}')
+            _wstr(ag, 'name', aname)
+            ag.create_dataset('dataTimeSeries', data=av)
+            ag.create_dataset('time', data=np.asarray(rec.time, dtype=np.float64))
+            if aunit:
+                _wstr(ag, 'dataUnit', aunit)
         p = g.create_group('probe')
         p.create_dataset('wavelengths', data=np.asarray(rec.wavelengths, dtype=np.float64))
         if rec.pos_dim and rec.source_pos is not None:
@@ -251,6 +309,20 @@ def _fix_data_blocks(go, edits, ov):
                 del dg['dataTimeSeries']
                 dg.create_dataset('dataTimeSeries', data=np.ascontiguousarray(x.T))
                 edits['transposed_data'] = edits.get('transposed_data', 0) + 1
+        try:
+            mls = _meas_lists(dg)
+        except ValueError:
+            mls = []
+        if isinstance(mls, h5py.Group):
+            vals = [_s(v) for v in np.asarray(mls['dataUnit'][()]).ravel()] if 'dataUnit' in mls else []
+            if vals and all(v and data_unit(v) == '' for v in vals):
+                del mls['dataUnit']
+                edits['dropped_dataUnit_dimensionless'] = edits.get('dropped_dataUnit_dimensionless', 0) + len(vals)
+        else:
+            for m in mls:
+                if 'dataUnit' in m and _s(m['dataUnit']) and data_unit(_s(m['dataUnit'])) == '':
+                    del m['dataUnit']
+                    edits['dropped_dataUnit_dimensionless'] = edits.get('dropped_dataUnit_dimensionless', 0) + 1
         if ov:
             for m in _meas_lists(dg) if not isinstance(_meas_lists(dg), h5py.Group) else []:
                 lab = _s(m['dataTypeLabel']) if 'dataTypeLabel' in m else ''
@@ -264,6 +336,61 @@ def _fix_data_blocks(go, edits, ov):
                 if ov.get('dataTypeLabel'):
                     _wstr(m, 'dataTypeLabel', ov['dataTypeLabel'])
                 edits['data_type_override'] = edits.get('data_type_override', 0) + 1
+
+
+def _max_optode_index(go):
+    """Largest sourceIndex / detectorIndex used by any measurement list of a /nirs group."""
+    ms = md = 0
+    for dk in data_blocks(go):
+        try:
+            mls = _meas_lists(go[dk])
+        except ValueError:
+            continue
+        if isinstance(mls, h5py.Group):
+            s_ = np.asarray(mls['sourceIndex'][()]).ravel() if 'sourceIndex' in mls else np.zeros(0)
+            d_ = np.asarray(mls['detectorIndex'][()]).ravel() if 'detectorIndex' in mls else np.zeros(0)
+            ms, md = max([ms] + [int(v) for v in s_]), max([md] + [int(v) for v in d_])
+        else:
+            for m in mls:
+                if 'sourceIndex' in m:
+                    ms = max(ms, int(np.asarray(m['sourceIndex'][()]).ravel()[0]))
+                if 'detectorIndex' in m:
+                    md = max(md, int(np.asarray(m['detectorIndex'][()]).ravel()[0]))
+    return ms, md
+
+
+def _drop_stale_pos3d(go, pr, edits):
+    """sourcePos3D/detectorPos3D with fewer rows than the source/detector indices the measurement lists use belong
+    to another montage (osf_6skpg: 21 sources and 11 detectors in labels, 2-D positions and measurement lists, 3-D
+    arrays 20x3 / 16x3). Readers index them by sourceIndex and fail. Both 3-D arrays are left out of the copy when
+    the 2-D arrays cover every index (positions come from the 2-D layout; nothing is invented); otherwise unchanged."""
+    if 'sourcePos3D' not in pr or 'detectorPos3D' not in pr or 'sourcePos2D' not in pr or 'detectorPos2D' not in pr:
+        return
+    ms, md = _max_optode_index(go)
+    s3, d3 = np.atleast_2d(np.asarray(pr['sourcePos3D'][()])), np.atleast_2d(np.asarray(pr['detectorPos3D'][()]))
+    s2, d2 = np.atleast_2d(np.asarray(pr['sourcePos2D'][()])), np.atleast_2d(np.asarray(pr['detectorPos2D'][()]))
+    if (s3.shape[0] >= ms and d3.shape[0] >= md) or s2.shape[0] < ms or d2.shape[0] < md:
+        return
+    del pr['sourcePos3D']
+    del pr['detectorPos3D']
+    edits['dropped_stale_pos3D'] = edits.get('dropped_stale_pos3D', 0) + 1
+
+
+def _fix_probe(go, edits):
+    """In a copied /nirs group: landmarkLabels stored as a 2-D (1, N) or (N, 1) string array (NeuroDOT ndot2snirf
+    export) is written as the 1-D string array SNIRF v1.1 specifies (`["s",...]`); labels and order unchanged."""
+    pr = go.get('probe')
+    if pr is None:
+        return
+    _drop_stale_pos3d(go, pr, edits)
+    if 'landmarkLabels' not in pr:
+        return
+    a = np.asarray(pr['landmarkLabels'][()])
+    if a.ndim == 2 and 1 in a.shape:
+        vals = [v.decode('utf-8', 'replace') if isinstance(v, bytes) else str(v) for v in a.ravel()]
+        del pr['landmarkLabels']
+        pr.create_dataset('landmarkLabels', data=np.array(vals, dtype=object), dtype=STR)
+        edits['landmarkLabels_1d'] = edits.get('landmarkLabels_1d', 0) + 1
 
 
 def sanitized_copy(src, dst, subject_id: str, length_unit: str | None = None, force_unit: str | None = None,
@@ -344,12 +471,19 @@ def sanitized_copy(src, dst, subject_id: str, length_unit: str | None = None, fo
                                          'dataset config only with evidence)')
                     _wstr(md, 'LengthUnit', length_unit or 'mm')
                     edits['added_LengthUnit'] = edits.get('added_LengthUnit', 0) + 1
+                for t in ('LengthUnit', 'TimeUnit'):
+                    if t in md and unit_symbol(_s(md[t])) != _s(md[t]):
+                        v_ = unit_symbol(_s(md[t]))
+                        del md[t]
+                        _wstr(md, t, v_)
+                        edits[t + '_symbol'] = edits.get(t + '_symbol', 0) + 1
                 for req, val in (('MeasurementTime', 'unknown'), ('TimeUnit', 's'), ('FrequencyUnit', 'Hz')):
                     if req not in md:
                         _wstr(md, req, val)
                         edits.setdefault('added_' + req, 0)
                         edits['added_' + req] += 1
                 _fix_data_blocks(go, edits, data_type_override)
+                _fix_probe(go, edits)
                 if len(blocks) > 1 and k != blocks[0]:
                     edits['extra_nirs_blocks'] += 1
             else:

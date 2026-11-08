@@ -8,3 +8,8 @@
 - qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv, PNG plots); see qc/README.
 - processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.
 - summary.json: conversion summary written by the converter.
+
+## Corrected-copy reproduction
+
+- conversion/scripts is the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb (actual converter that wrote the scientific data: d609946830; GeneratedBy is kept unchanged), with the portable dataset config and facts where used.
+- run.sh reads original data and conversion inputs from sourcedata/; the source-code map is there only. The explicit metadata overlay preserves subsequent paper-match and modality metadata.

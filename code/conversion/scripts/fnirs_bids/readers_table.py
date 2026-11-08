@@ -6,7 +6,8 @@ Config block `table` (all keys from inspection of the release; nothing defaulted
   skiprows      rows to skip before the header (csv/xlsx), default 0
   header        True when the first (non-skipped) row holds column names (default True)
   sheet         xlsx sheet name or index (default 0)
-  mat_var       MATLAB variable holding the (time x channel) array; 'a.b' walks struct fields
+  mat_var       MATLAB variable holding the (time x channel) array; 'a.b' walks struct fields; a 3-D
+                (time x channel x kind) array is flattened per channel (col 3k+j = kind j of channel k+1)
   transpose     True when the array is channel x time
   time_col      column name/index of the time vector in seconds, or null
   time_scale    factor to convert time_col to seconds (e.g. 0.001 for ms), default 1
@@ -25,6 +26,11 @@ Config block `table` (all keys from inspection of the release; nothing defaulted
   keep_filled_rows  True: keep only rows whose signal columns are all filled (merged multi-stream exports where
                 other streams' rows leave the fNIRS columns empty, e.g. iMotions)
   marker_text_col  column with text event codes (non-empty cells become events, trial_type = text)
+  regular_time_from_frame  {"frame_col": index/name of a sample counter column, "fs": stated rate in Hz,
+                "fs_source": where the rate is stated}: time = t0 + (frame - frame0) / fs, t0 = first time_col value.
+                Only when the counter rises by exactly 1 at every row (else ValueError, nothing guessed). The source
+                stamps of time_col are kept in SNIRF aux1 (name 'source_time_col_s', unit s) on the new time vector.
+                For streamed stamps that bunch (LSL), where the mean of 1/period read by MNE is far from the rate
   header_comment  lines starting with this prefix before the column-name row are skipped (variable-length
                 metadata block, e.g. '#' in iMotions exports)
 The source/detector indices of a table without a probe layout are the channel numbers (S<k>_D<k>); README says so.
@@ -40,6 +46,26 @@ import numpy as np
 from .model import CW_AMPLITUDE, PROCESSED, Channel, Recording, Stim
 
 
+def _regular_time_from_frame(t_src, frame, fs):
+    """Regular time vector t0 + (frame - frame0) / fs; ValueError unless the counter is finite, integer and rises by
+    exactly 1 per row (a gap or repeat means the stated rate does not give the sample times)."""
+    fr = np.asarray(frame, dtype=float)
+    if fs <= 0 or not np.isfinite(fs):
+        raise ValueError(f'regular_time_from_frame: fs {fs!r} is not a positive rate')
+    if not np.all(np.isfinite(fr)) or np.any(fr != np.round(fr)):
+        raise ValueError('regular_time_from_frame: frame counter has missing or non-integer values')
+    d = np.diff(fr)
+    if d.size and not np.all(d == 1):
+        bad = int(np.sum(d != 1))
+        raise ValueError(f'regular_time_from_frame: frame counter is not gap-free ({bad} step(s) other than +1)')
+    t = float(t_src[0]) + (fr - fr[0]) / fs
+    dev = np.abs(np.asarray(t_src, dtype=float) - t)
+    # per-recording numbers stay out of rec.notes (the README de-duplicates identical notes across recordings)
+    stats = {'max_abs_dev_s': float(dev.max()), 'median_abs_dev_s': float(np.median(dev)),
+             'last_dev_s': float(t_src[-1] - t[-1])}
+    return t, stats
+
+
 def _sniff(text):
     head = text[:20000]
     best, nb = ',', 0
@@ -50,8 +76,69 @@ def _sniff(text):
     return best
 
 
+def _read_csv_filled(path, cfg):
+    """Streaming read of a large merged multi-stream csv ('#' header block, sep given): only rows whose selected
+    signal columns are all filled are kept (keeps memory to the fNIRS rows, ~1 % of a 2 M-row iMotions export)."""
+    pre = cfg.get('header_comment', '#')
+    sep = cfg.get('sep') or ','
+    with open(path, encoding='utf-8-sig', errors='replace', newline='') as f:
+        for line in f:
+            if line.strip() and not line.startswith(pre):
+                break
+        names = [x.strip() for x in next(csv.reader([line], delimiter=sep))]
+        colsel = cfg.get('columns')
+        sig = [int(i) for i in colsel] if isinstance(colsel, list) else \
+            [i for i, n in enumerate(names) if re.search(colsel or '.', n)]
+        body = []
+        for r in csv.reader(f, delimiter=sep):
+            if len(r) > max(sig) and all(r[i].strip() for i in sig):
+                body.append(r)
+    return names, body
+
+
+def _streamed(cfg):
+    return cfg.get('kind') == 'csv' and bool(cfg.get('keep_filled_rows') and cfg.get('header_comment') and cfg.get('sep'))
+
+
+def source_row_count(path, cfg):
+    """Independent sample count for streamed merged csv tables (keep_filled_rows + header_comment + sep), else None.
+
+    A second pass over the source text that does not use the reader's row filter (every signal cell non-empty): it
+    counts the data rows after the column-name row whose time_col cell (first column when no time_col) parses as a
+    number. In an iMotions export the NIRS 'Frame' cell is filled only on the NIRS rows, so this count is the number
+    of NIRS samples in the source; the gate fails when it differs from n_times of the written SNIRF (review P1-2,
+    osf_m47wh: a reader that drops rows would otherwise pass a round trip that compares the reader with itself)."""
+    if not _streamed(cfg):
+        return None
+    pre = cfg.get('header_comment', '#')
+    sep = cfg.get('sep') or ','
+    with open(path, encoding='utf-8-sig', errors='replace', newline='') as f:
+        head = None
+        for line in f:
+            if line.strip() and not line.startswith(pre):
+                head = line
+                break
+        if head is None:
+            return 0
+        names = [x.strip() for x in next(csv.reader([head], delimiter=sep))]
+        tcol = cfg.get('time_col')
+        ci = tcol if isinstance(tcol, int) else (names.index(tcol) if tcol is not None else 0)
+        n = 0
+        for r in csv.reader(f, delimiter=sep):
+            if len(r) > ci:
+                try:
+                    float(r[ci])
+                except ValueError:
+                    continue
+                n += 1
+    return n
+
+
 def _read_csv(path, cfg):
-    raw = open(path, 'rb').read().decode('utf-8-sig', errors='replace')
+    if cfg.get('keep_filled_rows') and cfg.get('header_comment') and cfg.get('sep'):
+        return _read_csv_filled(path, cfg)
+    with open(path, 'rb') as f_:
+        raw = f_.read().decode('utf-8-sig', errors='replace')
     lines = raw.splitlines()
     if cfg.get('header_regex'):
         # the header block before the column-name row varies between files of one release (an optional SNR row in
@@ -95,10 +182,12 @@ def _read_xlsx(path, cfg):
     return names, [['' if v is None else v for v in r] for r in body]
 
 
-def _num(body, ncol):
+def _num(body, ncol, cols=None):
+    """Numeric matrix of the table body; only the columns in `cols` (all when None) are parsed, the rest stay NaN
+    (merged multi-stream exports have ~100 columns x 2 M rows of which a few dozen are used)."""
     a = np.full((len(body), ncol), np.nan)
     for i, r in enumerate(body):
-        for j in range(min(ncol, len(r))):
+        for j in (range(min(ncol, len(r))) if cols is None else [c for c in cols if c < len(r)]):
             v = r[j]
             if isinstance(v, (int, float)):
                 a[i, j] = float(v)
@@ -121,6 +210,10 @@ def _mat_array(path, var, transpose):
     a = np.asarray(o, dtype=float)
     if a.ndim == 1:
         a = a[:, None]
+    if a.ndim == 3:
+        # (time x channel x kind), e.g. a Shimadzu-export y(:,:,1..3) = HbO/HbR/HbT: flattened per channel in C order
+        # (col 3k = kind 1 of channel k+1, 3k+1 kind 2, ...), so the kinds of one channel stay adjacent
+        a = a.reshape(a.shape[0], -1)
     return a.T if transpose else a
 
 
@@ -132,7 +225,7 @@ def read_table(path, cfg) -> Recording:
         names = [f'col{i}' for i in range(a.shape[1])]
     else:
         names, body = (_read_csv if k == 'csv' else _read_xlsx)(path, cfg)
-        a = _num(body, len(names))
+        a = None
     # signal columns
     colsel = cfg.get('columns')
     if isinstance(colsel, list):
@@ -156,6 +249,17 @@ def read_table(path, cfg) -> Recording:
         idx = [i for i in idx if i != xi]
     if not idx:
         raise ValueError('no signal columns selected')
+    rtf = cfg.get('regular_time_from_frame')
+    fi = None
+    if rtf:
+        if tcol is None:
+            raise ValueError('regular_time_from_frame needs time_col (t0 and the kept source stamps)')
+        fc = rtf['frame_col']
+        fi = fc if isinstance(fc, int) else names.index(fc)
+        idx = [i for i in idx if i != fi]
+    if a is None:
+        a = _num(body, len(names), sorted(set(idx) | {c for c in (ti if tcol is not None else None, mi, fi)
+                                                       if c is not None}))
     if tcol is not None and cfg.get('time_format'):
         import datetime as _dt
         fmt = cfg['time_format']
@@ -168,14 +272,22 @@ def read_table(path, cfg) -> Recording:
         a[:, ti] = tv - np.nanmin(tv) if np.isfinite(tv).any() else tv
     texts = [str(r[xi]).strip() if xi is not None and xi < len(r) else '' for r in body] if body is not None and \
         xi is not None else None
+    streamed = _streamed(cfg)
     if cfg.get('keep_filled_rows'):
-        keep = np.all(np.isfinite(a[:, idx]), axis=1)
+        # rows of the other streams have the fNIRS columns empty. The streaming csv reader already chose the fNIRS rows
+        # by text (every signal cell non-empty), so no numeric filter applies there; otherwise drop only rows where no
+        # signal cell is a number. A 'nan' cell of an fNIRS row stays NaN: dropping rows where ANY channel is NaN lost
+        # up to 86 % of a recording when one source-detector pair was 'nan' (osf_m47wh sub-235).
+        keep = np.ones(a.shape[0], dtype=bool) if streamed else np.any(np.isfinite(a[:, idx]), axis=1)
         a = a[keep]
         if texts is not None:
             texts = [s for s, k_ in zip(texts, keep) if k_]
-    # rows: drop trailing rows that are entirely empty in the signal columns
+        if not a.shape[0]:
+            raise ValueError('zero-size recording: no row has the fNIRS signal columns filled')
+    # rows: drop trailing rows that are entirely empty in the signal columns (not for streamed fNIRS rows, which are
+    # all real samples even when every cell reads 'nan')
     keep = ~np.all(np.isnan(a[:, idx]), axis=1)
-    last = int(np.flatnonzero(keep)[-1]) + 1 if keep.any() else 0
+    last = a.shape[0] if streamed else (int(np.flatnonzero(keep)[-1]) + 1 if keep.any() else 0)
     a = a[:last]
     if texts is not None:
         texts = texts[:last]
@@ -185,6 +297,9 @@ def read_table(path, cfg) -> Recording:
             raise ValueError('time column has missing values')
         if cfg.get('time_format') or cfg.get('keep_filled_rows'):
             t = t - t[0]
+        if rtf:
+            t_src = t
+            t, rtf_stats = _regular_time_from_frame(t_src, a[:, fi], float(rtf['fs']))
     else:
         fs = float(cfg['fs'])
         t = np.arange(a.shape[0]) / fs
@@ -248,6 +363,13 @@ def read_table(path, cfg) -> Recording:
                      if plist is not None else
                      'signal table without a probe layout: source/detector indices are the table channel numbers'
                      if not prx else 'source/detector indices from the column names')
+    if rtf:
+        rec.aux.append(('source_time_col_s', t_src, 's'))
+        rec.meta['_regular_time_from_frame'] = rtf_stats
+        rec.notes.append(f"time = first value of time column {tcol!r} + (frame - first frame) / {rtf['fs']} Hz from the sample counter "
+                         f"column {rtf['frame_col']!r} ({rtf.get('fs_source', 'fs source not given')}), applied only "
+                         "when the counter rises by exactly 1 at every sample; the source time stamps are kept in SNIRF "
+                         "aux1 'source_time_col_s' (s)")
     if tcol is None:
         rec.notes.append(f"time = sample index / {cfg['fs']} Hz ({cfg.get('fs_source', 'fs source not given')})")
     elif cfg.get('time_format'):
@@ -255,4 +377,13 @@ def read_table(path, cfg) -> Recording:
     if cfg.get('keep_filled_rows'):
         rec.notes.append('merged multi-stream export: only rows with the fNIRS signal columns filled are kept '
                          '(rows of other streams dropped); time relative to the first kept row')
+        nn = int(np.isnan(x).any(axis=0).sum())
+        if nn:
+            rec.notes.append(f'{nn} channel(s) hold NaN samples in the source (cells empty or "nan"); kept as NaN')
+        if tcol is not None and len(t) > 2:
+            d = np.diff(t)
+            gaps = int(np.sum(d > 1.5 * np.median(d)))
+            if gaps:
+                rec.notes.append(f'time vector from {tcol!r} has {gaps} gap(s) longer than 1.5 sample intervals '
+                                 f'({float(np.sum(d[d > 1.5 * np.median(d)])):.3f} s in total): source frames missing')
     return rec

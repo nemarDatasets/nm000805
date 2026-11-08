@@ -50,6 +50,14 @@ def tree_stats(tree):
     return n, b
 
 
+def source_rows(recs):
+    """Recordings with an independent source-row count (streamed csv tables): n checked and the mismatches."""
+    chk = [r for r in recs if r.get('n_times_src_independent') is not None]
+    bad = [{'bids': r.get('bids', '?'), 'src_rows': r['n_times_src_independent'], 'n_times_out': r.get('n_times_out')}
+           for r in chk if r['n_times_src_independent'] != r.get('n_times_out')]
+    return {'n': len(chk), 'mismatch': len(bad), 'examples': bad[:5]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--bids', required=True)
@@ -65,6 +73,9 @@ def main(argv=None):
                       'n_times_ok': sum(bool(r.get('n_times_ok')) for r in recs),
                       'time_equal': sum(bool(r.get('time_equal')) for r in recs),
                       'mne_ok': sum(bool(r.get('mne_ok')) for r in recs)}
+    sr = source_rows(recs)
+    if sr['n']:
+        g['source_rows'] = sr
     g['events'] = {'expected': sum(r.get('events_expected') or 0 for r in ok),
                    'tsv': sum(r.get('events_tsv') or 0 for r in ok),
                    'src_stim_rows': sum(r.get('events_src') or 0 for r in ok),
@@ -110,8 +121,29 @@ def main(argv=None):
         reasons.append(f"validator errors={v.get('errors', 'parse_error')}")
     if not rep.get('rt_all'):
         reasons.append(f"roundtrip ok {g['roundtrip']['ok']}/{g['roundtrip']['n']}")
+    if sr['mismatch']:
+        e = sr['examples'][0]
+        reasons.append(f"source row count (independent text pass) differs from SNIRF n_times in {sr['mismatch']}/"
+                       f"{sr['n']} recordings, e.g. {e['bids']} {e['src_rows']} vs {e['n_times_out']}")
     if g['events']['expected'] != g['events']['tsv']:
         reasons.append(f"events expected={g['events']['expected']} tsv={g['events']['tsv']}")
+    # onset (or onset+duration) more than twice the run length + 10 s: not seconds (samples or ms); small overruns
+    # stay allowed. Not caught: onsets in samples at <= ~2 Hz sampling.
+    late = [r.get('bids', '?') for r in ok if r.get('events_max_onset_s') is not None and r.get('duration_s')
+            and float(r['events_max_onset_s']) > 2 * float(r['duration_s']) + 10]
+    allow = set(rep.get('events_beyond_recording_ok') or [])
+    if allow:
+        kept = [b for b in late if b in allow]
+        if kept:
+            warn.append(f'events onsets beyond the recording in {len(kept)} runs listed in config events_beyond_recording_ok '
+                        '(source stim marks past the signal, stated in Known issues)')
+        late = [b for b in late if b not in allow]
+    g['events']['onsets_beyond_recording'] = len(late)
+    g['events']['onset_unparsable'] = sum(int(r.get('events_onset_unparsable') or 0) for r in ok)
+    if late:
+        reasons.append(f'events onsets far beyond the recording in {len(late)} runs (unit not seconds?), e.g. {late[0]}')
+    if g['events']['onset_unparsable']:
+        reasons.append(f"events.tsv onsets not numeric: {g['events']['onset_unparsable']} rows")
     if g.get('subjects_mismatch'):
         reasons.append('subject count differs from the census/config (set subjects_expected in the dataset config with evidence)')
     if pv['n_findings']:

@@ -1,5 +1,11 @@
 source_code	bids_label
 1	01
+10	10
+11	11
+12	12
+13	13
+14	14
+15	15
 2	02
 3	03
 4	04
@@ -7,3 +13,4 @@ source_code	bids_label
 6	06
 7	07
 8	08
+9	09
