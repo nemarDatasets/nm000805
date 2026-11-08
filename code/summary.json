@@ -2,11 +2,11 @@
   "id": "figshare_1619640",
   "cid": "figshare:1619640",
   "format": "table",
-  "n_selected": 8,
-  "n_ok": 8,
+  "n_selected": 15,
+  "n_ok": 15,
   "n_fail": 0,
-  "subjects": 8,
-  "hours": 3.304,
+  "subjects": 15,
+  "hours": 6.248,
   "rt_all": true,
-  "converter_commit": "fc98802212"
+  "converter_commit": "d609946830"
 }

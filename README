@@ -10,6 +10,7 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 
 - Repository: figshare (figshare:1619640)
 - Dataset DOI: https://doi.org/10.6084/m9.figshare.1619640
+- Also cited: https://doi.org/10.6084/m9.figshare.1619641
 - URL: https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640
 - Creators (repository metadata): Buccino, Alessio
 - Publication year: 2015
@@ -18,17 +19,16 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 
 ## Contents of this copy
 
-- Recordings converted: 8 of 8 selected (table files in the release); subjects: 8; total duration: 3.304 h.
+- Recordings converted: 15 of 15 selected (table files in the release); subjects: 15; total duration: 6.248 h.
 - fNIRS recording files found by the census, by format: {'table': 8}. Only the table files were converted.
-- Other files in the release, not converted (file type: count, from the census inventory): {'mat': 8}. They stay available from the source repository.
 - Tasks (BIDS task labels): motorexecution.
-- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 544}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.
+- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 1020}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.
 
 ## Participants
 
-- participants.tsv lists the 8 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.
-- Paper text on participants (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): "15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7), participated in the experiments, which lasted around 1"
-- Paper text on age range (scope as stated in the paper, which may cover a subgroup or a larger sample than this release): "15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7), participated in the experiments, which lasted around 1"
+- participants.tsv lists the 15 converted subjects. Only participant_id is given as a column; see the notes below for what the release states about the participants.
+- 15 subjects: sub-01..sub-08 = S1-S8 of figshare 1619640 and sub-09..sub-15 = S9-S15 of figshare 1619641 (the second half of the same release; same author, same licence, same file layout).
+- Paper (PLoS One 2016, doi:10.1371/journal.pone.0146610): "15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7)". The release has no per-subject demographic table, so only participant_id is given.
 
 ## Conversion
 
@@ -36,7 +36,7 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 - MATLAB cell per subject (S<k>.mat): DataOrganization.txt "data{2,1} = nirs; ... nirs{1,1} = Fsnirs; nirs{2,1} = nnirschan; nirs{3,1} = nirslabels; nirs{4,1} = ttnirs; %% Raw signals (Time points x Nchannels) wavelength 1 NIRS nirs{5,1} = wl1; %% Raw signals (Time points x Nchannels) wavelength 2 NIRS nirs{6,1} = wl2;"; events data{3,1} = evt: "1st column: time of the events (starting from 0 and synchronzed with EEG and NIRS signals) 2nd column: code of the events: 10 -> starting block event (5 blocks of 20 trials each) 1 -> REST cue 3 -> RIGHT ARM 4 -> LEFT ARM 7 -> RIGHT HAND 8 -> LEFT HAND". Paper (PLoS One 2016, PMC4701662): "NIRScout 8-16, NIRx ... 12 sources and 12 detectors combined in 34 channels", "the sampling frequency was fnirs = 10.42 Hz, and the wavelength used were 760 nm and 850 nm".
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- 8 of 8 converted files open with mne.io.read_raw_snirf (MNE-Python).
+- 15 of 15 converted files open with mne.io.read_raw_snirf (MNE-Python).
 - Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
 - Notes from the readers: channel labels in the source (data[1][2], channel order): Fc3A, Fc1A, Fc3L, Fc3M, Fc1M, C3A, C1A, C3L, C3M, C1M, Cp3A, Cp1A, Cp3L, Cp3M, Cp1M, Cp3P, Cp1P, Fc2A, Fc4A, Fc2M, Fc4M, Fc4L, C2A, C4A, C2M, C4M, C4L, Cp2A, Cp4A, Cp2M, Cp4M, Cp4L, Cp2P, Cp4P; signal arrays without a probe layout: source/detector indices are the channel numbers; stimulus names mapped to one spelling per trigger code (dataset config trial_type_map); time from data[1][3].
 
@@ -47,13 +47,14 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 
 ## Events
 
-- 1640 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- 3075 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
 
 ## Known gaps
 
 - wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm).
 - 34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes.
 - EEG (data{1}) not converted; signal unit not stated -> n/a.
+- sourcedata/ of this copy holds the original files of figshare 1619640 (S1-S8) only; the S9-S15 file of figshare 1619641 (doi:10.6084/m9.figshare.1619641) stays available from figshare.
 
 ## Source data, code and quality checks (version 1.0.1)
 
