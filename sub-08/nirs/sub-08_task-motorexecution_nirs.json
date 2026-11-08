@@ -7,5 +7,7 @@
   "RecordingDuration": 1467.08,
   "RecordingType": "continuous",
   "Manufacturer": "NIRx",
-  "ManufacturersModelName": "NIRScout"
+  "ManufacturersModelName": "NIRScout",
+  "CapManufacturer": "Brain Products",
+  "CapManufacturersModelName": "actiCAP 128"
 }

@@ -33,5 +33,8 @@
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0146610).",
-  "DatasetVersion": "1.0.3"
+  "DatasetVersion": "1.0.3",
+  "EthicsApprovals": [
+    "The research was approved by the Institutional Review Board (IRB) at University of Houston."
+  ]
 }
