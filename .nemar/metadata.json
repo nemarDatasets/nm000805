@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed male participants performing motor execution tasks with the right arm, left arm, right hand and left hand, plus rest. The data support research on hybrid EEG-fNIRS asynchronous brain-computer interfaces based on sensorimotor rhythms. This BIDS copy provides the fNIRS data as SNIRF CW amplitude channels and the EEG data as BrainVision files, with synchronized event markers.",
-  "methods_description": "fNIRS was recorded with a NIRScout (NIRx) system using 12 sources and 12 detectors forming 34 channels, at 10.42 Hz with wavelengths of 760 and 850 nm. EEG was sampled at 250 Hz. Each session had 5 blocks of 20 trials with cues for rest, right arm, left arm, right hand and left hand. EEG and fNIRS shared one event matrix.",
+  "description": "This dataset contains simultaneous EEG and fNIRS recordings from 15 healthy right-handed male participants performing motor execution tasks with the right arm, left arm, right hand and left hand, plus rest. It was collected to support a hybrid EEG-fNIRS asynchronous brain-computer interface for multiple motor tasks. This copy is a BIDS-NIRS conversion of the public figshare release, with fNIRS data in SNIRF and EEG data in BrainVision format.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources and 12 detectors in 34 channels, 760 and 850 nm, 10.42 Hz). EEG was sampled at 250 Hz. Participants performed 5 blocks of 20 trials of cued motor execution (right arm, left arm, right hand, left hand) and rest. Event markers are shared between EEG and fNIRS.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,10 +23,10 @@
       "term": "motor execution"
     },
     {
-      "term": "sensorimotor rhythms"
+      "term": "hybrid BCI"
     },
     {
-      "term": "hybrid BCI"
+      "term": "sensorimotor rhythm"
     }
   ],
   "related_identifiers": [
@@ -63,7 +63,7 @@
     "nirs"
   ],
   "sizes": [
-    "779 MB (33 files)"
+    "960 MB (34 files)"
   ],
   "formats": [
     ".eeg",
@@ -80,5 +80,5 @@
     ".vmrk",
     ".zip"
   ],
-  "source_hash": "3dfc2a71ca3127a486e92407487527bf10294b5c962cf55c31c62b0ea3973fab"
+  "source_hash": "f1caf332cfd2217d00259d755b0224eda80ea4d4722bf30bf03cd1076d400b76"
 }
