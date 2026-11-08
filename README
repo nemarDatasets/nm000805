@@ -53,8 +53,16 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 
 - wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm).
 - 34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes.
-- EEG (data{1}) not converted; signal unit not stated -> n/a.
+- EEG (data{1}) is included (section 'EEG (added to this copy)'); its unit is not stated by the release and was decided from the data.
 - sourcedata/ of this copy holds the original files of figshare 1619640 (S1-S8) only; the S9-S15 file of figshare 1619641 (doi:10.6084/m9.figshare.1619641) stays available from figshare.
+
+## EEG (added to this copy)
+
+- Each S<k>.mat of the release (figshare 1619640 S1-S8 and 1619641 S9-S15) holds the EEG next to the fNIRS (data{1}: sampling rate, channel labels, time points, raw signals, per DataOrganization.txt). The EEG of the 15 subjects of this copy was added under sub-*/eeg/ (task motorexecution, as the fNIRS files), written as BrainVision (32-bit float, microvolts). Total duration 6.248 h; sampling rate 250.0 Hz.
+- Channels (counts over all recordings): {'eeg': 315}; names as in the release; channels labelled EOG/EMG/ECG typed so, all others EEG.
+- Unit: the release does not state the EEG unit. The raw values have a median absolute value of 117.803311-126.353552 per recording (first 60 s), which identifies them as microvolts; they were scaled accordingly. Units: microvolts as stated in the decision above (MNE reads volts). Median absolute EEG value per recording 117.803-126.354 microvolts; median absolute deviation from the channel median 4.18-11.59 microvolts; median sample-to-sample change 1.9-3.04 microvolts (first 60 s).
+- Events: the event matrix of the release (shared by EEG and fNIRS: 10 block_start, 1 rest, 3 right_arm, 4 left_arm, 7 right_hand, 8 left_hand; onsets relative to the first EEG time point). Sync check against the fNIRS events.tsv (one constant offset per recording, tolerance 0.1 s or 1.5 fNIRS samples, whichever is larger): 15 shared.  Per-recording numbers are in code/modalities/eeg_report.json.
+- PowerLineFrequency: from the EEG spectrum of each recording (n/a where neither 50 nor 60 Hz stands out); EEGReference: not stated in the release (n/a).
 
 ## Source data, code and quality checks (version 1.0.1)
 

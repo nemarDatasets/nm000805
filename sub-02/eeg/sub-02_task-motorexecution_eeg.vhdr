@@ -1,0 +1,46 @@
+Brain Vision Data Exchange Header File Version 1.0
+; Written using pybv 0.8.1
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-02_task-motorexecution_eeg.eeg
+MarkerFile=sub-02_task-motorexecution_eeg.vmrk
+DataFormat=BINARY
+; Data orientation: MULTIPLEXED=ch1,pt1, ch2,pt1 ...
+DataOrientation=MULTIPLEXED
+NumberOfChannels=21
+; Sampling interval in microseconds
+SamplingInterval=4000.0
+
+[Binary Infos]
+BinaryFormat=IEEE_FLOAT_32
+
+[Channel Infos]
+; Each entry: Ch<Channel number>=<Name>,<Reference channel name>,
+; <Resolution in "Unit">,<Unit>, Future extensions..
+; Fields are delimited by commas, some fields might be omitted (empty).
+; Commas in channel names are coded as "\1".
+Ch1=F3,,0.1,µV
+Ch2=Fz,,0.1,µV
+Ch3=F4,,0.1,µV
+Ch4=Fc5,,0.1,µV
+Ch5=Fc1,,0.1,µV
+Ch6=Fc2,,0.1,µV
+Ch7=Fc6,,0.1,µV
+Ch8=T3,,0.1,µV
+Ch9=C3,,0.1,µV
+Ch10=C1,,0.1,µV
+Ch11=Cz,,0.1,µV
+Ch12=C2,,0.1,µV
+Ch13=C4,,0.1,µV
+Ch14=T4,,0.1,µV
+Ch15=Cp5,,0.1,µV
+Ch16=Cp1,,0.1,µV
+Ch17=Cp2,,0.1,µV
+Ch18=Cp6,,0.1,µV
+Ch19=P3,,0.1,µV
+Ch20=Pz,,0.1,µV
+Ch21=P4,,0.1,µV
+
+[Comment]
+

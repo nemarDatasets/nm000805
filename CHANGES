@@ -1,3 +1,5 @@
+1.0.3
+  - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (added to this copy)'; dataset_description GeneratedBy entry for the conversion.
 1.0.2
   - Subjects S9-S15 added (fix1108 lane, Bruno 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a duplicate of 1619640. Its 7 MATLAB files were downloaded, md5-verified, and converted with the same reader and settings (DataOrganization.txt identical to the S1-S8 one); subject labels continue (sub-09 to sub-15). The copy now holds all 15 subjects of the paper (was 8). sub-01 to sub-08 are unchanged.
   - README (Source: second figshare item; Participants; Known gaps: sourcedata/ holds the S1-S8 release only), participants.tsv (15 rows) and dataset_description.json ReferencesAndLinks (doi:10.6084/m9.figshare.1619641) updated.

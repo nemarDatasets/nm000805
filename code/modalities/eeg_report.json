@@ -1,0 +1,877 @@
+{
+ "modality": "EEG",
+ "date_policy": "unknown",
+ "line_noise_decision": null,
+ "skipped": [],
+ "summary": {
+  "n": 15,
+  "subjects": 15,
+  "sync": {
+   "shared": 15
+  },
+  "types": {
+   "eeg": 315
+  },
+  "hours": 6.248,
+  "eeg_median_abs_uV_range": [
+   117.803,
+   126.354
+  ],
+  "eeg_median_abs_dev_uV_range": [
+   4.18,
+   11.59
+  ],
+  "eeg_median_abs_diff_uV_range": [
+   1.9,
+   3.04
+  ],
+  "copies_equal": 0,
+  "sfreqs": [
+   250.0
+  ]
+ },
+ "items": [
+  {
+   "sub": "01",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1474.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 121.603,
+     "p5_uV": -231.617,
+     "p95_uV": 0.0,
+     "median_abs_dev_uV": 6.27,
+     "median_abs_diff_uV": 2.09
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 1.02,
+     "ratio_60": 11.66
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": -0.1,
+    "fit_offset_s": 0.0,
+    "resid_ms_median": 1.0,
+    "resid_ms_max": 2.01,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-01_task-motorexecution_channels.tsv",
+    "sub-01_task-motorexecution_eeg.eeg",
+    "sub-01_task-motorexecution_eeg.json",
+    "sub-01_task-motorexecution_eeg.vhdr",
+    "sub-01_task-motorexecution_eeg.vmrk",
+    "sub-01_task-motorexecution_events.json",
+    "sub-01_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S1.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 368501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "02",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1442.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 123.503,
+     "p5_uV": -233.707,
+     "p95_uV": -1.9,
+     "median_abs_dev_uV": 5.13,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.64,
+     "ratio_60": 47.45
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0,
+    "drift_ppm": -0.1,
+    "fit_offset_s": 0.0,
+    "resid_ms_median": 1.02,
+    "resid_ms_max": 2.11,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-02_task-motorexecution_channels.tsv",
+    "sub-02_task-motorexecution_eeg.eeg",
+    "sub-02_task-motorexecution_eeg.json",
+    "sub-02_task-motorexecution_eeg.vhdr",
+    "sub-02_task-motorexecution_eeg.vmrk",
+    "sub-02_task-motorexecution_events.json",
+    "sub-02_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S2.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 360501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "03",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1491.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 124.644,
+     "p5_uV": -232.187,
+     "p95_uV": -2.85,
+     "median_abs_dev_uV": 4.18,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.99,
+     "ratio_60": 5.2
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": 0.3,
+    "fit_offset_s": -0.0002,
+    "resid_ms_median": 1.03,
+    "resid_ms_max": 2.03,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-03_task-motorexecution_channels.tsv",
+    "sub-03_task-motorexecution_eeg.eeg",
+    "sub-03_task-motorexecution_eeg.json",
+    "sub-03_task-motorexecution_eeg.vhdr",
+    "sub-03_task-motorexecution_eeg.vmrk",
+    "sub-03_task-motorexecution_events.json",
+    "sub-03_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S3.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 372751,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "04",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1457.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 126.354,
+     "p5_uV": -232.757,
+     "p95_uV": 0.0,
+     "median_abs_dev_uV": 8.93,
+     "median_abs_diff_uV": 2.28
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.94,
+     "ratio_60": 44.09
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0,
+    "drift_ppm": -0.2,
+    "fit_offset_s": 0.0001,
+    "resid_ms_median": 0.99,
+    "resid_ms_max": 2.01,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-04_task-motorexecution_channels.tsv",
+    "sub-04_task-motorexecution_eeg.eeg",
+    "sub-04_task-motorexecution_eeg.json",
+    "sub-04_task-motorexecution_eeg.vhdr",
+    "sub-04_task-motorexecution_eeg.vmrk",
+    "sub-04_task-motorexecution_events.json",
+    "sub-04_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S4.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 364251,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "05",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1507.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 118.753,
+     "p5_uV": -235.797,
+     "p95_uV": 0.38,
+     "median_abs_dev_uV": 11.59,
+     "median_abs_diff_uV": 2.28
+    },
+    "line_noise": {
+     "detected_hz": null,
+     "ratio_50": 1.09,
+     "ratio_60": 2.59
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0,
+    "drift_ppm": -0.0,
+    "fit_offset_s": -0.0,
+    "resid_ms_median": 0.99,
+    "resid_ms_max": 2.04,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-05_task-motorexecution_channels.tsv",
+    "sub-05_task-motorexecution_eeg.eeg",
+    "sub-05_task-motorexecution_eeg.json",
+    "sub-05_task-motorexecution_eeg.vhdr",
+    "sub-05_task-motorexecution_eeg.vmrk",
+    "sub-05_task-motorexecution_events.json",
+    "sub-05_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S5.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 376751,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "06",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1458.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 123.883,
+     "p5_uV": -233.137,
+     "p95_uV": -1.71,
+     "median_abs_dev_uV": 6.84,
+     "median_abs_diff_uV": 2.09
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.95,
+     "ratio_60": 26.48
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": 0.1,
+    "fit_offset_s": 0.0,
+    "resid_ms_median": 1.01,
+    "resid_ms_max": 2.08,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-06_task-motorexecution_channels.tsv",
+    "sub-06_task-motorexecution_eeg.eeg",
+    "sub-06_task-motorexecution_eeg.json",
+    "sub-06_task-motorexecution_eeg.vhdr",
+    "sub-06_task-motorexecution_eeg.vmrk",
+    "sub-06_task-motorexecution_events.json",
+    "sub-06_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S6.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 364501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "07",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1597.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 124.263,
+     "p5_uV": -233.707,
+     "p95_uV": 0.0,
+     "median_abs_dev_uV": 8.55,
+     "median_abs_diff_uV": 2.28
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.85,
+     "ratio_60": 21.82
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0,
+    "drift_ppm": -0.1,
+    "fit_offset_s": 0.0001,
+    "resid_ms_median": 0.99,
+    "resid_ms_max": 2.01,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-07_task-motorexecution_channels.tsv",
+    "sub-07_task-motorexecution_eeg.eeg",
+    "sub-07_task-motorexecution_eeg.json",
+    "sub-07_task-motorexecution_eeg.vhdr",
+    "sub-07_task-motorexecution_eeg.vmrk",
+    "sub-07_task-motorexecution_events.json",
+    "sub-07_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S7.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 399251,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "08",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1467.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 117.993,
+     "p5_uV": -223.256,
+     "p95_uV": -4.94,
+     "median_abs_dev_uV": 9.88,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 1.08,
+     "ratio_60": 13.93
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": 0.1,
+    "fit_offset_s": -0.0002,
+    "resid_ms_median": 0.96,
+    "resid_ms_max": 2.0,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-08_task-motorexecution_channels.tsv",
+    "sub-08_task-motorexecution_eeg.eeg",
+    "sub-08_task-motorexecution_eeg.json",
+    "sub-08_task-motorexecution_eeg.vhdr",
+    "sub-08_task-motorexecution_eeg.vmrk",
+    "sub-08_task-motorexecution_events.json",
+    "sub-08_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S8.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 366751,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "10",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1549.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 117.803,
+     "p5_uV": -220.216,
+     "p95_uV": -1.33,
+     "median_abs_dev_uV": 8.17,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.97,
+     "ratio_60": 27.31
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0002,
+    "drift_ppm": 0.0,
+    "fit_offset_s": -0.0,
+    "resid_ms_median": 0.85,
+    "resid_ms_max": 1.85,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-10_task-motorexecution_channels.tsv",
+    "sub-10_task-motorexecution_eeg.eeg",
+    "sub-10_task-motorexecution_eeg.json",
+    "sub-10_task-motorexecution_eeg.vhdr",
+    "sub-10_task-motorexecution_eeg.vmrk",
+    "sub-10_task-motorexecution_events.json",
+    "sub-10_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S10.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 387251,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "11",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1446.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 126.164,
+     "p5_uV": -234.277,
+     "p95_uV": -0.38,
+     "median_abs_dev_uV": 8.74,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.89,
+     "ratio_60": 36.38
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": 0.0,
+    "fit_offset_s": -0.0,
+    "resid_ms_median": 1.02,
+    "resid_ms_max": 2.0,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-11_task-motorexecution_channels.tsv",
+    "sub-11_task-motorexecution_eeg.eeg",
+    "sub-11_task-motorexecution_eeg.json",
+    "sub-11_task-motorexecution_eeg.vhdr",
+    "sub-11_task-motorexecution_eeg.vmrk",
+    "sub-11_task-motorexecution_events.json",
+    "sub-11_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S11.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 361501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "12",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1469.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 122.173,
+     "p5_uV": -234.467,
+     "p95_uV": -0.38,
+     "median_abs_dev_uV": 6.65,
+     "median_abs_diff_uV": 2.28
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 1.02,
+     "ratio_60": 41.74
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": -0.1,
+    "fit_offset_s": 0.0,
+    "resid_ms_median": 0.99,
+    "resid_ms_max": 2.06,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-12_task-motorexecution_channels.tsv",
+    "sub-12_task-motorexecution_eeg.eeg",
+    "sub-12_task-motorexecution_eeg.json",
+    "sub-12_task-motorexecution_eeg.vhdr",
+    "sub-12_task-motorexecution_eeg.vmrk",
+    "sub-12_task-motorexecution_events.json",
+    "sub-12_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S12.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 367251,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "13",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1626.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 122.553,
+     "p5_uV": -231.427,
+     "p95_uV": -1.52,
+     "median_abs_dev_uV": 5.51,
+     "median_abs_diff_uV": 2.09
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 1.03,
+     "ratio_60": 10.76
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0,
+    "drift_ppm": 0.2,
+    "fit_offset_s": -0.0001,
+    "resid_ms_median": 0.97,
+    "resid_ms_max": 2.13,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-13_task-motorexecution_channels.tsv",
+    "sub-13_task-motorexecution_eeg.eeg",
+    "sub-13_task-motorexecution_eeg.json",
+    "sub-13_task-motorexecution_eeg.vhdr",
+    "sub-13_task-motorexecution_eeg.vmrk",
+    "sub-13_task-motorexecution_events.json",
+    "sub-13_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S13.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 406501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "14",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1469.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 123.313,
+     "p5_uV": -231.236,
+     "p95_uV": 1.52,
+     "median_abs_dev_uV": 9.12,
+     "median_abs_diff_uV": 1.9
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.95,
+     "ratio_60": 17.31
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": 0.0,
+    "drift_ppm": 0.1,
+    "fit_offset_s": -0.0001,
+    "resid_ms_median": 0.99,
+    "resid_ms_max": 2.03,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-14_task-motorexecution_channels.tsv",
+    "sub-14_task-motorexecution_eeg.eeg",
+    "sub-14_task-motorexecution_eeg.json",
+    "sub-14_task-motorexecution_eeg.vhdr",
+    "sub-14_task-motorexecution_eeg.vmrk",
+    "sub-14_task-motorexecution_events.json",
+    "sub-14_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S14.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 367251,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "15",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1502.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 123.883,
+     "p5_uV": -234.657,
+     "p95_uV": -2.09,
+     "median_abs_dev_uV": 9.12,
+     "median_abs_diff_uV": 3.04
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 0.94,
+     "ratio_60": 34.56
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0001,
+    "drift_ppm": 0.0,
+    "fit_offset_s": -0.0,
+    "resid_ms_median": 0.93,
+    "resid_ms_max": 1.95,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-15_task-motorexecution_channels.tsv",
+    "sub-15_task-motorexecution_eeg.eeg",
+    "sub-15_task-motorexecution_eeg.json",
+    "sub-15_task-motorexecution_eeg.vhdr",
+    "sub-15_task-motorexecution_eeg.vmrk",
+    "sub-15_task-motorexecution_events.json",
+    "sub-15_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S15.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 375501,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "09",
+   "ses": null,
+   "task": "motorexecution",
+   "run": null,
+   "n_events": 205,
+   "duration_s": 1539.004,
+   "units": {
+    "eeg": {
+     "median_abs_uV": 125.214,
+     "p5_uV": -237.507,
+     "p95_uV": -1.71,
+     "median_abs_dev_uV": 9.12,
+     "median_abs_diff_uV": 2.09
+    },
+    "line_noise": {
+     "detected_hz": 60,
+     "ratio_50": 1.04,
+     "ratio_60": 10.35
+    }
+   },
+   "sync": {
+    "n_a": 205,
+    "n_b": 205,
+    "tol_s": 0.14395393474088292,
+    "matched": 205,
+    "offset_s": -0.0001,
+    "drift_ppm": 0.0,
+    "fit_offset_s": -0.0,
+    "resid_ms_median": 0.94,
+    "resid_ms_max": 1.97,
+    "verdict": "shared"
+   },
+   "files": [
+    "sub-09_task-motorexecution_channels.tsv",
+    "sub-09_task-motorexecution_eeg.eeg",
+    "sub-09_task-motorexecution_eeg.json",
+    "sub-09_task-motorexecution_eeg.vhdr",
+    "sub-09_task-motorexecution_eeg.vmrk",
+    "sub-09_task-motorexecution_events.json",
+    "sub-09_task-motorexecution_events.tsv"
+   ],
+   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S9.mat",
+   "sampling_frequency": 250.0,
+   "n_samples": 384751,
+   "channel_types": {
+    "eeg": 21
+   },
+   "copy_data_bytes_equal": null
+  }
+ ],
+ "unit_decision": [
+  {
+   "sub": "01",
+   "median_abs_raw": 121.603418,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "02",
+   "median_abs_raw": 123.503471,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "03",
+   "median_abs_raw": 124.643503,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "04",
+   "median_abs_raw": 126.353552,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "05",
+   "median_abs_raw": 118.753338,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "06",
+   "median_abs_raw": 123.883482,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "07",
+   "median_abs_raw": 124.263493,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "08",
+   "median_abs_raw": 117.993317,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "10",
+   "median_abs_raw": 117.803311,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "11",
+   "median_abs_raw": 126.163546,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "12",
+   "median_abs_raw": 122.173434,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "13",
+   "median_abs_raw": 122.553445,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "14",
+   "median_abs_raw": 123.313466,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "15",
+   "median_abs_raw": 123.883482,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  },
+  {
+   "sub": "09",
+   "median_abs_raw": 125.213519,
+   "decided_unit": "microvolts",
+   "fs": 250.0
+  }
+ ]
+}
