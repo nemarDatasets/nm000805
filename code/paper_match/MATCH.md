@@ -2,7 +2,7 @@
 
 - Paper: Alessio Paolo Buccino (first author) (2016). Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks. PLoS ONE. https://doi.org/10.1371/journal.pone.0146610
 - Association: confirmed (data statement: two complementary Figshare records, 1619640 and 1619641 / deposit both ReferencesAndLinks; both source archives present; source map covers all 1 [...]; N: 15 healthy right-handed male subjects / deposit 15 sub-* directories, 15 participants.tsv rows, 15 fNIRS and 15 EEG recordings; task: motor execution: arm raising and hand gripping, left/right / deposit motorexecution in all 15 fNIRS and 15 EEG sidecars; fNIRS device: NIRScout 8-16, 12 sources, 12 detectors, 34 channels; 10.42 Hz; 760/850 nm / deposit NIRx NIRScout; 10.42 Hz; 34 pairs/68 wavelength channels; 760 [...]; EEG-fNIRS modality: simultaneous EEG and fNIRS / deposit 15 simultaneous recording pairs; 21 EEG channels at 250 Hz; 34 fNIRS pairs at 10.42 Hz).
-- Match made by the facts lane against commit 6005aa26e155138547ba3d84d3dc0368d731540c; written into the deposit by the paperenrich writer lane (subagent 9150a19c).
+- Checked against commit 6005aa26e155 of this dataset.
 - Licence of the copy used: CC-BY.
 - Quotes are verbatim from the paper/report; quotes that the privacy screen flags are withheld (source/page kept).
 - Verdicts: agree = same value; fill = stated by the paper/report, missing in the deposit; disagree = different value (the data are kept; see README Known issues).

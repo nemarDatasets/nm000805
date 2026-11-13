@@ -359,7 +359,7 @@
     "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
    },
    "verdict": "disagree",
-   "note": "Descriptive sidecar field, not a measured value. The paper names microEEG (BioSignal Group) as the EEG system and Brain Products only as maker of the actiCAP cap; the deposited EEG Manufacturer says Brain Products. Recorded as a disagreement for the deposit owners; this lane proposes no change, and the writer must not change it from this match.",
+   "note": "Descriptive sidecar field, not a measured value. The paper names microEEG (BioSignal Group) as the EEG system and Brain Products only as maker of the actiCAP cap; the deposited EEG Manufacturer says Brain Products. Recorded as a disagreement for the deposit owners; no change is proposed, and the value must not be changed from this match.",
    "propose_overwrite": false,
    "keep": "deposited descriptive value until the deposit owner decides (not a measured value)"
   },
@@ -441,7 +441,7 @@
   "refs": "goal300/fix1108/item12/receipts/nm000805.item12.FINAL.json; recheck805/final-2054/inspection.json"
  },
  "recheck": {
-  "final_item12_receipt": "/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/goal300/fix1108/item12/receipts/nm000805.item12.FINAL.json",
+  "final_item12_receipt": "receipt of the corrected-copy check (internal file, not part of this dataset)",
   "receipt_sha256": "8a3ffbc53d372eb5410c3c92b4f0104a461c4f93f79531ca4f67ba078c53037d",
   "subjects": 15,
   "participant_rows": 15,
@@ -496,7 +496,7 @@
    "config_known_gaps_note": "converter-input text superseded by the hash-checked metadata overlay (the reproduced README equals the deposited one); observation for fix1108, nothing fixed here",
    "full_reproduction": "not rerun in this text/header review; item12 final receipt states 195/195 exact"
   },
-  "deposit_extra_used": "/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/audit317/atlas/enrich/facts/recheck805/final-2054/deposit.extra.json",
+  "deposit_extra_used": "deposit facts file used by this recheck (internal file, not part of this dataset)",
   "known_gaps": [
    {
     "line": 52,
@@ -563,7 +563,7 @@
   "privacy_hold_ids_touched": 0
  },
  "_paperenrich": {
-  "written_by": "paperenrich writer lane (subagent 9150a19c)",
+  "written_by": "enrichment pipeline (paper/report match)",
   "screen": "fnirs_bids.enrich.screen_generated (dataset forbidden tokens)",
   "withheld_paths": [],
   "copy_licence": "CC-BY",
@@ -572,6 +572,6 @@
    "class": "none",
    "why": "no placement facts"
   },
-  "cap_rule": "stated by the paper (facts-lane placement.holder)"
+  "cap_rule": "stated by the paper (placement.holder)"
  }
 }
