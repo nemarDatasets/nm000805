@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (left arm, right arm, left hand and right hand movements) alternating with rest. The data were collected to develop an asynchronous hybrid EEG-fNIRS brain-computer interface for multiple motor tasks. This copy is converted to BIDS (SNIRF for fNIRS, BrainVision for EEG) with synchronized event markers.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources, 12 detectors, 34 channels, 760 and 850 nm, about 10.42 Hz) together with EEG sampled at 250 Hz. Each session consisted of 5 blocks of 20 trials, with cues for rest, right arm, left arm, right hand and left hand execution.",
+  "description": "This dataset contains simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy right-handed men performing motor execution tasks: raising the left or right arm and gripping with the left or right hand. It was collected to develop an asynchronous hybrid EEG-fNIRS brain-computer interface for multiple motor tasks. The data are provided in BIDS format, with fNIRS in SNIRF and EEG in BrainVision, together with event markers for rest and task cues.",
+  "methods_description": "fNIRS was acquired with a NIRx NIRScout system (12 sources and 12 detectors forming 34 channels, wavelengths 760 and 850 nm, 10.42 Hz sampling). EEG was recorded at 250 Hz. Each session had 5 blocks of 20 trials with rest, right arm, left arm, right hand and left hand cues, and EEG and fNIRS shared one event timeline.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -26,7 +26,7 @@
       "term": "hybrid BCI"
     },
     {
-      "term": "sensorimotor rhythms"
+      "term": "arm and hand movement"
     }
   ],
   "related_identifiers": [
@@ -80,5 +80,10 @@
     ".vmrk",
     ".zip"
   ],
-  "source_hash": "c93e20ab55852b0b35c66c5349d2a3ac7a3214df0dd194264496272631722c88"
+  "funding_references": [
+    {
+      "funder_name": "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
+    }
+  ],
+  "source_hash": "e474c42822d3253adb7e32df9dbaddaf0686b0206a06ff925ba1f756d29cf20b"
 }
