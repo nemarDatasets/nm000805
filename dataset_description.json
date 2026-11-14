@@ -36,5 +36,8 @@
   "DatasetVersion": "1.0.3",
   "EthicsApprovals": [
     "The research was approved by the Institutional Review Board (IRB) at University of Houston."
+  ],
+  "Funding": [
+    "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ]
 }
