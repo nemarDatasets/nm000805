@@ -39,7 +39,6 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 15 of 15 converted files open with mne.io.read_raw_snirf (MNE-Python).
-- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
 - Notes from the readers: channel labels in the source (data[1][2], channel order): Fc3A, Fc1A, Fc3L, Fc3M, Fc1M, C3A, C1A, C3L, C3M, C1M, Cp3A, Cp1A, Cp3L, Cp3M, Cp1M, Cp3P, Cp1P, Fc2A, Fc4A, Fc2M, Fc4M, Fc4L, C2A, C4A, C2M, C4M, C4L, Cp2A, Cp4A, Cp2M, Cp4M, Cp4L, Cp2P, Cp4P; signal arrays without a probe layout: source/detector indices are the channel numbers; stimulus names mapped to one spelling per trigger code (dataset config trial_type_map); time from data[1][3].
 
 ## Optode positions
