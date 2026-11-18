@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm, left arm, right hand, left hand) with rest periods, collected for a hybrid asynchronous brain-computer interface. The dataset was converted to BIDS-NIRS (SNIRF) with BrainVision EEG, and includes event markers synchronized across both modalities.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources and 12 detectors forming 34 channels, 10.42 Hz sampling, 760 and 850 nm wavelengths). EEG was recorded at 250 Hz. Participants performed blocks of 20 trials of arm raising and hand gripping tasks with the left or right limb, interleaved with rest cues.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm raising, left arm raising, right hand gripping, left hand gripping) for a hybrid brain-computer interface. The data come from a public figshare release (S1-S8 and S9-S15) and are converted to BIDS-NIRS (SNIRF) with added BrainVision EEG. They support research on asynchronous hybrid EEG-fNIRS BCIs based on sensorimotor rhythms.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout system using 12 sources and 12 detectors in 34 channels at 10.42 Hz with wavelengths of 760 and 850 nm. EEG was recorded at 250 Hz simultaneously. Each session had 5 blocks of 20 trials, with rest and motor execution cues for right arm, left arm, right hand, and left hand.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,10 +17,7 @@
       "term": "EEG"
     },
     {
-      "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
+      "term": "brain-computer interface"
     },
     {
       "term": "hybrid BCI"
@@ -29,10 +26,7 @@
       "term": "motor execution"
     },
     {
-      "term": "arm raising"
-    },
-    {
-      "term": "hand gripping"
+      "term": "sensorimotor rhythms"
     }
   ],
   "related_identifiers": [
@@ -91,5 +85,5 @@
     ".vmrk",
     ".zip"
   ],
-  "source_hash": "2b4c46d0078f8d3a5851afe6520dc8720df04230a17d68ce8f86aa35fa9ffbf0"
+  "source_hash": "0397885b82c2c7ebd2ac6067b3ecf7cc69e2cdfceb04a8aae799b348e60e8f8c"
 }
