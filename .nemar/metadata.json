@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016)",
-  "description": "This dataset contains simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy right-handed men performing motor execution tasks: raising the left or right arm and gripping with the left or right hand. It was collected to develop an asynchronous hybrid EEG-fNIRS brain-computer interface for multiple motor tasks. The data are provided in BIDS format, with fNIRS in SNIRF and EEG in BrainVision, together with event markers for rest and task cues.",
-  "methods_description": "fNIRS was acquired with a NIRx NIRScout system (12 sources and 12 detectors forming 34 channels, wavelengths 760 and 850 nm, 10.42 Hz sampling). EEG was recorded at 250 Hz. Each session had 5 blocks of 20 trials with rest, right arm, left arm, right hand and left hand cues, and EEG and fNIRS shared one event timeline.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm raising, left arm raising, right hand gripping, left hand gripping) for development of a hybrid asynchronous brain-computer interface. The fNIRS data (34 channels, 760 and 850 nm, 10.42 Hz) and EEG (250 Hz) are provided in BIDS format, with fNIRS in SNIRF and EEG in BrainVision, together with event markers synchronized across modalities. Note: the release contains no optode positions or source-detector pair lists (source/detector indices are channel numbers), and the mapping of the two wavelength arrays to 760 and 850 nm follows the paper and NIRScout convention but is not stated explicitly in the release.",
+  "methods_description": "fNIRS was acquired with a NIRx NIRScout system using 12 sources and 12 detectors forming 34 channels over the sensorimotor areas, at 760 and 850 nm and 10.42 Hz. EEG was recorded simultaneously at 250 Hz. Subjects performed blocks of cued rest and motor execution trials (5 blocks of 20 trials) involving right arm, left arm, right hand and left hand.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -11,13 +11,14 @@
   },
   "keywords": [
     {
-      "term": "EEG"
-    },
-    {
       "term": "fNIRS"
     },
     {
-      "term": "brain-computer interface"
+      "term": "EEG"
+    },
+    {
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH"
     },
     {
       "term": "motor execution"
@@ -27,6 +28,12 @@
     },
     {
       "term": "arm and hand movement"
+    },
+    {
+      "term": "near-infrared spectroscopy"
+    },
+    {
+      "term": "motor cortex"
     }
   ],
   "related_identifiers": [
@@ -56,6 +63,11 @@
       "relation_type": "IsDerivedFrom"
     }
   ],
+  "funding_references": [
+    {
+      "funder_name": "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
+    }
+  ],
   "resource_type_general": "Dataset",
   "resource_type_specific": "EEG Dataset",
   "modalities": [
@@ -80,10 +92,5 @@
     ".vmrk",
     ".zip"
   ],
-  "funding_references": [
-    {
-      "funder_name": "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
-    }
-  ],
-  "source_hash": "e474c42822d3253adb7e32df9dbaddaf0686b0206a06ff925ba1f756d29cf20b"
+  "source_hash": "46f132f125702c18523279a31bd2b6eaa4b9530359a84da8333580d0925b46a5"
 }
