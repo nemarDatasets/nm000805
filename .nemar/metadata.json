@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm raising, left arm raising, right hand gripping, left hand gripping) for development of a hybrid asynchronous brain-computer interface. The fNIRS data (34 channels, 760 and 850 nm, 10.42 Hz) and EEG (250 Hz) are provided in BIDS format, with fNIRS in SNIRF and EEG in BrainVision, together with event markers synchronized across modalities. Note: the release contains no optode positions or source-detector pair lists (source/detector indices are channel numbers), and the mapping of the two wavelength arrays to 760 and 850 nm follows the paper and NIRScout convention but is not stated explicitly in the release.",
-  "methods_description": "fNIRS was acquired with a NIRx NIRScout system using 12 sources and 12 detectors forming 34 channels over the sensorimotor areas, at 760 and 850 nm and 10.42 Hz. EEG was recorded simultaneously at 250 Hz. Subjects performed blocks of cued rest and motor execution trials (5 blocks of 20 trials) involving right arm, left arm, right hand and left hand.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm, left arm, right hand, left hand) with rest periods, collected for a hybrid asynchronous brain-computer interface. The dataset was converted to BIDS-NIRS (SNIRF) with BrainVision EEG, and includes event markers synchronized across both modalities.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources and 12 detectors forming 34 channels, 10.42 Hz sampling, 760 and 850 nm wavelengths). EEG was recorded at 250 Hz. Participants performed blocks of 20 trials of arm raising and hand gripping tasks with the left or right limb, interleaved with rest cues.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -18,22 +18,21 @@
     },
     {
       "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "motor execution"
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "hybrid BCI"
     },
     {
-      "term": "arm and hand movement"
+      "term": "motor execution"
     },
     {
-      "term": "near-infrared spectroscopy"
+      "term": "arm raising"
     },
     {
-      "term": "motor cortex"
+      "term": "hand gripping"
     }
   ],
   "related_identifiers": [
@@ -92,5 +91,5 @@
     ".vmrk",
     ".zip"
   ],
-  "source_hash": "46f132f125702c18523279a31bd2b6eaa4b9530359a84da8333580d0925b46a5"
+  "source_hash": "2b4c46d0078f8d3a5851afe6520dc8720df04230a17d68ce8f86aa35fa9ffbf0"
 }
