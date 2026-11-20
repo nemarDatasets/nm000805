@@ -1,5 +1,5 @@
 {
-  "Name": "fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016)",
+  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
