@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed male participants performing motor execution tasks (right arm, left arm, right hand, left hand) with rest periods, collected for a hybrid sensorimotor-rhythm brain-computer interface. The fNIRS data were acquired at 10.42 Hz with 760 and 850 nm wavelengths over 34 channels, and the EEG at 250 Hz. This BIDS copy converts the public figshare release (S1-S15) to BIDS-NIRS (SNIRF) and adds the EEG as BrainVision files.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout system using 12 sources and 12 detectors forming 34 channels, at 10.42 Hz sampling rate and wavelengths of 760 nm and 850 nm. EEG was recorded simultaneously at 250 Hz. Participants performed blocks of 20 trials of right arm, left arm, right hand and left hand movements, plus rest, with event markers shared by both modalities.",
+  "description": "This dataset contains simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right-arm raising, left-arm raising, right-hand gripping, left-hand gripping) alongside rest periods. It was collected to develop a hybrid EEG-fNIRS asynchronous brain-computer interface for multiple motor tasks. This NEMAR copy is converted to BIDS (fNIRS as SNIRF, EEG as BrainVision) and combines two figshare releases covering subjects S1-S8 and S9-S15.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources, 12 detectors, 34 channels, 760 and 850 nm wavelengths, 10.42 Hz sampling). EEG was recorded at 250 Hz. Both were synchronized with a shared event matrix marking block starts, rest cues, and arm and hand motor execution cues in 5 blocks of 20 trials.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,7 +17,10 @@
       "term": "fNIRS"
     },
     {
-      "term": "brain-computer interface"
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "motor execution"
@@ -86,5 +89,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "085962c645fe429504d1845c4e460243860ed037defacfda25163d4e36af5c15"
+  "source_hash": "bb8d01ed96b29fa44080b1aea5afd35ead8038d268cf19c6613078d8dd0f3cee"
 }
