@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
-  "description": "A simultaneous EEG and fNIRS dataset recorded from 15 healthy right-handed men performing motor execution tasks (right arm, left arm, right hand and left hand movements) with rest periods, for developing a hybrid asynchronous brain-computer interface. This BIDS conversion contains fNIRS recordings (SNIRF, CW amplitude, 34 channels, 10.42 Hz) and EEG recordings (BrainVision, 250 Hz), with synchronized event markers. Subjects S1-S8 come from one figshare deposit and S9-S15 from a companion deposit.",
-  "methods_description": "fNIRS was acquired with a NIRx NIRScout system (12 sources and 12 detectors forming 34 channels, wavelengths 760 and 850 nm, 10.42 Hz) simultaneously with EEG sampled at 250 Hz. Participants performed 5 blocks of 20 trials each of right-arm, left-arm, right-hand and left-hand movements, with rest cues. Raw signals were converted to SNIRF and BrainVision without filtering or resampling.",
+  "description": "This dataset contains simultaneous EEG and fNIRS recordings from 15 healthy right-handed men performing motor execution tasks (right arm, left arm, right hand and left hand movements) with rest periods, collected for a hybrid sensorimotor-rhythm brain-computer interface. It is a BIDS conversion (BIDS-NIRS/SNIRF for fNIRS, BrainVision for EEG) of the public figshare releases covering subjects S1-S8 and S9-S15. It includes event markers shared across modalities and about 6.2 hours of recordings.",
+  "methods_description": "fNIRS was acquired with a NIRx NIRScout system (12 sources, 12 detectors, 34 channels, 760 and 850 nm, 10.42 Hz sampling) alongside EEG sampled at 250 Hz. Participants performed blocks of cued arm-raising and hand-gripping trials on the left and right sides, interleaved with rest. Raw light-intensity data were stored as CW amplitude channels in SNIRF.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,16 +17,31 @@
       "term": "fNIRS"
     },
     {
-      "term": "hybrid brain-computer interface"
+      "term": "brain-computer interface"
     },
     {
       "term": "motor execution"
     },
     {
+      "term": "hybrid BCI"
+    },
+    {
       "term": "sensorimotor rhythm"
     },
     {
-      "term": "Brain-Computer Interfaces"
+      "term": "near-infrared spectroscopy"
+    },
+    {
+      "term": "electroencephalography"
+    },
+    {
+      "term": "motor cortex"
+    },
+    {
+      "term": "asynchronous BCI"
+    },
+    {
+      "term": "arm and hand movement"
     }
   ],
   "related_identifiers": [
@@ -81,8 +96,7 @@
     ".txt",
     ".vhdr",
     ".vmrk",
-    ".yml",
-    ".zip"
+    ".yml"
   ],
-  "source_hash": "58994b635b1fef1eeb5550aa98e0c31be67a7f8e63ff7f39bc6bb8f6348667b1"
+  "source_hash": "0d336a870294b11f8ab02447b892c3638aa3c19be24e773369f2e664dfa13f5d"
 }
