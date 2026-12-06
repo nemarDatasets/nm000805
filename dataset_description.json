@@ -33,12 +33,12 @@
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0146610).",
-  "DatasetVersion": "1.0.16",
+  "DatasetVersion": "1.0.17",
   "EthicsApprovals": [
     "The research was approved by the Institutional Review Board (IRB) at University of Houston."
   ],
   "Funding": [
     "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ],
-  "Version": "1.0.16"
+  "Version": "1.0.17"
 }

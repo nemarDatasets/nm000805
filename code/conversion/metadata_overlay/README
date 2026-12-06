@@ -70,7 +70,6 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
-- sourcedata/paper/10.1371_journal.pone.0146610.pdf: open-access PDF of the paper (CC-BY).
 
 ## Reproducing the corrected copy
 
