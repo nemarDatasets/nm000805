@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy right-handed male participants (S1-S15) performing motor execution tasks (right arm, left arm, right hand, left hand) with rest cues, collected for developing an asynchronous hybrid brain-computer interface based on sensorimotor rhythms. This BIDS copy combines the figshare releases for subjects S1-S8 (10.6084/m9.figshare.1619640) and S9-S15 (10.6084/m9.figshare.1619641) and provides fNIRS data in SNIRF format and EEG in BrainVision format, with shared event markers.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout system (12 sources, 12 detectors, 34 channels, 760 and 850 nm, 10.42 Hz). EEG was recorded simultaneously at 250 Hz. Each session had 5 blocks of 20 trials, with cues for rest, right arm, left arm, right hand, and left hand.",
+  "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15",
+  "description": "A BIDS conversion of simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks for a hybrid sensorimotor-rhythm brain-computer interface. Tasks were rest, left/right arm raising and left/right hand gripping. The data combine two Figshare deposits (S1-S8 and S9-S15), with fNIRS in SNIRF format and EEG in BrainVision format.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout 8-16 at 10.42 Hz (34 channels, 760 and 850 nm). EEG was recorded simultaneously at 250 Hz with 21 channels. Signals were not filtered, resampled, or cropped during conversion from the original MAT files to BIDS.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -11,29 +11,25 @@
   },
   "keywords": [
     {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH"
+      "term": "EEG"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH"
+      "term": "fNIRS"
     },
     {
       "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH"
-    },
-    {
-      "term": "Motor Cortex",
-      "subject_scheme": "MeSH"
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "motor execution"
     },
     {
-      "term": "hybrid BCI"
+      "term": "sensorimotor rhythm"
     },
     {
-      "term": "sensorimotor rhythm"
+      "term": "hybrid BCI"
     }
   ],
   "related_identifiers": [
@@ -59,6 +55,16 @@
     },
     {
       "identifier": "10.6084/m9.figshare.1619641",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.1619640.v1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.1619641.v1",
       "identifier_type": "DOI",
       "relation_type": "IsDerivedFrom"
     }
@@ -90,5 +96,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "b1f59e11081131363624f4a73e1b74f91a9a566747e283df4a90ae4850973fc7"
+  "source_hash": "e2499fe7d7bd619185dfa14122cdaf224411c17878ca60961a7db6d4d06eef62"
 }
