@@ -1,3 +1,8 @@
+1.0.19 2026-12-15
+  - Updated Name and README H1 to reflect combined S1-S8 and S9-S15 scope and listed both exact Figshare v1 DOIs in SourceDatasets.
+  - Reconciled README counts against the BIDS tree (15 participants, 15 SNIRF fNIRS recordings at 10.42 Hz with 68 channels each, and 15 BrainVision EEG recordings at 250 Hz with 21 channels each) and removed stale claims about omitted ZIP archives.
+  - Removed deprecated DatasetVersion key from dataset_description.json.
+
 1.0.18 2026-12-15
   - Update metadata date.
 

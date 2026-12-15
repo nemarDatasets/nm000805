@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8",
+  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -7,10 +7,9 @@
     "Buccino, Alessio"
   ],
   "ReferencesAndLinks": [
-    "https://doi.org/10.6084/m9.figshare.1619640",
-    "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640",
-    "https://doi.org/10.1371/journal.pone.0146610",
-    "https://doi.org/10.6084/m9.figshare.1619641"
+    "https://doi.org/10.6084/m9.figshare.1619640.v1",
+    "https://doi.org/10.6084/m9.figshare.1619641.v1",
+    "https://doi.org/10.1371/journal.pone.0146610"
   ],
   "GeneratedBy": [
     {
@@ -28,17 +27,22 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.6084/m9.figshare.1619640",
-      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640"
+      "DOI": "10.6084/m9.figshare.1619640.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640/1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.1619641.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S9_S15/1619641/1",
+      "Version": "1"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0146610).",
-  "DatasetVersion": "1.0.18",
   "EthicsApprovals": [
     "The research was approved by the Institutional Review Board (IRB) at University of Houston."
   ],
   "Funding": [
     "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ],
-  "Version": "1.0.18"
+  "Version": "1.0.19"
 }

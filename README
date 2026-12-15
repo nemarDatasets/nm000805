@@ -1,124 +1,29 @@
-# EEG-fNIRShybrid SMR BCI data S1-S8
+# EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15
 
-In short: fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016).
+Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision format) of the two complementary Figshare v1 deposits by Alessio Paolo Buccino (`10.6084/m9.figshare.1619640.v1` covering S1-S8 and `10.6084/m9.figshare.1619641.v1` covering S9-S15) for motor execution of left/right arm raising and left/right hand gripping in 15 healthy men (Buccino et al., 2016, https://doi.org/10.1371/journal.pone.0146610).
 
-[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1371%2Fjournal.pone.0146610-blue)](https://doi.org/10.1371/journal.pone.0146610)
+## Source Datasets and Citation
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
+- **Source 1 (S1-S8 -> `sub-01`..`sub-08`):** Buccino, Alessio (2015). *EEG-fNIRShybrid SMR BCI data S1-S8* (Version 1). Figshare. https://doi.org/10.6084/m9.figshare.1619640.v1 (`CC-BY-4.0`)
+- **Source 2 (S9-S15 -> `sub-09`..`sub-15`):** Buccino, Alessio (2015). *EEG-fNIRShybrid SMR BCI data S9-S15* (Version 1). Figshare. https://doi.org/10.6084/m9.figshare.1619641.v1 (`CC-BY-4.0`)
+- **Associated paper:** Buccino, A. P., Keles, H. O., & Omurtag, A. (2016). Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks. *PLOS ONE*, 11(1), e0146610. https://doi.org/10.1371/journal.pone.0146610
 
-## Original description (repository metadata, shortened)
+## Dataset Contents and Counts
 
-The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains raw EEG and fNIRS recordings for motor execution of Right-Arm, Left-Arm, Right-Hand, and Left-Hand tasks. All information on the data can be foud in
+- **Participants:** 15 (`sub-01` to `sub-15`, corresponding 1:1 to `S1`..`S8` from Figshare 1619640 v1 and `S9`..`S15` from Figshare 1619641 v1)
+- **Sessions:** single-session layout (no `ses-*` subfolder)
+- **Task:** `task-motorexecution` (rest, right arm raising, left arm raising, right hand gripping, left hand gripping)
+- **Data types and recordings (30 recordings total across 2 BIDS modalities):**
+  - **`nirs` (SNIRF `.snirf`):** 15 recordings (`sub-01`..`sub-15`), NIRx NIRScout 8-16, sampling frequency `10.42 Hz`, `68` continuous-wave amplitude channels per recording (`34` optical channels x `2` wavelengths: `760 nm` and `850 nm`; `1,020` `NIRSCWAMPLITUDE` channel rows across all 15 runs), `3075` events across `*_nirs/*_events.tsv`, total duration `6.248 hours`.
+  - **`eeg` (BrainVision `.vhdr`/`.vmrk`/`.eeg`):** 15 simultaneous recordings (`sub-01`..`sub-15`), sampling frequency `250.0 Hz`, `21` EEG channels per recording (`315` `EEG` channel rows across all 15 runs, stored in microvolts), `3075` events across `*_eeg/*_events.tsv`, total duration `6.248 hours`.
 
+## Conversion and Known Metadata Notes
 
-## Citation and contact
+- **Signal fidelity:** Neither EEG nor fNIRS signals were filtered, resampled, or cropped during conversion from `S1.mat`..`S15.mat`.
+- **Optode positions:** Because the upstream `.mat` files do not include 3D optode coordinates or physical source-detector pair mappings for the 34 exported fNIRS channels (`Fc3A`, `Fc1A`, ..., `Cp2P`, `Cp4P`), SNIRF optode positions are stored as `NaN` (`n/a` in `*_optodes.tsv`) and channel indices `S1_D1`..`S34_D34` reflect exported channel numbers rather than the 12 physical sources and 12 physical detectors described in the paper.
+- **Omitted upstream archives:** The two upstream `.zip` archives (`EEG-fNIRS hybrid SMR BCI data S1-S8.zip` and `EEG-fNIRS hybrid SMR BCI data S9-S15.zip`) and paper PDF/QC figures are omitted from the release tree; obtain the original `.mat` archives directly from the versioned Figshare DOIs above.
 
-Buccino, Alessio. "EEG-fNIRShybrid SMR BCI data S1-S8". https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640. This deposit is a signal-identical BIDS conversion of that release.
+## Ethics and License
 
-## Source
-
-- Repository: figshare (figshare:1619640)
-- Dataset DOI: https://doi.org/10.6084/m9.figshare.1619640
-- Also cited: https://doi.org/10.6084/m9.figshare.1619641
-- URL: https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640
-- Creators (repository metadata): Buccino, Alessio
-- Publication year: 2015
-- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
-- Associated paper: doi:10.1371/journal.pone.0146610 (Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks) [paper link (confirmed, reverse;title)]
-
-
-## Licence and ethics status (2026-12-01)
-
-- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: The research was approved by the Institutional Review Board (IRB) at University of Houston..
-
-
-## At a glance
-
-- 15 participant(s); 15 SNIRF recording(s); task(s): motorexecution; device (sidecar): NIRx NIRScout; sampling 10.42 Hz (conversion is signal-identical; details in Conversion below).
-
-## Contents of this copy
-
-- Recordings converted: 15 of 15 selected (table files in the release); subjects: 15; total duration: 6.248 h.
-- fNIRS recording files found by the census, by format: {'table': 8}. Only the table files were converted.
-- Tasks (BIDS task labels): motorexecution.
-- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 1020}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.
-
-## Participants
-
-- participants.tsv lists the 15 converted subjects. Only participant_id is given as a column; see the notes below for what the release states about the participants.
-- 15 subjects: sub-01..sub-08 = S1-S8 of figshare 1619640 and sub-09..sub-15 = S9-S15 of figshare 1619641 (the second half of the same release; same author, same licence, same file layout).
-- Paper (PLoS One 2016, doi:10.1371/journal.pone.0146610): "15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7)". The release has no per-subject demographic table, so only participant_id is given.
-
-## Conversion
-
-- signal tables were written to SNIRF 1.1. Raw light-intensity columns became CW amplitude channels (SNIRF dataType 1, one channel per source-detector pair and wavelength); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
-- MATLAB cell per subject (S<k>.mat): DataOrganization.txt "data{2,1} = nirs; ... nirs{1,1} = Fsnirs; nirs{2,1} = nnirschan; nirs{3,1} = nirslabels; nirs{4,1} = ttnirs; %% Raw signals (Time points x Nchannels) wavelength 1 NIRS nirs{5,1} = wl1; %% Raw signals (Time points x Nchannels) wavelength 2 NIRS nirs{6,1} = wl2;"; events data{3,1} = evt: "1st column: time of the events (starting from 0 and synchronzed with EEG and NIRS signals) 2nd column: code of the events: 10 -> starting block event (5 blocks of 20 trials each) 1 -> REST cue 3 -> RIGHT ARM 4 -> LEFT ARM 7 -> RIGHT HAND 8 -> LEFT HAND". Paper (PLoS One 2016, PMC4701662): "NIRScout 8-16, NIRx ... 12 sources and 12 detectors combined in 34 channels", "the sampling frequency was fnirs = 10.42 Hz, and the wavelength used were 760 nm and 850 nm".
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
-- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- Notes from the readers: channel labels in the source (data[1][2], channel order): Fc3A, Fc1A, Fc3L, Fc3M, Fc1M, C3A, C1A, C3L, C3M, C1M, Cp3A, Cp1A, Cp3L, Cp3M, Cp1M, Cp3P, Cp1P, Fc2A, Fc4A, Fc2M, Fc4M, Fc4L, C2A, C4A, C2M, C4M, C4L, Cp2A, Cp4A, Cp2M, Cp4M, Cp4L, Cp2P, Cp4P; signal arrays without a probe layout: source/detector indices are the channel numbers; stimulus names mapped to one spelling per trigger code (dataset config trial_type_map); time from data[1][3].
-
-## Optode positions
-
-- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.
-- Census position class: (e) none.
-
-## Events
-
-- 3075 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
-
-## Known gaps
-
-- wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm).
-- 34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes.
-- EEG (data{1}) is included (section 'EEG (added to this copy)'); its unit is not stated by the release and was decided from the data.
-- sourcedata/figshare_1619641/ now holds the S9-S15 original archive, alongside figshare_1619640/ (S1-S8).
-
-## EEG (added to this copy)
-
-- Each S<k>.mat of the release (figshare 1619640 S1-S8 and 1619641 S9-S15) holds the EEG next to the fNIRS (data{1}: sampling rate, channel labels, time points, raw signals, per DataOrganization.txt). The EEG of the 15 subjects of this copy was added under sub-*/eeg/ (task motorexecution, as the fNIRS files), written as BrainVision (32-bit float, microvolts). Total duration 6.248 h; sampling rate 250.0 Hz.
-- Channels (counts over all recordings): {'eeg': 315}; names as in the release; channels labelled EOG/EMG/ECG typed so, all others EEG.
-- Unit: the release does not state the EEG unit. The raw values have a median absolute value of 117.803311-126.353552 per recording (first 60 s), which identifies them as microvolts; they were scaled accordingly. Units: microvolts as stated in the decision above (MNE reads volts). Median absolute EEG value per recording 117.803-126.354 microvolts; median absolute deviation from the channel median 4.18-11.59 microvolts; median sample-to-sample change 1.9-3.04 microvolts (first 60 s).
-- Events: the event matrix of the release (shared by EEG and fNIRS: 10 block_start, 1 rest, 3 right_arm, 4 left_arm, 7 right_hand, 8 left_hand; onsets relative to the first EEG time point). Sync check against the fNIRS events.tsv (one constant offset per recording, tolerance 0.1 s or 1.5 fNIRS samples, whichever is larger): 15 shared.  Per-recording numbers are in code/modalities/eeg_report.json.
-- PowerLineFrequency: from the EEG spectrum of each recording (n/a where neither 50 nor 60 Hz stands out); EEGReference: not stated in the release (n/a).
-
-## Source data, code and quality checks (version 1.0.1)
-
-- sourcedata/figshare_1619640/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
-- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
-- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
-- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
-
-## Reproducing the corrected copy
-
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
-- The 15 EEG recordings added by modal1108 are also re-converted from the two original MATLAB archives by the deposited code/modalities converter; they are not replaced by this amendment.
-
-## Reproducing the corrected copy
-
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
-- The 15 EEG recordings added by modal1108 are also re-converted from the two original MATLAB archives by the deposited code/modalities converter; they are not replaced by this amendment.
-
-## Paper and verification
-
-- Paper: Alessio Paolo Buccino (first author) (2016). Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks. PLoS ONE. https://doi.org/10.1371/journal.pone.0146610
-- Association with this dataset: confirmed (data statement: two complementary Figshare records, 1619640 and 1619641 / deposit both ReferencesAndLinks; both source archives present; source map covers all 1 [...]; N: 15 healthy right-handed male subjects / deposit 15 sub-* directories, 15 participants.tsv rows, 15 fNIRS and 15 EEG recordings; task: motor execution: arm raising and hand gripping, left/right / deposit motorexecution in all 15 fNIRS and 15 EEG sidecars; fNIRS device: NIRScout 8-16, 12 sources, 12 detectors, 34 channels; 10.42 Hz; 760/850 nm / deposit NIRx NIRScout; 10.42 Hz; 34 pairs/68 wavelength channels; 760 [...]; EEG-fNIRS modality: simultaneous EEG and fNIRS / deposit 15 simultaneous recording pairs; 21 EEG channels at 250 Hz; 34 fNIRS pairs at 10.42 Hz).
-- Checked against this deposit at commit 6005aa26e155 (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
-- Agrees (9): device.make (NIRx); device.model (NIRScout 8-16); device.wavelengths_nm (760, 850); device.sampling_rate_hz (10.42); placement.n_channels (34); participants.n (15); modalities (EEG, fNIRS); eeg.sampling_rate_hz (250); eeg.n_channels (21).
-- Filled in from the paper (3): CapManufacturer = Brain Products in *_nirs.json (15 files) (doi:10.1371/journal.pone.0146610, page 3, paragraph 10); CapManufacturersModelName = actiCAP 128 in *_nirs.json (15 files) (doi:10.1371/journal.pone.0146610, page 3, paragraph 10); EthicsApprovals = The research was approved by the Institutional Review Board (IRB) at University of Houston. in dataset_description.json (doi:10.1371/journal.pone.0146610, page 2, paragraph 8).
-- Stated by the paper, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (9): placement.sd_distance_mm (<=34); placement.regions (motor cortex); participants.age_mean (27.4); participants.age_sd (7.7); participants.age_range (23, 54); participants.age_unit (years); participants.population (adults); eeg.model (microEEG); eeg.reference (Fcz).
-- Disagrees (3): placement.n_sources: deposit 34, paper 12; placement.n_detectors: deposit 34, paper 12; eeg.make: deposit Brain Products, paper BioSignal Group. The data were kept; see Known issues.
-- Ethics (paper): "The research was approved by the Institutional Review Board (IRB) at University of Houston." (doi:10.1371/journal.pone.0146610, page 2, paragraph 8); consent: "Subjects completed and signed a written informed consent document before each experiment and were compensated for their participation. || The IRB approval included the consent procedure.".
-
-## Known issues
-
-- Paper/report check, placement.n_sources: the paper states 12 (doi:10.1371/journal.pone.0146610, page 3, paragraph 10); the deposited data show 34 (match note: Deposit 34/34 labels are the 34 exported channel indices because the release lacks physical source-detector pair identities. Paper 12/12 describes physical optodes; keep the data/index values and do n [...]). The data were kept as released (raw data are the reference).
-- Paper/report check, placement.n_detectors: the paper states 12 (doi:10.1371/journal.pone.0146610, page 3, paragraph 10); the deposited data show 34 (match note: Deposit 34/34 labels are the 34 exported channel indices because the release lacks physical source-detector pair identities. Paper 12/12 describes physical optodes; keep the data/index values and do n [...]). The data were kept as released (raw data are the reference).
-- Paper/report check, eeg.make: the paper states BioSignal Group (doi:10.1371/journal.pone.0146610, page 3, paragraph 10); the deposited data show Brain Products (match note: Descriptive sidecar field, not a measured value. The paper names microEEG (BioSignal Group) as the EEG system and Brain Products only as maker of the actiCAP cap; the deposited EEG Manufacturer says B [...]). The data were kept as released (raw data are the reference).
-## SNIRF container notes
-- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.
-- All 15 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.
-
-## Source files not included in this release
-
-The original upstream files that the BIDS conversion was made from (2 x .zip) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.
+- **License:** `CC-BY-4.0` (matching both upstream Figshare v1 deposits).
+- **Ethics approval (verbatim from Buccino et al., 2016, https://doi.org/10.1371/journal.pone.0146610):** "The research was approved by the Institutional Review Board (IRB) at University of Houston."
