@@ -1,3 +1,6 @@
+1.0.18 2026-12-15
+  - Update metadata date.
+
 1.0.17 2026-12-06
   - removed 2 redundant original source file(s) (2 x .zip) from the release tree.
   - reworded 2 stale Name-change line(s) in CHANGES that named titles other than the current Name.
