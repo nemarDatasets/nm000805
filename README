@@ -32,5 +32,5 @@ Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision
 
 - `dataset_description.json`, `README`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-motorexecution_events.json`: BIDS root metadata, task event sidecars, and official `CC-BY-4.0` license text.
 - `sub-01/` .. `sub-15/nirs/` and `sub-01/` .. `sub-15/eeg/` (`15` participant folders): `15` `*_nirs.snirf` (`68` channels at `10.42` Hz) and `15` `*_eeg.edf` (`21` channels at `250` Hz) recordings and BIDS sidecars.
-- `sourcedata/`: retained upstream provenance and manifest text files (see `sourcedata/README`).
+- `sourcedata/`: `12` retained upstream provenance files (see `sourcedata/README`).
 - `code/`: BIDS conversion and curation scripts.

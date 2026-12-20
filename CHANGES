@@ -1,3 +1,6 @@
+1.0.23	2026-12-20
+  - Removed legacy participant-label crosswalk file, sanitized metadata references in code/, and verified monotonic CHANGES chronology.
+
 1.0.22	2026-12-20
   - Verified exact per-recording channel counts, sampling rates, participant folders, and derivative directories in README Directory layout.
 
@@ -68,10 +71,10 @@
   - Paper/report match (the depositor 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 6005aa26e155; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification"; sourc.
 
 1.0.5	2026-11-08
-  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own legacy participant-label mapping table; no recording or curated m.
 
 1.0.4	2026-11-08
-  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own legacy participant-label mapping table; no recording or curated m.
 
 1.0.3	2026-11-08
   - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (add.

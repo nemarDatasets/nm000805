@@ -16,13 +16,13 @@
   "title": "Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks",
   "source_kind": "deposit sourcedata/paper copy (PDF)",
   "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable",
-  "indexed_text": "text/nm000805__0.txt",
+  "indexed_text": "upstream_text_record",
   "kind": "paper",
   "first_author": "Alessio Paolo Buccino",
   "year": 2016,
   "licence_of_this_copy": "CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.",
-  "plain_text": "text/nm000805.txt",
-  "meta": "text/nm000805.meta.json"
+  "plain_text": "upstream_text_record",
+  "meta": "upstream_metadata_record"
  },
  "association": {
   "verdict": "confirmed",
@@ -33,7 +33,7 @@
     "deposit": "both ReferencesAndLinks; both source archives present; source map covers all 15 participants",
     "quote": "The raw data can be found on Figshare. The DOIs are as follows:",
     "location": "page 1",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 1, paragraph 3 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 1, paragraph 3 of upstream_text_record]"
    },
    {
     "what": "N",
@@ -41,7 +41,7 @@
     "deposit": "15 sub-* directories, 15 participants.tsv rows, 15 fNIRS and 15 EEG recordings",
     "quote": "15 healthy right-handed male subjects, aged between 23 and 54",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    {
     "what": "task",
@@ -49,7 +49,7 @@
     "deposit": "motorexecution in all 15 fNIRS and 15 EEG sidecars",
     "quote": "The experiment consisted of 5 blocks of motor execution",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    {
     "what": "fNIRS device",
@@ -57,7 +57,7 @@
     "deposit": "NIRx NIRScout; 10.42 Hz; 34 pairs/68 wavelength channels; 760/850 nm. 34/34 are export channel-index labels, not physical optodes.",
     "quote": "The fNIRS system (NIRScout 8 –16, NIRx Medizintechnik GmbH, Germany) was equipped with 12 sources and 12 detectors combined in 34 channels of acquisition.",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    {
     "what": "EEG-fNIRS modality",
@@ -65,7 +65,7 @@
     "deposit": "15 simultaneous recording pairs; 21 EEG channels at 250 Hz; 34 fNIRS pairs at 10.42 Hz",
     "quote": "Simultaneous EEG and fNIRS measurements were acquired during the experiment.",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    {
     "what": "authors and year",
@@ -86,7 +86,7 @@
     "value": "NIRx",
     "quote": "The fNIRS system (NIRScout 8 –16, NIRx Medizintechnik GmbH, Germany)",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree"
   },
@@ -100,7 +100,7 @@
     "value": "NIRScout 8-16",
     "quote": "The fNIRS system (NIRScout 8 –16, NIRx Medizintechnik GmbH, Germany)",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree"
   },
@@ -120,7 +120,7 @@
     ],
     "quote": "the sampling frequency was fnirs = 10.42 Hz, and the wavelength used were 760 nm and 850 nm",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree"
   },
@@ -134,7 +134,7 @@
     "value": 10.42,
     "quote": "the sampling frequency was fnirs = 10.42 Hz, and the wavelength used were 760 nm and 850 nm",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree"
   },
@@ -148,7 +148,7 @@
     "value": 12,
     "quote": "was equipped with 12 sources and 12 detectors combined in 34 channels of acquisition",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "disagree",
    "note": "Deposit 34/34 labels are the 34 exported channel indices because the release lacks physical source-detector pair identities. Paper 12/12 describes physical optodes; keep the data/index values and do not replace them with paper counts.",
@@ -165,7 +165,7 @@
     "value": 12,
     "quote": "was equipped with 12 sources and 12 detectors combined in 34 channels of acquisition",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "disagree",
    "note": "Deposit 34/34 labels are the 34 exported channel indices because the release lacks physical source-detector pair identities. Paper 12/12 describes physical optodes; keep the data/index values and do not replace them with paper counts.",
@@ -182,7 +182,7 @@
     "value": 34,
     "quote": "was equipped with 12 sources and 12 detectors combined in 34 channels of acquisition",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree"
   },
@@ -193,7 +193,7 @@
     "value": "<=34",
     "quote": "fNIRS sources and detectors were placed maximum at 3.4 cm from each other",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -204,7 +204,7 @@
     "value": "extended EEG cap (actiCAP 128, Brain Products) holding EEG electrodes and fNIRS probes",
     "quote": "EEG electrodes and fNIRS probes were mounted on an extended EEG cap (actiCAP 128, Brain Products GmbH, Germany)",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -217,7 +217,7 @@
     ],
     "quote": "The channels were distributed evenly on the motor cortex",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -231,7 +231,7 @@
     "value": 15,
     "quote": "15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7)",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "agree",
    "note": "15 people; both complementary source halves are now converted and present (15 fNIRS + 15 EEG recordings); subject map contains 15 rows."
@@ -243,7 +243,7 @@
     "value": 27.4,
     "quote": "aged between 23 and 54 (average and standard deviation: 27.4±7.7)",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -254,7 +254,7 @@
     "value": 7.7,
     "quote": "aged between 23 and 54 (average and standard deviation: 27.4±7.7)",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -268,7 +268,7 @@
     ],
     "quote": "aged between 23 and 54 (average and standard deviation: 27.4±7.7)",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -279,7 +279,7 @@
     "value": "years",
     "quote": "aged between 23 and 54 (average and standard deviation: 27.4±7.7)",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "fill",
    "note": "unit not written next to the numbers; adults 23-54 implies years"
@@ -291,7 +291,7 @@
     "value": "adults",
     "quote": "15 healthy right-handed male subjects",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    "verdict": "fill"
   },
@@ -311,7 +311,7 @@
     ],
     "quote": "Simultaneous EEG and fNIRS measurements were acquired during the experiment.",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree",
    "propose_overwrite": false
@@ -326,7 +326,7 @@
     "value": 250,
     "quote": "the EEG signals were sampled at feeg = 250 Hz",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree",
    "propose_overwrite": false
@@ -341,7 +341,7 @@
     "value": 21,
     "quote": "The EEG system (microEEG, BioSignal Group, US) was used with 21 measurement channels",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "agree",
    "propose_overwrite": false
@@ -356,7 +356,7 @@
     "value": "BioSignal Group",
     "quote": "The EEG system (microEEG, BioSignal Group, US)",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "disagree",
    "note": "Descriptive sidecar field, not a measured value. The paper names microEEG (BioSignal Group) as the EEG system and Brain Products only as maker of the actiCAP cap; the deposited EEG Manufacturer says Brain Products. Recorded as a disagreement for the deposit owners; no change is proposed, and the value must not be changed from this match.",
@@ -373,7 +373,7 @@
     "value": "microEEG",
     "quote": "The EEG system (microEEG, BioSignal Group, US)",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "fill",
    "note": "Documentary only: do not fill ManufacturersModelName into the EEG sidecars on its own; the Manufacturer disagreement (Brain Products vs BioSignal Group) must be settled by the deposit owner first.",
@@ -389,7 +389,7 @@
     "value": "Fcz",
     "quote": "referenced to Fcz. The ground electrode was placed frontally on Fpz.",
     "location": "page 3",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 3, paragraph 10 of upstream_text_record]"
    },
    "verdict": "fill",
    "note": "Paper EEG reference only; deposited EEGReference is n/a. No rereferencing or file-value overwrite proposed.",
@@ -401,14 +401,14 @@
    "value": "Institutional Review Board (IRB) at University of Houston",
    "quote": "The research was approved by the Institutional Review Board (IRB) at University of Houston.",
    "location": "page 2",
-   "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+   "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
   },
   "protocol_number": null,
   "consent": {
    "value": "written informed consent before each experiment (consent procedure covered by the IRB approval)",
    "quote": "Subjects completed and signed a written informed consent document before each experiment and were compensated for their participation. || The IRB approval included the consent procedure.",
    "location": "page 2",
-   "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+   "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
   }
  },
  "name_check": {
@@ -430,12 +430,12 @@
    {
     "quote": "15 healthy right-handed male subjects",
     "location": "page 2",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 2, paragraph 8 of upstream_text_record]"
    },
    {
     "quote": "The raw data can be found on Figshare. The DOIs are as follows:",
     "location": "page 1",
-    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 1, paragraph 3 of text/nm000805__0.txt]"
+    "source": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable [deposit sourcedata/paper copy (PDF); paper doi:10.1371/journal.pone.0146610; page 1, paragraph 3 of upstream_text_record]"
    }
   ],
   "refs": "goal300/fix1108/item12/receipts/nm000805.item12.FINAL.json; recheck805/final-2054/inspection.json"
