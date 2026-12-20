@@ -1,9 +1,9 @@
 # Review packet: figshare_1619640
 
 - cid: figshare:1619640 | family: table | census format: generic:mat | device: unknown | licence: CC-BY-4.0 | census hours unknown | census participants 8
-- BIDS tree: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/work/figshare_1619640/bids
-- converter snapshot: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/fc98802212/scripts/fnirs_bids (commit fc98802212)
-- dataset config: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/fc98802212/scripts/fnirs_bids/configs/figshare_1619640.json
+- BIDS tree: <PATH_TO_DATA>
+- converter snapshot: <PATH_TO_DATA> (commit fc98802212)
+- dataset config: <PATH_TO_DATA>
 
 ## Gate report
 ```json
@@ -102,7 +102,7 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "fnirs_bids",
       "Version": "fc98802212",
       "CodeURL": "https://github.com/bruAristimunha/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
       "Description": "Conversion of the public release to BIDS-NIRS for a private NEMAR copy"
