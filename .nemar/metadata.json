@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15",
-  "description": "A BIDS conversion of simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks for a hybrid sensorimotor-rhythm brain-computer interface. Tasks were rest, left/right arm raising and left/right hand gripping. The data combine two Figshare deposits (S1-S8 and S9-S15), with fNIRS in SNIRF format and EEG in BrainVision format.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout 8-16 at 10.42 Hz (34 channels, 760 and 850 nm). EEG was recorded simultaneously at 250 Hz with 21 channels. Signals were not filtered, resampled, or cropped during conversion from the original MAT files to BIDS.",
+  "description": "A combined BIDS conversion of simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy men performing motor execution tasks, including left and right arm raising and left and right hand gripping, plus rest. The data support research on hybrid sensorimotor rhythm brain-computer interfaces. EEG (21 channels, 250 Hz) and fNIRS (34 optical channels at 760 and 850 nm, 10.42 Hz) are provided in BrainVision and SNIRF formats.",
+  "methods_description": "Simultaneous EEG (21 channels, 250 Hz, BrainVision format) and continuous-wave fNIRS (NIRx NIRScout 8-16, 34 channels, 760 and 850 nm, 10.42 Hz, SNIRF format) were recorded during motor execution of arm raising and hand gripping. Signals were not filtered, resampled, or cropped during conversion from the original MATLAB files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -18,18 +18,33 @@
     },
     {
       "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
     },
     {
       "term": "motor execution"
     },
     {
+      "term": "hybrid BCI"
+    },
+    {
       "term": "sensorimotor rhythm"
     },
     {
-      "term": "hybrid BCI"
+      "term": "arm raising"
+    },
+    {
+      "term": "hand gripping"
+    },
+    {
+      "term": "asynchronous BCI"
     }
   ],
   "related_identifiers": [
@@ -96,5 +111,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e2499fe7d7bd619185dfa14122cdaf224411c17878ca60961a7db6d4d06eef62"
+  "source_hash": "6dad5b4425d418bcc075880c357f7efb3cbf27e3adca3c8ae9fe80ed12bd29d7"
 }
