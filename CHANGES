@@ -1,3 +1,6 @@
+1.0.21	2026-12-20
+  - Listed root task-*_events.json and exact participant folders in README Directory layout, sanitized conversion script comments and sourcedata/paper provenance notes, and dated historical CHANGES headers.
+
 1.0.20	2026-12-20
   - Replaced LICENSE with official NEMAR CC-BY-4.0 text and normalized CHANGES headers.
   - Replaced workstation paths in code/ with <PATH_TO_DATA>, aligned GeneratedBy converter names, and documented all 13 sourcedata/ provenance files and BIDS directory layout in README.
@@ -59,23 +62,22 @@
   - Paper-match notes: internal tool names and local paths removed; no fact, value or verdict changed.
 
 1.0.6	2026-11-08
-  - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 6005aa26e155; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification"; sourc.
+  - Paper/report match (the depositor 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 6005aa26e155; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification"; sourc.
 
 1.0.5	2026-11-08
-  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
 
 1.0.4	2026-11-08
-  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated m.
 
 1.0.3	2026-11-08
   - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (add.
 
 1.0.2	2026-11-08
-  - Subjects S9-S15 added (fix1108 lane, Bruno 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a d.
+  - Subjects S9-S15 added (fix1108 lane, the depositor 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a d.
 
 1.0.1	2026-11-05
   - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README); code/ added: converter sn.
 
 1.0.0	2026-11-05
   - Initial NEMAR copy: BIDS-NIRS conversion of the public source release.
-

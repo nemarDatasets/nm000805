@@ -53,7 +53,7 @@
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S14.mat",
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S15.mat"
  ],
- "extra_files_evidence": "fix1108 (Bruno 8 Nov 2026 15:20 UTC, coordinator item 15): the release is split over two figshare items by the same author, published 41 s apart on 2015-12 under the same licence (CC BY 4.0): 1619640 'EEG-fNIRShybrid SMR BCI data S1-S8' and 1619641 'EEG-fNIRS hybrid SMR BCI data S9-S15' (7 MATLAB files S9.mat-S15.mat, DataOrganization.txt byte-identical to the S1-S8 one). The census had marked 1619641 as a duplicate of 1619640; it was downloaded on 8 Nov 2026 into the fnirs500 data area (data/figshare/1619641, md5 verified) and is read here with the same reader and arrays layout. Subject labels continue: S9..S15 -> sub-09..sub-15.",
+ "extra_files_evidence": "fix1108 (curator 8 Nov 2026 15:20 UTC, coordinator item 15): the release is split over two figshare items by the same author, published 41 s apart on 2015-12 under the same licence (CC BY 4.0): 1619640 'EEG-fNIRShybrid SMR BCI data S1-S8' and 1619641 'EEG-fNIRS hybrid SMR BCI data S9-S15' (7 MATLAB files S9.mat-S15.mat, DataOrganization.txt byte-identical to the S1-S8 one). The census had marked 1619641 as a duplicate of 1619640; it was downloaded on 8 Nov 2026 into the fnirs500 data area (data/figshare/1619641, md5 verified) and is read here with the same reader and arrays layout. Subject labels continue: S9..S15 -> sub-09..sub-15.",
  "references": [
   "10.6084/m9.figshare.1619641"
  ],

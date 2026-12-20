@@ -1,16 +1,16 @@
 1.0.5
-  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
+  - Item12 follow-up (curator 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
   - sourcedata/figshare_1619641/ added through the enrichment original-file path: S9-S15 ZIP (189,852,513 bytes), CC BY 4.0, repository md5 verified, pipeline screen plus interim birth-date/person-name column and member-naming check (0 direct-identifier hits, COMPLETE coverage). The EEG added by modal1108 is preserved.
 
 1.0.4
-  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
+  - Item12 follow-up (curator 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
   - sourcedata/subject_map.tsv: 7 new source-code -> BIDS-label rows added (8 -> 15); every existing mapping unchanged.
   - sourcedata/figshare_1619641/ added through the enrichment original-file path: S9-S15 ZIP (189,852,513 bytes), CC BY 4.0, repository md5 verified, pipeline screen plus interim birth-date/person-name column and member-naming check (0 direct-identifier hits, COMPLETE coverage). The EEG added by modal1108 is preserved.
 
 1.0.3
   - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (added to this copy)'; dataset_description GeneratedBy entry for the conversion.
 1.0.2
-  - Subjects S9-S15 added (fix1108 lane, Bruno 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a duplicate of 1619640. Its 7 MATLAB files were downloaded, md5-verified, and converted with the same reader and settings (DataOrganization.txt identical to the S1-S8 one); subject labels continue (sub-09 to sub-15). The copy now holds all 15 subjects of the paper (was 8). sub-01 to sub-08 are unchanged.
+  - Subjects S9-S15 added (fix1108 lane, curator 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a duplicate of 1619640. Its 7 MATLAB files were downloaded, md5-verified, and converted with the same reader and settings (DataOrganization.txt identical to the S1-S8 one); subject labels continue (sub-09 to sub-15). The copy now holds all 15 subjects of the paper (was 8). sub-01 to sub-08 are unchanged.
   - README (Source: second figshare item; Participants; Known gaps: sourcedata/ holds the S1-S8 release only), participants.tsv (15 rows) and dataset_description.json ReferencesAndLinks (doi:10.6084/m9.figshare.1619641) updated.
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
@@ -21,4 +21,4 @@
   - Name changed to "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)" (was "EEG-fNIRShybrid SMR BCI data S1-S8").
 
 1.0.0
-  - Initial private NEMAR copy.
+  - Initial NEMAR BIDS deposit.

@@ -1,7 +1,7 @@
 # Plain text of the paper: Alessio Paolo Buccino (first author) (2016). Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks. PLoS ONE. https://doi.org/10.1371/journal.pone.0146610
 # Source of this copy: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0146610&type=printable (publishedVersion), retrieved 2026-11-08T15:21:49Z; source sha256 6967b819d5f2ba19b755e2521fc7c7decc1dacdd382ba13781196bf7ed381c2c.
 # Licence of this copy: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
-# Converted to plain text by the facts lane (pypdf 6.21.4). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
+# Converted to plain text during BIDS curation (pypdf 6.21.4). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
 
 --- page 1 ---
 

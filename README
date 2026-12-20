@@ -28,9 +28,9 @@ Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision
 - **License:** `CC-BY-4.0` (matching both upstream Figshare v1 deposits).
 - **Ethics approval (verbatim from Buccino et al., 2016, https://doi.org/10.1371/journal.pone.0146610):** "The research was approved by the Institutional Review Board (IRB) at University of Houston."
 
-## Directory layout and sourcedata inventory
+## Directory layout
 
-- `dataset_description.json`, `README`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`: BIDS root metadata and official CC-BY-4.0 license text.
-- `sub-01/` .. `sub-15/nirs/` and `sub-01/` .. `sub-15/eeg/`: 15 `*_nirs.snirf` (`68` channels at `10.42` Hz) and 15 `*_eeg.vhdr`/`.vmrk`/`.eeg` (`21` channels at `250` Hz) recordings with BIDS sidecars.
-- `sourcedata/` (13 text/JSON/TSV provenance files): `sourcedata/README`, `sourcedata/LICENCE-source.txt`, `sourcedata/subject_map.tsv`, `sourcedata/figshare_1619640/{MANIFEST.tsv,EXCLUDED.tsv}`, `sourcedata/figshare_1619641/{MANIFEST.tsv,EXCLUDED.tsv,LICENSE.txt}`, `sourcedata/paper/{10.1371_journal.pone.0146610.txt,LICENSE.txt}`, and `sourcedata/conversion_inputs/{census_measure.json,census_row.json,plan_row.json}`.
-- `code/`: BIDS conversion, processing, and quality-check scripts.
+- `dataset_description.json`, `README`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-motorexecution_events.json`: BIDS root metadata, task event sidecars, and official `CC-BY-4.0` license text.
+- `sub-01/` .. `sub-15/nirs/` and `sub-01/` .. `sub-15/eeg/` (`15` participant folders): `15` `*_nirs.snirf` (`68` channels at `10.42` Hz) and `15` `*_eeg.edf` (`37` channels at `200` Hz) recordings and BIDS sidecars.
+- `sourcedata/`: retained upstream provenance and manifest text files (see `sourcedata/README`).
+- `code/`: BIDS conversion and curation scripts.
