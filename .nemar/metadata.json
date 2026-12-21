@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
-  "description": "A BIDS conversion of simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks: left and right arm raising, left and right hand gripping, and rest. The dataset combines two Figshare deposits (S1-S8 and S9-S15) and supports research on hybrid sensorimotor-rhythm brain-computer interfaces. Signals were not filtered, resampled, or cropped during conversion.",
-  "methods_description": "fNIRS was recorded with a NIRx NIRScout 8-16 at 10.42 Hz, giving 34 optical channels at 760 and 850 nm. EEG was recorded simultaneously at 250 Hz from 21 channels. The task was motor execution of arm raising and hand gripping, with rest periods. The data are stored as SNIRF and BrainVision/EDF files.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left and right arm raising, left and right hand gripping, and rest), collected for a hybrid asynchronous sensorimotor-rhythm brain-computer interface. The BIDS release combines two Figshare deposits (S1-S8 and S9-S15). It contains NIRx NIRScout fNIRS data in SNIRF format (68 channels, 10.42 Hz) and 21-channel EEG sampled at 250 Hz.",
+  "methods_description": "fNIRS was recorded with a NIRx NIRScout 8-16 system at 10.42 Hz using 760 nm and 850 nm wavelengths (34 optical channels). Simultaneous 21-channel EEG was sampled at 250 Hz. Participants performed rest, right and left arm raising, and right and left hand gripping. Signals were not filtered, resampled, or cropped during BIDS conversion.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,10 +23,10 @@
       "term": "motor execution"
     },
     {
-      "term": "sensorimotor rhythm"
+      "term": "hybrid BCI"
     },
     {
-      "term": "hybrid BCI"
+      "term": "sensorimotor rhythm"
     }
   ],
   "related_identifiers": [
@@ -93,5 +93,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "81bcd2376e1c596544fc516c432d587837a9189c76bef56bf30647d1a9548388"
+  "source_hash": "922ac44f7bd12cbc935c9be01c343ac049566a660a3148ef93516ba2dffaaf0e"
 }
