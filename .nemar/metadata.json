@@ -111,5 +111,6 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "6d7097215f3f4fb4fa1672fabfa1284aa1c35cb1a0b09fee7dd24da58a16b34e"
+  "source_hash": "6d7097215f3f4fb4fa1672fabfa1284aa1c35cb1a0b09fee7dd24da58a16b34e",
+  "name": "EEG-fNIRShybrid SMR BCI data S1-S8"
 }
