@@ -177,7 +177,7 @@ def _subject_map(cfg):
 
 def load_label_pin(cfg, root):
     """Dataset config `subject_label_pin` {path, deposit_repo, ref} (fix1108, coordinator item 12a): the deposit's own
-    source-code -> label map (sourcedata/subject_map.tsv, written from this converter's subject_map.tsv), so a
+    source-code -> label map (sourcedata/participant_labels.tsv, written from this converter's participant_labels.tsv), so a
     re-conversion keeps every deposited subject label. Read from the deposit checkout when the release root is
     <deposit>/sourcedata/<release> (run.sh), else with `git show <ref>:<path>` in the deposit repository (campaign).
     Returns ({source_code: label}, provenance) or (None, None) when not configured; an unreadable or inconsistent map
@@ -187,7 +187,7 @@ def load_label_pin(cfg, root):
         return None, None
     if isinstance(spec, str):
         spec = {'path': spec}
-    path = spec.get('path') or 'sourcedata/subject_map.tsv'
+    path = spec.get('path') or 'sourcedata/participant_labels.tsv'
     txt = prov = None
     parent = os.path.dirname(os.path.abspath(root).rstrip('/'))
     if os.path.basename(parent) == 'sourcedata':
@@ -223,8 +223,8 @@ def load_label_pin(cfg, root):
 
 
 def apply_extra_files_alt(recs, root, alt):
-    """Dataset config `extra_files_alt` {prefix: [alternative prefix, ...]} (fix1108, figshare_1619640): release files of
-    a second repository record listed in extra_files by a path relative to the release root (e.g. '../1619641/...' in the
+    """Dataset config `extra_files_alt` {prefix: [alternative prefix, } (fix1108, figshare_1619640): release files of
+    a second repository record listed in extra_files by a path relative to the release root (e.g. '../1619641/' in the
     campaign download area) may sit under another name next to the root (sourcedata/figshare_1619641/ of a deposit, read
     by run.sh). A path whose file or archive does not exist under root is rewritten to the first alternative that does.
     Returns the number of rewritten paths."""
@@ -248,7 +248,7 @@ def apply_extra_files_alt(recs, root, alt):
 
 
 def task_from_conditions(rec, cfg):
-    """cfg task_from_conditions {task: [[code, ...], ...]}: the task whose listed marker set equals the census marker
+    """cfg task_from_conditions {task: [[code, , }: the task whose listed marker set equals the census marker
     set of the recording (exact set match), else None."""
     tfc = cfg.get('task_from_conditions')
     if not tfc:
@@ -340,13 +340,13 @@ TOKEN_STOP = {'nirs', 'fnirs', 'snirf', 'data', 'raw', 'subject', 'subj', 'sub',
 
 class Labeler:
     """Source subject codes -> BIDS labels. Safe codes (digits, short letter+digit codes) are kept (alnum only);
-    anything else (names, initials, dates) becomes p001, p002 ... and its raw text is added to the forbidden tokens."""
+    anything else (names, initials, dates) becomes p001, p002  and its raw text is added to the forbidden tokens."""
 
     def __init__(self, context_words=(), pin=None):
         self.map, self.tokens = {}, set()
         self.context = {w.lower() for w in context_words}
         # fix1108 (coordinator 8 Nov, item 12a): raw source code -> BIDS label pinned from the deposit's own
-        # sourcedata/subject_map.tsv, so a re-conversion of a deposited dataset keeps every deposited label even when the
+        # sourcedata/participant_labels.tsv, so a re-conversion of a deposited dataset keeps every deposited label even when the
         # labelling rules changed since. Survives map.clear() (regrouping); pinned labels are reserved for their codes.
         self.pin = dict(pin or {})
         self.pin_labels = set(self.pin.values())
@@ -700,7 +700,7 @@ def add_census_gaps(recs, fmt, root, work, cfg, known=()):
 
 
 def add_archive_members(recs, root, work, cfg):
-    """Dataset config `list_archive_members` [archive, ...] (table readers): the census measure record lists at most
+    """Dataset config `list_archive_members` [archive,  (table readers): the census measure record lists at most
     3000 entries per release (figshare_32022984: 136 of 1228 MES exports), so signal files are also taken from the
     archive's own member list (include_regex / exclude_regex). Returns (recordings, number added)."""
     st = Stager(root, work)
@@ -802,18 +802,18 @@ def probe_from_session_run(out_snirf, src_path, donor_path):
         return 'positions equal the donor'
     with h5py.File(out_snirf, 'r+') as f:
         pr = f[[k for k in f.keys() if re.fullmatch(r'nirs\d*', k)][0]]['probe']
-        pr['sourcePos3D'][...] = s2
-        pr['detectorPos3D'][...] = d2
+        pr['sourcePos3D'] = s2
+        pr['detectorPos3D'] = d2
     return names
 
 
 def external_events(st, vpath, cfg, out, task, stem=None):
     """Events stated outside the recording file (dataset config):
-    * events_file {from, to, format: nirx_evt|table, ...}: a release file found by re.sub(from, to, <virtual path>);
+    * events_file {from, to, format: nirx_evt|table, }: a release file found by re.sub(from, to, <virtual path>);
       nirx_evt = NIRx .evt rows (sample index + 8 trigger bits); table = whitespace/comma rows with sample_col or
       onset_col, code_col [, duration_col], skip_header; code_map {code: label}; onsets of sample indices = sample / fs
       of the recording, relative to its first sample.
-    * events_fixed {<task regex>: [[onset s, duration s or null, trial_type], ...]}: a schedule the release states per
+    * events_fixed {<task regex>: [[onset s, duration s or null, trial_type], }: a schedule the release states per
       task (e.g. hardware-synchronised tones at fixed times).
     Returns (header, rows, n_source_rows, how) or None."""
     rows, n_src, how = [], 0, []
@@ -840,7 +840,7 @@ def external_events(st, vpath, cfg, out, task, stem=None):
             mkey = None
             if ef.get('match_regex'):
                 # one release table for all recordings: keep the rows whose match_col equals the code that
-                # match_regex captures from this recording's path (e.g. participant_id C001 <- .../C001.npz)
+                # match_regex captures from this recording's path (e.g. participant_id C001 <- /C001.npz)
                 mm_ = re.search(ef['match_regex'], vpath)
                 mkey = mm_.group(1) if mm_ else None
             for l in lines:
@@ -1875,9 +1875,9 @@ def main(argv=None):
     with open(tf, 'w', encoding='utf-8') as f:
         f.write('\n'.join(sorted(lab.tokens)) + ('\n' if lab.tokens else ''))
     os.chmod(tf, 0o600)
-    with open(os.path.join(a.work, 'subject_map.tsv'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(a.work, 'participant_labels.tsv'), 'w', encoding='utf-8') as f:
         f.write('source_code\tbids_label\n' + ''.join(f'{k}\t{v}\n' for k, v in sorted(lab.map.items())))
-    os.chmod(os.path.join(a.work, 'subject_map.tsv'), 0o600)
+    os.chmod(os.path.join(a.work, 'participant_labels.tsv'), 0o600)
     print(f"converted ok={n_ok}/{len(planned)} subjects={len(subs)} hours={report['hours']} "
           f"errors={len(report['errors'])} seconds={report['seconds']}")
     if report['rt_all']:

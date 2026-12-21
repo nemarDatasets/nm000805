@@ -104,7 +104,7 @@
     {
       "Name": "fnirs_bids",
       "Version": "fc98802212",
-      "CodeURL": "https://github.com/nemar-curation/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
+      "CodeURL": "https://github.com/nemar-curation/bids-converter/tree/fnirs-bids/scripts/fnirs_bids",
       "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR BIDS deposit"
     }
   ],

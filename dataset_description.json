@@ -21,7 +21,7 @@
     {
       "Name": "fnirs_modal",
       "Version": "3f1686894c",
-      "CodeURL": "https://github.com/eegdash/ieeg-discovery-agent/tree/fnirs-modal-1108/scripts/fnirs_modal",
+      "CodeURL": "https://github.com/eegdash/bids-converter/tree/fnirs-modal-1108/scripts/fnirs_modal",
       "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
     }
   ],
@@ -44,5 +44,5 @@
   "Funding": [
     "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ],
-  "Version": "1.0.24"
+  "Version": "1.0.25"
 }

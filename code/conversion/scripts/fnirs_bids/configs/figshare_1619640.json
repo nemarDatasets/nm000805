@@ -70,7 +70,7 @@
  },
  "extra_files_alt_evidence": "fix1108 item 12c: the S9-S15 release (figshare 1619641) sits next to the S1-S8 release as data/figshare/1619641 in the campaign download area and as sourcedata/figshare_1619641 in the deposit, so code/conversion/run.sh reproduces the 15-subject tree from sourcedata/",
  "subject_label_pin": {
-  "path": "sourcedata/subject_map.tsv"
+  "path": "sourcedata/participant_labels.tsv"
  },
- "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/subject_map.tsv; an unreadable or inconsistent map stops conversion."
+ "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/participant_labels.tsv; an unreadable or inconsistent map stops conversion."
 }

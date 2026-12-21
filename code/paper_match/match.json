@@ -476,7 +476,7 @@
    "config_sha256": "321e34dedf7da5700b43a0a9d19e059e89b89505eb0556aede6b51a8cd61c435",
    "reproduce_sha256": "fb3b81528438ff443a57837373ba9bc0578ad22414862c7893526eb817e4cced",
    "source_derived_metadata_files_checked": 90,
-   "subject_label_pin": "sourcedata/subject_map.tsv",
+   "subject_label_pin": "sourcedata/participant_labels.tsv",
    "second_archive_alt_path_configured": true,
    "py7zr_declared": "1.1.4",
    "conversion_inputs": [
@@ -543,13 +543,13 @@
    {
     "Name": "fnirs_bids",
     "Version": "d609946830",
-    "CodeURL": "https://github.com/nemar-curation/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
+    "CodeURL": "https://github.com/nemar-curation/bids-converter/tree/fnirs-bids/scripts/fnirs_bids",
     "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR BIDS deposit"
    },
    {
     "Name": "fnirs_modal",
     "Version": "3f1686894c",
-    "CodeURL": "https://github.com/eegdash/ieeg-discovery-agent/tree/fnirs-modal-1108/scripts/fnirs_modal",
+    "CodeURL": "https://github.com/eegdash/bids-converter/tree/fnirs-modal-1108/scripts/fnirs_modal",
     "Description": "Adds the EEG recordings of the same public release to this NEMAR BIDS deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
    }
   ],

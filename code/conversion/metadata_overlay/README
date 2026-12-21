@@ -73,10 +73,10 @@ The dataset contains raw EEG and fNIRS recordings for motoThe dataset contains r
 
 ## Reproducing the corrected copy
 
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
+- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/participant_labels.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
 - The 15 EEG recordings added by modal1108 are also re-converted from the two original MATLAB archives by the deposited code/modalities converter; they are not replaced by this amendment.
 
 ## Reproducing the corrected copy
 
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
+- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/participant_labels.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
 - The 15 EEG recordings added by modal1108 are also re-converted from the two original MATLAB archives by the deposited code/modalities converter; they are not replaced by this amendment.

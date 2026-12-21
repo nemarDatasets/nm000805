@@ -1,7 +1,7 @@
 """Reproduce this corrected private fNIRS deposit from its sourcedata/ (fix1108 item12).
 
 The converter snapshot and config are bundled under code/conversion/scripts; the original source-code -> BIDS-label
-map is sourcedata/subject_map.tsv. A configured pin reads that map (not a campaign path). Inputs holding source file
+map is sourcedata/participant_labels.tsv. A configured pin reads that map (not a campaign path). Inputs holding source file
 paths are under sourcedata/conversion_inputs/; the code/ inputs are retained for documentation. The archives are
 prefetched in one pass, the converter runs, and metadata curated after conversion (paper matches etc., whose values are
 not signal samples) is overlaid from code/conversion/metadata_overlay/. For nm000805 the authors' EEG is re-converted
@@ -80,7 +80,7 @@ if a.id == 'figshare_1619640' and os.path.isdir(os.path.join(ROOT, 'code', 'moda
     from fnirs_modal.datasets import figshare_1619640 as M
     from fnirs_modal.writers import entities
     m = {}
-    for r in csv.DictReader(open(os.path.join(ROOT, 'sourcedata', 'subject_map.tsv')), delimiter='\t'):
+    for r in csv.DictReader(open(os.path.join(ROOT, 'sourcedata', 'participant_labels.tsv')), delimiter='\t'):
         m[r['source_code']] = r['bids_label']
     runs = []
     for f in sorted(glob.glob(os.path.join(a.out, 'sub-*', '**', '*_nirs.snirf'), recursive=True)):
