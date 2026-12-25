@@ -1,5 +1,7 @@
 # EEG-fNIRShybrid SMR BCI data S1-S8
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision format) of the two complementary Figshare v1 deposits by Alessio Paolo Buccino (`10.6084/m9.figshare.1619640.v1` covering S1-S8 and `10.6084/m9.figshare.1619641.v1` covering S9-S15) for motor execution of left/right arm raising and left/right hand gripping in 15 healthy men (Buccino et al., 2016, https://doi.org/10.1371/journal.pone.0146610).
 
 ## Source Datasets and Citation
