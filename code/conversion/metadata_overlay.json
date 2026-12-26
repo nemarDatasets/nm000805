@@ -3,19 +3,19 @@
  "files": [
   {
    "path": "CHANGES",
-   "sha256": "57eff71de517550e41590cd3bbbfaa8ed923e1cde806ec843bbacc7b1ecf9bb9"
+   "sha256": "610be676ba3241cc418e64fe97e13568bdc66264ae508b25cb87a05fdce68328"
   },
   {
-   "path": "README",
-   "sha256": "5ad6320fdf8f2312f864f3e44cc30d883b78baff5608a030768f70efad8085f1"
+   "path": "README.md",
+   "sha256": "855f1c962eac24e6a8c8a538eddb2524178e7e38875f0e80fcb9ab31e1b744c3"
   },
   {
    "path": "dataset_description.json",
-   "sha256": "3a209892f91252a4522b2c41e572d84ca0905e1a1b9644420bf6964fc95b01fa"
+   "sha256": "63809f74ff6e35a57098b1734681421d8cd3941c154a63be903dc5ffc31f68fc"
   },
   {
    "path": "participants.json",
-   "sha256": "d0fbbb58590c4361d8b124ef0cb8e2c7e081cf31f6efdd543813a16e92cb19b2"
+   "sha256": "848aa54cc2e6d81825a24ac4895f2a2e585d6f20d4606f93b0a15dc6feeb65f8"
   },
   {
    "path": "participants.tsv",
@@ -566,5 +566,5 @@
    "sha256": "8042e3b1b6a741fa4a88173ed9b6bee7882facc4b56334be0f95932556cbebae"
   }
  ],
- "note": "Post-conversion metadata from the current private deposit; no recording signal or source-code mapping here."
+ "note": "Curated metadata applied after conversion. Checksums cover the files in metadata_overlay."
 }

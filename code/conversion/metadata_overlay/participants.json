@@ -1,5 +1,5 @@
 {
   "participant_id": {
-    "Description": "Participant label. sub-01 to sub-08 are the participants of the S1-S8 release and sub-09 to sub-15 those of the S9-S15 release."
+    "Description": "Unique BIDS label for one participant, shared by the simultaneous EEG and fNIRS recordings."
   }
 }

@@ -2,10 +2,10 @@
 
 - conversion/scripts/: the fnirs_bids converter, snapshot 2f8dfbcdfb (the fNIRS files were written by version d609946830; see GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/figshare_1619640.json when one was used).
 - conversion/inputs/: note on the converter's input records, which are not included.
-- conversion/run.sh: the command used to re-run the conversion. It does not run from this copy alone: it needs the original Figshare archives and the input records, which are not included.
+- conversion/run.sh: the command used to re-run the conversion. It does not run from this copy alone: it needs the original Figshare archives, conversion input records and a private label table. All three are external inputs.
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
 - qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv); see qc/README.
-- processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.
+- processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: example processing settings.
 - summary.json: conversion summary written by the converter.
 - conversion/metadata_overlay/: the curated metadata applied on top of the converter output.

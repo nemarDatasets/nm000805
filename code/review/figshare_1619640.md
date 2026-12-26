@@ -50,12 +50,12 @@ detectors, the original channel labels are only in README notes, and a few READM
   facts file (DataOrganization.txt and paper quotes), l7/codeE row, gate.log.
 - Gate: validator 0 errors (TOO_FEW_AUTHORS warning only; figshare lists one creator), roundtrip 8/8 exact, events
   1640 = 1640 (205 x 8 = 5 blocks x (1 + 20 x 2)), privacy 0 findings / 54 files, 8 subjects = census 8.
-- Independent read (python -c, scipy.io + h5py) of staged S1.mat vs sub-01 SNIRF: data{2}: fs 10.42, time 15360
+- Independent read (python -c, scipy.io + h5py) of staged one MATLAB file vs its converted SNIRF: data{2}: fs 10.42, time 15360
   samples from 0, step 1/10.42; dataTimeSeries == column-interleave(wl1, wl2) exactly; measurementList
   (source 1, wl 1), (source 1, wl 2), ...; probe wavelengths [760, 850]; data{3} evt (205 x 2) times are seconds (match
   events.tsv onsets, e.g. 1.4395 rest, 9.5010 code 7 = right_hand); stim1 `rest` onsets equal. EEG data{1} present
   (fs 250) and not converted, stated in Known gaps.
-- Privacy: metaDataTags MeasurementDate `unknown`, SubjectID = label; labels 01-08 from S1-S8; no names/dates in
+- Privacy: metaDataTags MeasurementDate `unknown`, SubjectID = label; no names/dates in
   README/sidecars; channels unit n/a (not stated in source).
 - Metadata: Name/Authors/License CC-BY-4.0 from figshare, paper DOI 10.1371/journal.pone.0146610 confirmed in census;
   README quotes the paper's 15-subject sample with the scope disclaimer (release has 8).

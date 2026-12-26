@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8",
+  "Name": "EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -33,16 +33,16 @@
     },
     {
       "DOI": "10.6084/m9.figshare.1619641.v1",
-      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S9_S15/1619641/1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRS_hybrid_SMR_BCI_data_S9_S15/1619641/1",
       "Version": "1"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0146610).",
+  "HowToAcknowledge": "Please cite both Figshare v1 records (10.6084/m9.figshare.1619640.v1 and 10.6084/m9.figshare.1619641.v1) and the associated paper (10.1371/journal.pone.0146610).",
   "EthicsApprovals": [
     "The research was approved by the Institutional Review Board (IRB) at University of Houston."
   ],
   "Funding": [
     "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ],
-  "Version": "1.0.26"
+  "Version": "1.0.27"
 }

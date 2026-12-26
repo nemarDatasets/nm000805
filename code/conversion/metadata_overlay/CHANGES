@@ -1,3 +1,8 @@
+1.0.27	2026-12-26
+  - Restored the combined S1-S8 and S9-S15 title and corrected the second Figshare record link. Both sources are version 1 (10.6084/m9.figshare.1619640.v1 and 10.6084/m9.figshare.1619641.v1).
+  - Documented archive exclusions, event coding, signal units and optode indexing in README.md. Added the EEG NeuralReport.
+  - Removed source-to-participant links from conversion notes and reports and synchronized the metadata overlay. Recordings and event tables are unchanged.
+
 1.0.26	2026-12-26
   - EEG sidecars: Manufacturer corrected to BioSignal Group (microEEG), with FCz reference, Fpz ground and actiCAP 128 cap, as stated in the associated paper.
   - README: removed statements about files that are no longer included, corrected the EEG file format in the directory layout, and noted the T3/T4 channel names.

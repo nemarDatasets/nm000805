@@ -73,7 +73,6 @@
     "sub-01_task-motorexecution_events.json",
     "sub-01_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S1.mat",
    "sampling_frequency": 250.0,
    "n_samples": 368501,
    "channel_types": {
@@ -123,7 +122,6 @@
     "sub-02_task-motorexecution_events.json",
     "sub-02_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S2.mat",
    "sampling_frequency": 250.0,
    "n_samples": 360501,
    "channel_types": {
@@ -173,7 +171,6 @@
     "sub-03_task-motorexecution_events.json",
     "sub-03_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S3.mat",
    "sampling_frequency": 250.0,
    "n_samples": 372751,
    "channel_types": {
@@ -223,7 +220,6 @@
     "sub-04_task-motorexecution_events.json",
     "sub-04_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S4.mat",
    "sampling_frequency": 250.0,
    "n_samples": 364251,
    "channel_types": {
@@ -273,7 +269,6 @@
     "sub-05_task-motorexecution_events.json",
     "sub-05_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S5.mat",
    "sampling_frequency": 250.0,
    "n_samples": 376751,
    "channel_types": {
@@ -323,7 +318,6 @@
     "sub-06_task-motorexecution_events.json",
     "sub-06_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S6.mat",
    "sampling_frequency": 250.0,
    "n_samples": 364501,
    "channel_types": {
@@ -373,7 +367,6 @@
     "sub-07_task-motorexecution_events.json",
     "sub-07_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S7.mat",
    "sampling_frequency": 250.0,
    "n_samples": 399251,
    "channel_types": {
@@ -423,7 +416,6 @@
     "sub-08_task-motorexecution_events.json",
     "sub-08_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S1-S8.zip!S8.mat",
    "sampling_frequency": 250.0,
    "n_samples": 366751,
    "channel_types": {
@@ -473,7 +465,6 @@
     "sub-10_task-motorexecution_events.json",
     "sub-10_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S10.mat",
    "sampling_frequency": 250.0,
    "n_samples": 387251,
    "channel_types": {
@@ -523,7 +514,6 @@
     "sub-11_task-motorexecution_events.json",
     "sub-11_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S11.mat",
    "sampling_frequency": 250.0,
    "n_samples": 361501,
    "channel_types": {
@@ -573,7 +563,6 @@
     "sub-12_task-motorexecution_events.json",
     "sub-12_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S12.mat",
    "sampling_frequency": 250.0,
    "n_samples": 367251,
    "channel_types": {
@@ -623,7 +612,6 @@
     "sub-13_task-motorexecution_events.json",
     "sub-13_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S13.mat",
    "sampling_frequency": 250.0,
    "n_samples": 406501,
    "channel_types": {
@@ -673,7 +661,6 @@
     "sub-14_task-motorexecution_events.json",
     "sub-14_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S14.mat",
    "sampling_frequency": 250.0,
    "n_samples": 367251,
    "channel_types": {
@@ -723,7 +710,6 @@
     "sub-15_task-motorexecution_events.json",
     "sub-15_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S15.mat",
    "sampling_frequency": 250.0,
    "n_samples": 375501,
    "channel_types": {
@@ -773,7 +759,6 @@
     "sub-09_task-motorexecution_events.json",
     "sub-09_task-motorexecution_events.tsv"
    ],
-   "source": "EEG-fNIRS hybrid SMR BCI data S9-S15.zip!S9.mat",
    "sampling_frequency": 250.0,
    "n_samples": 384751,
    "channel_types": {

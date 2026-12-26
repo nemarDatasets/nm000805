@@ -39,11 +39,9 @@
  },
  "known_gaps": [
   "wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm)",
-  "34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes",
-  "EEG (data{1}) not converted; signal unit not stated -> n/a",
-  "sourcedata/ of this copy holds the original files of figshare 1619640 (S1-S8) only; the S9-S15 file of figshare 1619641 (doi:10.6084/m9.figshare.1619641) stays available from figshare"
+  "34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes"
  ],
- "name": "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)",
+ "name": "EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15",
  "extra_files": [
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S9.mat",
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S10.mat",
@@ -53,24 +51,24 @@
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S14.mat",
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S15.mat"
  ],
- "extra_files_evidence": "fix1108 (curator 8 Nov 2026 15:20 UTC, coordinator item 15): the release is split over two figshare items by the same author, published 41 s apart on 2015-12 under the same licence (CC BY 4.0): 1619640 'EEG-fNIRShybrid SMR BCI data S1-S8' and 1619641 'EEG-fNIRS hybrid SMR BCI data S9-S15' (7 MATLAB files S9.mat-S15.mat, DataOrganization.txt byte-identical to the S1-S8 one). The census had marked 1619641 as a duplicate of 1619640; it was downloaded on 8 Nov 2026 into the fnirs500 data area (data/figshare/1619641, md5 verified) and is read here with the same reader and arrays layout. Subject labels continue: S9..S15 -> sub-09..sub-15.",
+ "extra_files_evidence": "The second Figshare v1 archive provides seven additional MATLAB recordings in the same format.",
  "references": [
-  "10.6084/m9.figshare.1619641"
+  "10.6084/m9.figshare.1619640.v1",
+  "10.6084/m9.figshare.1619641.v1"
  ],
  "subjects_expected": 15,
  "subjects_evidence": "S1.mat-S8.mat in figshare 1619640 and S9.mat-S15.mat in figshare 1619641; paper (PLoS One 2016): '15 healthy right-handed male subjects'",
  "participants_note": [
-  "15 subjects: sub-01..sub-08 = S1-S8 of figshare 1619640 and sub-09..sub-15 = S9-S15 of figshare 1619641 (the second half of the same release; same author, same licence, same file layout).",
-  "Paper (PLoS One 2016, doi:10.1371/journal.pone.0146610): \"15 healthy right-handed male subjects, aged between 23 and 54 (average and standard deviation: 27.4±7.7)\". The release has no per-subject demographic table, so only participant_id is given."
+  "The two archives contain 15 participants in total."
  ],
  "extra_files_alt": {
   "../1619641/": [
    "../figshare_1619641/"
   ]
  },
- "extra_files_alt_evidence": "fix1108 item 12c: the S9-S15 release (figshare 1619641) sits next to the S1-S8 release as data/figshare/1619641 in the campaign download area and as sourcedata/figshare_1619641 in the deposit, so code/conversion/run.sh reproduces the 15-subject tree from sourcedata/",
+ "extra_files_alt_evidence": "Alternative directory names for the two external archive folders.",
  "subject_label_pin": {
   "path": "sourcedata/participant_labels.tsv"
  },
- "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/participant_labels.tsv; an unreadable or inconsistent map stops conversion."
+ "subject_label_pin_evidence": "The historical converter requires a local input table that is excluded from the dataset."
 }

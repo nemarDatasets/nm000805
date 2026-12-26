@@ -1,11 +1,5 @@
-"""Reproduce this corrected private fNIRS deposit from its sourcedata/ (fix1108 item12).
-
-The converter snapshot and config are bundled under code/conversion/scripts; the original source-code -> BIDS-label
-map is sourcedata/participant_labels.tsv. A configured pin reads that map (not a campaign path). Inputs holding source file
-paths are under sourcedata/conversion_inputs/; the code/ inputs are retained for documentation. The archives are
-prefetched in one pass, the converter runs, and metadata curated after conversion (paper matches etc., whose values are
-not signal samples) is overlaid from code/conversion/metadata_overlay/. For nm000805 the authors' EEG is re-converted
-by the already deposited modal1108 code; it is not read from the existing converted EEG. No input is modified.
+"""Historical conversion entry point. Requires external archives, conversion records and a private label table.
+The metadata overlay contains no recording samples.
 """
 import argparse
 import csv
@@ -139,7 +133,7 @@ ov = os.path.join(HERE, 'metadata_overlay')
 manifest = json.load(open(os.path.join(HERE, 'metadata_overlay.json')))
 for r in manifest['files']:
     rel = r['path']
-    if not rel.endswith(('.json', '.tsv')) and rel not in ('README', 'CHANGES'):
+    if not rel.endswith(('.json', '.tsv')) and rel not in ('README.md', 'CHANGES'):
         raise ValueError('non-metadata path in the overlay')
     p = os.path.join(ov, rel)
     b = open(p, 'rb').read()
