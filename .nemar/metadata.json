@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15",
-  "description": "A combined BIDS conversion of simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy men performing motor execution tasks. Tasks were left and right arm raising, left and right hand gripping, and rest, collected for a hybrid sensorimotor-rhythm brain-computer interface. The dataset merges two Figshare deposits (S1-S8 and S9-S15) and provides fNIRS in SNIRF format and EEG in BrainVision format.",
-  "methods_description": "EEG was recorded at 250 Hz with 21 channels using a microEEG system (BioSignal Group) and an actiCAP cap, referenced to FCz with ground at Fpz. fNIRS was recorded with a NIRx NIRScout at 10.42 Hz, with 34 channels at 760 and 850 nm. Signals were not filtered, resampled, or cropped during conversion.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raises and hand grips, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The data were originally released on Figshare by Buccino (S1-S8 and S9-S15) and are described in Buccino, Keles and Omurtag (2016), PLOS ONE (doi:10.1371/journal.pone.0146610); the BIDS metadata authorship follows the Figshare records, which list only Buccino, Alessio. Both releases are converted to BIDS, with BrainVision EEG (250 Hz, 21 channels) and SNIRF fNIRS (10.42 Hz, 34 optical channels at two wavelengths). The recordings total about 6.2 hours across five blocks of 20 trials per participant. Physical fNIRS optode coordinates are not available in the source data (NaN in SNIRF, n/a in the optode tables), and source/detector indices represent channel order only.",
+  "methods_description": "EEG was acquired with a BioSignal Group microEEG (FCz reference, Fpz ground) using a Brain Products actiCAP at 250 Hz. fNIRS was acquired with a NIRx NIRScout 8-16 with 34 optical channels at two wavelengths, sampled at 10.42 Hz. Participants performed motor execution tasks (left or right arm raise, left or right hand grip, rest) in five blocks of 20 trials.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -12,26 +12,39 @@
   "keywords": [
     {
       "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Motor Activity",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Hand Strength",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Sensorimotor Cortex",
+      "subject_scheme": "MeSH"
     },
     {
       "term": "fNIRS"
     },
     {
-      "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
-    },
-    {
       "term": "motor execution"
     },
     {
-      "term": "hybrid BCI"
+      "term": "sensorimotor rhythm"
     },
     {
-      "term": "sensorimotor rhythm"
+      "term": "hybrid BCI"
     }
   ],
   "related_identifiers": [
@@ -77,6 +90,7 @@
   ],
   "formats": [
     ".eeg",
+    ".html",
     ".json",
     ".md",
     ".py",
@@ -88,5 +102,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "87c0f9b3085adc73aa1138a4491f7611d65422a6efea42b902c738da7e396308"
+  "source_hash": "810df2aa885904f9e527f4a8092627e495b490916670d49aa22de46f7ae82980"
 }
