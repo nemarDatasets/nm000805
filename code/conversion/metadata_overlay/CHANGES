@@ -1,5 +1,12 @@
+1.0.33	2026-12-26
+  - The title and README now cover both Figshare parts, the motor execution task and all 15 participants. The Source section cites both v1 records.
+  - Added the original task codes alongside the converted EEG marker numbers and refreshed the EEG quality report. Recording files are unchanged.
+
+1.0.32	2026-12-26
+  - Used the second Figshare title and described the combined cohort in the README.
+
 1.0.31	2026-12-26
-  - Name is "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)". Clarified the archive exclusions in README.md and condensed earlier release notes.
+  - Revised the title and clarified which archives were excluded.
 
 1.0.30	2026-12-26
   - Added a modality inventory, separate duration totals and the consent quotation to README.md. Clarified event durations and the scope of the EEG and fNIRS quality checks.

@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRS hybrid SMR BCI data S9-S15",
+  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) – motor execution in 15 healthy men",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -44,5 +44,5 @@
   "Funding": [
     "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
   ],
-  "Version": "1.0.32"
+  "Version": "1.0.33"
 }

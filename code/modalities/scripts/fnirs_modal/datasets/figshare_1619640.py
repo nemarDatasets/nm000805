@@ -1,7 +1,7 @@
 """nm000805 / figshare_1619640 (+ figshare_1619641, S9-S15; Buccino et al. 2016, hybrid EEG-fNIRS BCI): each S<k>.mat holds a
 MATLAB cell 'data': data{1} = eeg {Fs; n channels; labels; time points; raw signals (time x channels)}, data{2} = nirs (converted
 in this copy), data{3} = evt (time in s 'starting from 0 and synchronized with EEG and NIRS signals', code) per the release's
-DataOrganization.txt. Subject <k> -> deposit label via sourcedata/participant_labels.tsv (code rule of the fNIRS config: S(\\d+).mat).
+DataOrganization.txt. Participant labels require a separate input table outside this distribution.
 The EEG signals are written as BrainVision (32-bit float, microvolts). The release does not state the EEG unit: it is decided
 from the data (median absolute value) and the numbers are recorded; ambiguous magnitudes stop the conversion.
 Events: evt with the fNIRS conversion's code names (10 block_start, 1 rest, 3 right_arm, 4 left_arm, 7 right_hand, 8 left_hand),
