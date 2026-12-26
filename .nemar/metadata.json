@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "enriched",
+  "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (arm raising and hand gripping, left and right, plus rest) in a hybrid sensorimotor-rhythm brain-computer interface paradigm. The data combine two Figshare releases (S1-S8 and S9-S15) and are organized in BIDS, with BrainVision EEG (21 channels, 250 Hz) and SNIRF fNIRS (34 channels at two wavelengths, 10.42 Hz). Each participant completed five blocks of 20 trials, providing about 6.2 hours of simultaneous acquisition in total across all 15 participants. The associated paper (Buccino, Keles and Omurtag, 2016) is cited as the descriptive reference.",
-  "methods_description": "EEG was recorded with a BioSignal Group microEEG using a Brain Products actiCAP, with FCz reference and Fpz ground. fNIRS was acquired with a NIRx NIRScout 8-16 system, giving 34 optical channels at 760 and 850 nm. Participants performed motor execution tasks (left/right arm raising, left/right hand gripping) and rest across five blocks of 20 trials. Informed consent was obtained and the study was approved by the University of Houston IRB.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raise and left/right hand grip, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The data were converted to BIDS from two Figshare releases (S1-S8 and S9-S15) and include 21-channel EEG at 250 Hz and 34-channel, two-wavelength continuous-wave fNIRS at 10.42 Hz. The recordings cover about 6.25 hours of simultaneous acquisition across five blocks of 20 trials per participant.",
+  "methods_description": "EEG was acquired with a BioSignal Group microEEG (21 channels, 250 Hz, FCz reference, Fpz ground, Brain Products actiCAP). fNIRS was acquired with a NIRx NIRScout 8-16 (34 optical channels at 760 and 850 nm, 10.42 Hz). Participants performed motor execution trials in five blocks of 20 trials each. The participants were 15 healthy men, and the study was approved by the University of Houston IRB.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,28 +17,19 @@
       "term": "fNIRS"
     },
     {
-      "term": "brain-computer interface"
-    },
-    {
-      "term": "hybrid BCI"
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "motor execution"
     },
     {
+      "term": "hybrid BCI"
+    },
+    {
       "term": "sensorimotor rhythm"
-    },
-    {
-      "term": "near-infrared spectroscopy"
-    },
-    {
-      "term": "asynchronous BCI"
-    },
-    {
-      "term": "healthy participants"
-    },
-    {
-      "term": "multimodal"
     }
   ],
   "related_identifiers": [
@@ -96,5 +87,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "80c2cbbde72a85b74688b66b6675f64b43441a9d5a1af732f3ab9abb00e3e64e"
+  "source_hash": "8ad9164b4575783a58f567703680c5718b62e2cff99db8155acb2752a34a8935"
 }
