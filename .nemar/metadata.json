@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8",
-  "description": "Simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy men performing motor execution tasks for a hybrid sensorimotor-rhythm brain-computer interface. Tasks were rest, left and right arm raising, and left and right hand gripping. The data combine two Figshare releases (S1-S8 and S9-S15) converted to BIDS, with fNIRS in SNIRF format and EEG in BrainVision format.",
-  "methods_description": "fNIRS was acquired with a NIRx NIRScout at 10.42 Hz, with 34 optical channels at 760 and 850 nm. EEG was recorded simultaneously at 250 Hz from 21 channels. Participants performed rest, arm raising and hand gripping tasks. Signals were not filtered, resampled or cropped during conversion to BIDS.",
+  "description": "A combined BIDS conversion of simultaneous EEG and functional near-infrared spectroscopy (fNIRS) recordings from 15 healthy men performing motor execution tasks. Tasks were left and right arm raising, left and right hand gripping, and rest, collected for a hybrid sensorimotor-rhythm brain-computer interface. The dataset merges two Figshare deposits (S1-S8 and S9-S15) and provides fNIRS in SNIRF format and EEG in BrainVision format.",
+  "methods_description": "EEG was recorded at 250 Hz with 21 channels using a microEEG system (BioSignal Group) and an actiCAP cap, referenced to FCz with ground at Fpz. fNIRS was recorded with a NIRx NIRScout at 10.42 Hz, with 34 channels at 760 and 850 nm. Signals were not filtered, resampled, or cropped during conversion.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -20,7 +20,9 @@
       "term": "fNIRS"
     },
     {
-      "term": "brain-computer interface"
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "motor execution"
@@ -96,5 +98,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "fbb1a09e2129676e464694d4a0d22bc4ecffbb0432a6d29a471a63cae26efec2"
+  "source_hash": "87c0f9b3085adc73aa1138a4491f7611d65422a6efea42b902c738da7e396308"
 }
