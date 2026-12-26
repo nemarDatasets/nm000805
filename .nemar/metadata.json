@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "EEG-fNIRS hybrid SMR BCI data S9-S15",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing a motor execution task (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two upstream Figshare releases (S1-S8 and S9-S15), providing 21-channel EEG at 250 Hz and 68-signal continuous-wave fNIRS at 10.42 Hz for each participant, along with event tables for five blocks of 20 trials.",
-  "methods_description": "EEG was recorded with a BioSignal Group microEEG (21 channels, 250 Hz, FCz reference, Fpz ground) using a Brain Products actiCAP. fNIRS was acquired with a NIRx NIRScout 8-16 (34 optical channels, two wavelengths, 10.42 Hz). Participants performed motor execution tasks (left or right arm raise, left or right hand grip, rest) across five blocks of 20 trials. Data were converted to BIDS with BrainVision and SNIRF formats without filtering or resampling.",
+  "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) – motor execution in 15 healthy men",
+  "description": "Simultaneous raw EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raise and left/right hand grip) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15) and provides 21-channel EEG at 250 Hz and 34-channel (68 signal) continuous-wave fNIRS at 10.42 Hz per participant, with event tables for each modality.",
+  "methods_description": "EEG was recorded with a BioSignal Group microEEG (FCz reference, Fpz ground, Brain Products actiCAP) at 250 Hz with 21 channels. fNIRS was acquired with a NIRx NIRScout 8-16 using 12 sources and 12 detectors, giving 34 optical channels at two wavelengths (760 and 850 nm) sampled at 10.42 Hz. Participants completed five blocks of 20 trials each of motor execution tasks.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,7 +17,20 @@
       "term": "fNIRS"
     },
     {
-      "term": "brain-computer interface"
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Motor Activity",
+      "subject_scheme": "MeSH"
     },
     {
       "term": "motor execution"
@@ -84,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "18c91610002daa87b878de1db28cc3a1d88f763454366f7d633231cf2acd5200"
+  "source_hash": "a1d4eaad0ef4f18153531dc47b1fece237aa3210d9ee43ae36045d3c16bcb8da"
 }
