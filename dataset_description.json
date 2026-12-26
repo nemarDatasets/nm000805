@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRS hybrid SMR BCI data (S1-S8, S9-S15)",
+  "Name": "EEG-fNIRS hybrid SMR BCI data S9-S15",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
