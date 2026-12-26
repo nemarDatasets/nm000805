@@ -3,7 +3,7 @@
  "files": [
   {
    "path": "CHANGES",
-   "sha256": "4676d44fd8c1c1e400c292a62aaf5fd2d390c3d08daa979ddfb7491bb74cab7e"
+   "sha256": "4d0f8a88cb0215e0096f27a617dff92bba99652f0b3b8050fba46e32a42941ec"
   },
   {
    "path": "README.md",
@@ -11,7 +11,7 @@
   },
   {
    "path": "dataset_description.json",
-   "sha256": "5e0be10b3348698fbcf182c3bf36964e2e5d435fd9c0c9fe7a789cd34c93f57b"
+   "sha256": "934e6f30475de3f5e897c6f2c3af3cb2ec34d78154c9e178ea42a308b6cbf0a4"
   },
   {
    "path": "participants.json",
