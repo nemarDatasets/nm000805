@@ -14,16 +14,21 @@ Both Figshare records use the Creative Commons Attribution 4.0 International lic
 
 The root contains the dataset description, license, change history, participant table and dictionary, and task event dictionary. Each of the 15 `sub-*` folders has an `eeg/` directory with a BrainVision triplet and a `nirs/` directory with a SNIRF recording. Both contain recording sidecars, channel tables and event tables. The fNIRS folders also contain optode tables and coordinate system descriptions.
 
-## Recordings
+## Recording inventory
 
-There are 15 participant directories and no separate session directories. The 30 recordings comprise 15 BrainVision EEG triplets (.vhdr, .vmrk, .eeg) and 15 SNIRF files (.snirf), one recording of each modality per participant. The channel tables contain 315 EEG rows and 1,020 NIRSCWAMPLITUDE rows in total. The 15 pairs cover about 6.248 hours of simultaneous acquisition. Conversion preserved the sampling rates without filtering, cropping or resampling.
+| Data type | Participants | Recordings | Format | Signals per recording | Sampling rate |
+| --- | ---: | ---: | --- | ---: | ---: |
+| EEG | 15 | 15 | BrainVision | 21 EEG channels | 250 Hz |
+| fNIRS | 15 | 15 | SNIRF | 68 amplitude signals | 10.42 Hz |
+
+There are 15 participant directories and no separate session directories. The 30 recordings comprise 15 BrainVision EEG triplets (.vhdr, .vmrk, .eeg) and 15 SNIRF files (.snirf), one recording of each modality per participant. The channel tables contain 315 EEG rows and 1,020 NIRSCWAMPLITUDE rows in total. The 15 pairs cover about 6.248 hours of simultaneous acquisition. Summing sample counts divided by sampling frequency gives 6.2481 hours for EEG and 6.2482 hours for fNIRS. The two totals describe the same experiments. Conversion preserved the sampling rates without filtering, cropping or resampling.
 
 - EEG uses BrainVision format at 250 Hz with 21 channels per recording. The paper describes a BioSignal Group microEEG, FCz reference, Fpz ground and Brain Products actiCAP 128. The recorded labels T3 and T4 are retained where the paper lists C5 and C6. The converter interpreted the source amplitudes as microvolts based on their distribution. The BrainVision headers specify µV.
 - fNIRS uses SNIRF 1.1 at 10.42 Hz with 68 continuous-wave amplitude signals per recording. The NIRx NIRScout 8–16 acquired 34 optical channels at two wavelengths. The conversion assigns 760 and 850 nm to the first and second arrays following NIRScout conventions and the order in the paper. The source labels the arrays by number. The paper describes 12 sources and 12 detectors. The 34 source and detector indices in the files represent channel order because the MATLAB data lack physical pair assignments. Coordinates are unavailable (NaN in SNIRF and n/a in the optode tables).
 
 ## Task and events
 
-The task label `motorexecution` covers five blocks of 20 trials each. Each modality has 3,075 event rows (205 per participant). Use `trial_type` to compare conditions across modalities. The EEG values below are converted BrainVision event identifiers. The fNIRS value is a stimulus amplitude of 1 for every marker.
+The task label `motorexecution` covers five blocks of 20 trials each. Each modality has 3,075 event rows (205 per participant). Use `trial_type` to compare conditions across modalities. The EEG event tables use zero duration for instantaneous markers. The fNIRS tables use `n/a` for duration. The EEG values below are converted BrainVision event identifiers. The fNIRS value is a stimulus amplitude of 1 for every marker.
 
 | Trial type | Meaning | EEG value |
 | --- | --- | --- |
@@ -36,10 +41,10 @@ The task label `motorexecution` covers five blocks of 20 trials each. Each modal
 
 ## Ethics
 
-Buccino et al. (2016), Methods, report the following approval.
+Buccino et al. (2016), Methods, describe consent and approval.
 
-> The research was approved by the Institutional Review Board (IRB) at University of Houston.
+> Subjects completed and signed a written informed consent document before each experiment and were compensated for their participation. The research was approved by the Institutional Review Board (IRB) at University of Houston.
 
 ## Conversion and quality control
 
-The conversion scripts and historical checks are in `code/`. The early fNIRS review covers the first eight recordings only. Reproduction requires external archives and input records as described in `code/README`. The EEG metadata and timeline report is in `derivatives/neuralreport/report.html`. The fNIRS quality measures are in `code/qc/recordings.tsv`.
+The fNIRS conversion scripts and historical checks are in `code/`. The historical fNIRS quality table covers eight recordings. Reproduction requires external archives and input records as described in `code/README`. The EEG metadata and timeline checks cover all 15 EEG files. The light report uses a subset of up to three participants for its figures and is in `derivatives/neuralreport/report.html`. The fNIRS quality measures are in `code/qc/recordings.tsv`.

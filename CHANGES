@@ -1,3 +1,7 @@
+1.0.30	2026-12-26
+  - Added a modality inventory, separate duration totals and the consent quotation to README.md. Clarified event durations and the scope of the EEG and fNIRS quality checks.
+  - Updated the event dictionary and the EEG NeuralReport. Removed the publication preamble from the CC-BY-4.0 license text. Recordings are unchanged.
+
 1.0.29	2026-12-26
   - Clarified that the paper comparison in the November history refers to an earlier release.
 
