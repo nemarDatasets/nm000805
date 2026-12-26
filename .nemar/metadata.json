@@ -2,7 +2,7 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15), deposited by Alessio Buccino. The associated paper (Buccino, Keles and Omurtag, 2016, PLOS ONE) credits Hasan Keles and Abdulhakim Omurtag as co-authors. It provides BrainVision EEG at 250 Hz with 21 channels and SNIRF continuous-wave fNIRS at about 10.42 Hz with 34 optical channels at two wavelengths.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15), deposited by Alessio Buccino. The associated paper (Buccino, Keles and Omurtag, 2016, PLOS ONE) credits Hasan Onur Keles and Ahmet Omurtag as co-authors. The dataset provides BrainVision EEG at 250 Hz with 21 channels and SNIRF continuous-wave fNIRS at about 10.42 Hz with 34 optical channels at two wavelengths.",
   "methods_description": "EEG was recorded with a BioSignal Group microEEG (250 Hz, FCz reference, Fpz ground, Brain Products actiCAP). fNIRS was acquired with a NIRx NIRScout 8-16 (34 channels, two wavelengths). Participants performed five blocks of 20 motor execution trials each: raising the left or right arm, gripping with the left or right hand, and rest.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
