@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "EEG-fNIRS hybrid SMR BCI data S9-S15",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (arm raising and hand gripping) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion merges two Figshare releases (S1-S8 and S9-S15) and provides BrainVision EEG (21 channels, 250 Hz) and SNIRF fNIRS (34 channels at two wavelengths, 10.42 Hz) data with event tables for five blocks of 20 trials each. Together the recordings cover about 6.25 hours of simultaneous acquisition.",
-  "methods_description": "EEG was acquired with a BioSignal Group microEEG (21 channels, 250 Hz, FCz reference, Fpz ground, Brain Products actiCAP). fNIRS was acquired with a NIRx NIRScout 8-16 (34 optical channels, two wavelengths, 10.42 Hz continuous wave). Participants performed motor execution in five blocks of 20 trials: left/right arm raising, left/right hand gripping, and rest.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing a motor execution task (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two upstream Figshare releases (S1-S8 and S9-S15), providing 21-channel EEG at 250 Hz and 68-signal continuous-wave fNIRS at 10.42 Hz for each participant, along with event tables for five blocks of 20 trials.",
+  "methods_description": "EEG was recorded with a BioSignal Group microEEG (21 channels, 250 Hz, FCz reference, Fpz ground) using a Brain Products actiCAP. fNIRS was acquired with a NIRx NIRScout 8-16 (34 optical channels, two wavelengths, 10.42 Hz). Participants performed motor execution tasks (left or right arm raise, left or right hand grip, rest) across five blocks of 20 trials. Data were converted to BIDS with BrainVision and SNIRF formats without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "f720facbfe7120aa81c23568fed7d31eec22dc60410df84a85323fdfe7d61607"
+  "source_hash": "18c91610002daa87b878de1db28cc3a1d88f763454366f7d633231cf2acd5200"
 }
