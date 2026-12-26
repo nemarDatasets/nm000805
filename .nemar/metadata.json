@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15), deposited by Alessio Buccino. The associated paper (Buccino, Keles and Omurtag, 2016, PLOS ONE) credits Hasan Onur Keles and Ahmet Omurtag as co-authors. The dataset provides BrainVision EEG at 250 Hz with 21 channels and SNIRF continuous-wave fNIRS at about 10.42 Hz with 34 optical channels at two wavelengths.",
-  "methods_description": "EEG was recorded with a BioSignal Group microEEG (250 Hz, FCz reference, Fpz ground, Brain Products actiCAP). fNIRS was acquired with a NIRx NIRScout 8-16 (34 channels, two wavelengths). Participants performed five blocks of 20 motor execution trials each: raising the left or right arm, gripping with the left or right hand, and rest.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (arm raising and hand gripping, left and right, plus rest) in a hybrid sensorimotor-rhythm brain-computer interface paradigm. The data combine two Figshare releases (S1-S8 and S9-S15) and are organized in BIDS, with BrainVision EEG (21 channels, 250 Hz) and SNIRF fNIRS (34 channels at two wavelengths, 10.42 Hz). Each participant completed five blocks of 20 trials, providing about 6.2 hours of simultaneous acquisition in total across all 15 participants. The associated paper (Buccino, Keles and Omurtag, 2016) is cited as the descriptive reference.",
+  "methods_description": "EEG was recorded with a BioSignal Group microEEG using a Brain Products actiCAP, with FCz reference and Fpz ground. fNIRS was acquired with a NIRx NIRScout 8-16 system, giving 34 optical channels at 760 and 850 nm. Participants performed motor execution tasks (left/right arm raising, left/right hand gripping) and rest across five blocks of 20 trials. Informed consent was obtained and the study was approved by the University of Houston IRB.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,24 +17,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
-    },
-    {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
-    },
-    {
-      "term": "Motor Activity",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D009043"
+      "term": "brain-computer interface"
     },
     {
       "term": "hybrid BCI"
@@ -44,6 +27,18 @@
     },
     {
       "term": "sensorimotor rhythm"
+    },
+    {
+      "term": "near-infrared spectroscopy"
+    },
+    {
+      "term": "asynchronous BCI"
+    },
+    {
+      "term": "healthy participants"
+    },
+    {
+      "term": "multimodal"
     }
   ],
   "related_identifiers": [
@@ -101,5 +96,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "9f3a744ab0f0b1619a43d015119103c74e955711861c2e498fe125a043430a18"
+  "source_hash": "80c2cbbde72a85b74688b66b6675f64b43441a9d5a1af732f3ab9abb00e3e64e"
 }
