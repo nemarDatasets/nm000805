@@ -1,5 +1,5 @@
 {
-  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
+  "Name": "EEG-fNIRS hybrid SMR BCI data: motor execution paradigm in healthy participants",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
