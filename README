@@ -1,10 +1,8 @@
 # EEG-fNIRShybrid SMR BCI data S1-S8
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
-
 Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision format) of the two complementary Figshare v1 deposits by Alessio Paolo Buccino (`10.6084/m9.figshare.1619640.v1` covering S1-S8 and `10.6084/m9.figshare.1619641.v1` covering S9-S15) for motor execution of left/right arm raising and left/right hand gripping in 15 healthy men (Buccino et al., 2016, https://doi.org/10.1371/journal.pone.0146610).
 
-## Source Datasets and Citation
+## Source
 
 - **Source 1 (S1-S8 -> `sub-01`..`sub-08`):** Buccino, Alessio (2015). *EEG-fNIRShybrid SMR BCI data S1-S8* (Version 1). Figshare. https://doi.org/10.6084/m9.figshare.1619640.v1 (`CC-BY-4.0`)
 - **Source 2 (S9-S15 -> `sub-09`..`sub-15`):** Buccino, Alessio (2015). *EEG-fNIRShybrid SMR BCI data S9-S15* (Version 1). Figshare. https://doi.org/10.6084/m9.figshare.1619641.v1 (`CC-BY-4.0`)
@@ -22,8 +20,10 @@ Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision
 ## Conversion and Known Metadata Notes
 
 - **Signal fidelity:** Neither EEG nor fNIRS signals were filtered, resampled, or cropped during conversion from `S1.mat`..`S15.mat`.
+- **EEG system:** The paper names a microEEG (BioSignal Group) with 21 channels, referenced to FCz with the ground at Fpz, and an actiCAP 128 cap (Brain Products). The EEG sidecars carry these values.
+- **EEG channel names:** Two channels are named `T3` and `T4` in the recordings, while the paper's channel list has `C5` and `C6` and no `T3` or `T4`. The recorded names are kept.
 - **Optode positions:** Because the upstream `.mat` files do not include 3D optode coordinates or physical source-detector pair mappings for the 34 exported fNIRS channels (`Fc3A`, `Fc1A`, ..., `Cp2P`, `Cp4P`), SNIRF optode positions are stored as `NaN` (`n/a` in `*_optodes.tsv`) and channel indices `S1_D1`..`S34_D34` reflect exported channel numbers rather than the 12 physical sources and 12 physical detectors described in the paper.
-- **Omitted upstream archives:** The two upstream `.zip` archives (`EEG-fNIRS hybrid SMR BCI data S1-S8.zip` and `EEG-fNIRS hybrid SMR BCI data S9-S15.zip`) and paper PDF/QC figures are omitted from the release tree; obtain the original `.mat` archives directly from the versioned Figshare DOIs above.
+- **Original files:** The two upstream `.zip` archives with the original `.mat` files and the paper PDF are not included here. The archives are available from the versioned Figshare DOIs above.
 
 ## Ethics and License
 
@@ -33,6 +33,5 @@ Combined BIDS conversion (fNIRS in SNIRF 1.1 and simultaneous EEG in BrainVision
 ## Directory layout
 
 - `dataset_description.json`, `README`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-motorexecution_events.json`: BIDS root metadata, task event sidecars, and official `CC-BY-4.0` license text.
-- `sub-01/` .. `sub-15/nirs/` and `sub-01/` .. `sub-15/eeg/` (`15` participant folders): `15` `*_nirs.snirf` (`68` channels at `10.42` Hz) and `15` `*_eeg.edf` (`21` channels at `250` Hz) recordings and BIDS sidecars.
-- `sourcedata/`: `12` retained upstream provenance files (see `sourcedata/README`).
-- `code/`: BIDS conversion and curation scripts.
+- `sub-01/` .. `sub-15/nirs/` and `sub-01/` .. `sub-15/eeg/` (`15` participant folders): `15` `*_nirs.snirf` (`68` channels at `10.42` Hz) and `15` BrainVision `*_eeg.vhdr`/`.vmrk`/`.eeg` (`21` channels at `250` Hz) recordings and BIDS sidecars.
+- `code/`: BIDS conversion and curation scripts, kept as a record (see `code/README` for what is needed to run them).

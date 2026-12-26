@@ -3,19 +3,19 @@
  "files": [
   {
    "path": "CHANGES",
-   "sha256": "2ad1fb624e0d48a3425266d7f68c9281cad286dd153fe27b7185a283c32dd8e3"
+   "sha256": "97e1c8c260d52f59e2c97387c671c031eb15fc77bd61bf754453b5f35b39c489"
   },
   {
    "path": "README",
-   "sha256": "6e1a04551c639178c9b8f33ae48af0953834090ef1aa6c918cec3415a4da9e03"
+   "sha256": "5ad6320fdf8f2312f864f3e44cc30d883b78baff5608a030768f70efad8085f1"
   },
   {
    "path": "dataset_description.json",
-   "sha256": "06806b391f4b0df9b6a9dd6693bbebc7bb43073f5bb06533b57bc041b7193cc5"
+   "sha256": "3a209892f91252a4522b2c41e572d84ca0905e1a1b9644420bf6964fc95b01fa"
   },
   {
    "path": "participants.json",
-   "sha256": "6f91ecfd35e0b7fc1e2ae40acbf0750f76dd21f6ebbdab7a2de1c3bbe86e88df"
+   "sha256": "d0fbbb58590c4361d8b124ef0cb8e2c7e081cf31f6efdd543813a16e92cb19b2"
   },
   {
    "path": "participants.tsv",
@@ -27,7 +27,7 @@
   },
   {
    "path": "sub-01/eeg/sub-01_task-motorexecution_eeg.json",
-   "sha256": "925074e890d8b9d84cdeadcd5ca963d22bfd65c5091e821b06dc5373b4b6dfbf"
+   "sha256": "a4fd2cb5cb270243ae40f73712fc55fc401407eceda5491172b2c0ad40292497"
   },
   {
    "path": "sub-01/eeg/sub-01_task-motorexecution_events.json",
@@ -55,7 +55,7 @@
   },
   {
    "path": "sub-01/nirs/sub-01_task-motorexecution_nirs.json",
-   "sha256": "43545737973e7e9f018b5bd09ab1a0ba398dda53d1abac3c66922e2c7a187a22"
+   "sha256": "d356817efc02fd6667455689bd3088a2f6057d54b04ff58ea0dbe80e48558bfb"
   },
   {
    "path": "sub-02/eeg/sub-02_task-motorexecution_channels.tsv",
@@ -63,7 +63,7 @@
   },
   {
    "path": "sub-02/eeg/sub-02_task-motorexecution_eeg.json",
-   "sha256": "3795c3a28ab781324a9b888c04ad7943e7722375c5d86ef427f08461fa3b3f00"
+   "sha256": "08f1c7cdc634eeed2c3fa5362e63059c5467cca5ba642fee9d928ad126645599"
   },
   {
    "path": "sub-02/eeg/sub-02_task-motorexecution_events.json",
@@ -91,7 +91,7 @@
   },
   {
    "path": "sub-02/nirs/sub-02_task-motorexecution_nirs.json",
-   "sha256": "0125ebb3a3362fa81595c9f9db927e60314e0b164cab21161bce83370815690d"
+   "sha256": "c1f999a2c98e12db88538586b294483954b2d3ef8aae6f72c58bff76c015f4b4"
   },
   {
    "path": "sub-03/eeg/sub-03_task-motorexecution_channels.tsv",
@@ -99,7 +99,7 @@
   },
   {
    "path": "sub-03/eeg/sub-03_task-motorexecution_eeg.json",
-   "sha256": "bfc3926d6b6698ed6adbc7a5ea1ca0e932f6e1b6c8622cfe56452d8b9b5d3676"
+   "sha256": "12978e61a826d71cb870ede4b7da72a7623b788efade49bd143ccda48157d472"
   },
   {
    "path": "sub-03/eeg/sub-03_task-motorexecution_events.json",
@@ -127,7 +127,7 @@
   },
   {
    "path": "sub-03/nirs/sub-03_task-motorexecution_nirs.json",
-   "sha256": "88751c7da81db736f24eb8c73ee2d5e1260e20b0879ff694a8d564790790df50"
+   "sha256": "6dab966743861cf2b57a24076b5a5b8d7a47822ceebe9d58aad3293115274d85"
   },
   {
    "path": "sub-04/eeg/sub-04_task-motorexecution_channels.tsv",
@@ -135,7 +135,7 @@
   },
   {
    "path": "sub-04/eeg/sub-04_task-motorexecution_eeg.json",
-   "sha256": "717fe4ed9f9d59627bc179988cbd02154153dc1047acb4046cea7643bce6710c"
+   "sha256": "c0748b5f8325aa7761d0b77c480116e0285b18f5f88f73244bbcfc9b3a8f0fbd"
   },
   {
    "path": "sub-04/eeg/sub-04_task-motorexecution_events.json",
@@ -163,7 +163,7 @@
   },
   {
    "path": "sub-04/nirs/sub-04_task-motorexecution_nirs.json",
-   "sha256": "02ec3dc8a309bf436d824f9baac16f8bef91bab04d2e83c24a5bf12e64133178"
+   "sha256": "2aa7c92f2f63dfcbfd95655e0e0c2c83e3e9c67e140aca17b743eef66d7e73f6"
   },
   {
    "path": "sub-05/eeg/sub-05_task-motorexecution_channels.tsv",
@@ -171,7 +171,7 @@
   },
   {
    "path": "sub-05/eeg/sub-05_task-motorexecution_eeg.json",
-   "sha256": "b5b34ac0ccf5218944106b4f79cb9eb37aa11140743a34a0b713581760b46aa5"
+   "sha256": "66b02e1bf83d0bb49f743e733b8cb37c809cd65f60698acb29eb909097e4e1fb"
   },
   {
    "path": "sub-05/eeg/sub-05_task-motorexecution_events.json",
@@ -199,7 +199,7 @@
   },
   {
    "path": "sub-05/nirs/sub-05_task-motorexecution_nirs.json",
-   "sha256": "dbf9f99b27a9547708fe8948288d4e5092180b42e9801262f42f49e57e171b0c"
+   "sha256": "cb7a880abb134fff26841977f1c031632366b7cff044a63dfdb7aad293e9be9d"
   },
   {
    "path": "sub-06/eeg/sub-06_task-motorexecution_channels.tsv",
@@ -207,7 +207,7 @@
   },
   {
    "path": "sub-06/eeg/sub-06_task-motorexecution_eeg.json",
-   "sha256": "6b5909c6129c15af08e383da00b18bc9783f6607f641637ceb6a8fa6d5b9af8c"
+   "sha256": "e4fa1839a1e18ff3dc103814081786575eb664ef9c43b81f15307f1fc41f8e35"
   },
   {
    "path": "sub-06/eeg/sub-06_task-motorexecution_events.json",
@@ -235,7 +235,7 @@
   },
   {
    "path": "sub-06/nirs/sub-06_task-motorexecution_nirs.json",
-   "sha256": "df95889d3729689b36e22dfb3f7c8fa6e804760479d449ecb68c2370291d4557"
+   "sha256": "3c3d38e1f4a4c4a506c2f984ff623e380463f93c49cf3f0d755c589be808b9be"
   },
   {
    "path": "sub-07/eeg/sub-07_task-motorexecution_channels.tsv",
@@ -243,7 +243,7 @@
   },
   {
    "path": "sub-07/eeg/sub-07_task-motorexecution_eeg.json",
-   "sha256": "6117bce347d3957f36fc99ffcfc1914632224ef0f23efcc2560395e7c5d4303f"
+   "sha256": "c720ca8316788f5d7c2655abefd82a73ed9c3ccab761c38e80ccd24924b02400"
   },
   {
    "path": "sub-07/eeg/sub-07_task-motorexecution_events.json",
@@ -271,7 +271,7 @@
   },
   {
    "path": "sub-07/nirs/sub-07_task-motorexecution_nirs.json",
-   "sha256": "ce713492e1382536b1273c8beae9a691267300ad9b6656257d3c91d542a4dbdf"
+   "sha256": "e18509b02c7a54273688ffca7d96d60865ec2da1142330c8c275ed0310da1bc6"
   },
   {
    "path": "sub-08/eeg/sub-08_task-motorexecution_channels.tsv",
@@ -279,7 +279,7 @@
   },
   {
    "path": "sub-08/eeg/sub-08_task-motorexecution_eeg.json",
-   "sha256": "5335085ffb8c470a5ef57a636201a615f123329f877902ddd992a233070ea180"
+   "sha256": "bb7811d4250a13dab138093cfd65b26c2172c2560f418d1ec758871b69685d89"
   },
   {
    "path": "sub-08/eeg/sub-08_task-motorexecution_events.json",
@@ -307,7 +307,7 @@
   },
   {
    "path": "sub-08/nirs/sub-08_task-motorexecution_nirs.json",
-   "sha256": "d9787a18482a3f13ebd9600999f7cf89aa0bb1aea0bf44bb68fcd2e87ee15c38"
+   "sha256": "f88ad8a047ec09e527b5ac29d83452498694a332409633fc1ea5f5a3aff820f9"
   },
   {
    "path": "sub-09/eeg/sub-09_task-motorexecution_channels.tsv",
@@ -315,7 +315,7 @@
   },
   {
    "path": "sub-09/eeg/sub-09_task-motorexecution_eeg.json",
-   "sha256": "6e058146d3c1628edf3abac949e2e34764a094c2a28be34a9e34cd2051ff8e9b"
+   "sha256": "06c76038a81bed2d9799055befab28726382ed490332189c0ae4bc291544ba0b"
   },
   {
    "path": "sub-09/eeg/sub-09_task-motorexecution_events.json",
@@ -343,7 +343,7 @@
   },
   {
    "path": "sub-09/nirs/sub-09_task-motorexecution_nirs.json",
-   "sha256": "bcfb18f8fbc55f12156444d1461236f04491ebd6539c14ce6ea69ac88a6321e3"
+   "sha256": "bcbcca4c9300b702edfcf082c71fe9704315b46180a376be4ad81d1be75398be"
   },
   {
    "path": "sub-10/eeg/sub-10_task-motorexecution_channels.tsv",
@@ -351,7 +351,7 @@
   },
   {
    "path": "sub-10/eeg/sub-10_task-motorexecution_eeg.json",
-   "sha256": "31606a3d9413a0561cb1ffd3507d820946ae7793d03877921f9ba7f435398599"
+   "sha256": "efd7f4d7463af128319c61adeb9418855c38440726d32c1eb6807241d66952b7"
   },
   {
    "path": "sub-10/eeg/sub-10_task-motorexecution_events.json",
@@ -379,7 +379,7 @@
   },
   {
    "path": "sub-10/nirs/sub-10_task-motorexecution_nirs.json",
-   "sha256": "d0d1ffc4450fdaada8001f998d7884de94660c22a3aab44570d6411cfcebb24a"
+   "sha256": "a3d07d1279ed2a47865cbb6853f5e295a680b24d04ac69743a0b833ba4021789"
   },
   {
    "path": "sub-11/eeg/sub-11_task-motorexecution_channels.tsv",
@@ -387,7 +387,7 @@
   },
   {
    "path": "sub-11/eeg/sub-11_task-motorexecution_eeg.json",
-   "sha256": "00277036218f3b49cc3445150249fb5e41669e6c533965fd3b162cbbced634eb"
+   "sha256": "9b3b4908ee0ddceabcd5be8a9223f3310e0b4c4d074e1f7a2156f8518fb019ca"
   },
   {
    "path": "sub-11/eeg/sub-11_task-motorexecution_events.json",
@@ -415,7 +415,7 @@
   },
   {
    "path": "sub-11/nirs/sub-11_task-motorexecution_nirs.json",
-   "sha256": "1489b95392fbf362e537185704edf2c3ffd7ee55cd78d6bd0c758ca8bb5fea1c"
+   "sha256": "3ddb254beb1fc44925116b02d405b16dee4445b74b834c77cacf3d0384d3b380"
   },
   {
    "path": "sub-12/eeg/sub-12_task-motorexecution_channels.tsv",
@@ -423,7 +423,7 @@
   },
   {
    "path": "sub-12/eeg/sub-12_task-motorexecution_eeg.json",
-   "sha256": "605d89db6924ce4485380dfbef0f68a22b2018e09ba5ba5dd1d3bd806199c0c1"
+   "sha256": "1d0691174ed089704027bcc2a1ea51f0ad311fc295905001dbd1b8b0a634f46b"
   },
   {
    "path": "sub-12/eeg/sub-12_task-motorexecution_events.json",
@@ -451,7 +451,7 @@
   },
   {
    "path": "sub-12/nirs/sub-12_task-motorexecution_nirs.json",
-   "sha256": "afc038e79568c2f86172d1e6a0e66ac29510177e73722fe212a9f4cdeb1742af"
+   "sha256": "880e4112a4b6935741d5094dba34de97a18e5f5706e08a198f99561b356a2f6f"
   },
   {
    "path": "sub-13/eeg/sub-13_task-motorexecution_channels.tsv",
@@ -459,7 +459,7 @@
   },
   {
    "path": "sub-13/eeg/sub-13_task-motorexecution_eeg.json",
-   "sha256": "a6bf282ed13dddb5521aa3427c0e4427eb83fff882df7baf8fdb5f69f3018442"
+   "sha256": "811b8bcb5449ea8deb95973743822144d316e89fca3f858d1ac7b8f994152f4f"
   },
   {
    "path": "sub-13/eeg/sub-13_task-motorexecution_events.json",
@@ -487,7 +487,7 @@
   },
   {
    "path": "sub-13/nirs/sub-13_task-motorexecution_nirs.json",
-   "sha256": "5f9cbf6d622255e111de00c6030861601b33388aed22950f1c8fb353eb61a6e0"
+   "sha256": "ae9839c46e7c016e79985d0a412b169642e274980b991178556112a4fec8f7c5"
   },
   {
    "path": "sub-14/eeg/sub-14_task-motorexecution_channels.tsv",
@@ -495,7 +495,7 @@
   },
   {
    "path": "sub-14/eeg/sub-14_task-motorexecution_eeg.json",
-   "sha256": "605d89db6924ce4485380dfbef0f68a22b2018e09ba5ba5dd1d3bd806199c0c1"
+   "sha256": "1d0691174ed089704027bcc2a1ea51f0ad311fc295905001dbd1b8b0a634f46b"
   },
   {
    "path": "sub-14/eeg/sub-14_task-motorexecution_events.json",
@@ -523,7 +523,7 @@
   },
   {
    "path": "sub-14/nirs/sub-14_task-motorexecution_nirs.json",
-   "sha256": "afc038e79568c2f86172d1e6a0e66ac29510177e73722fe212a9f4cdeb1742af"
+   "sha256": "880e4112a4b6935741d5094dba34de97a18e5f5706e08a198f99561b356a2f6f"
   },
   {
    "path": "sub-15/eeg/sub-15_task-motorexecution_channels.tsv",
@@ -531,7 +531,7 @@
   },
   {
    "path": "sub-15/eeg/sub-15_task-motorexecution_eeg.json",
-   "sha256": "958ff2193e4109e22df831312cb7610bd48a5a249cb514bb7a1d2736017dd622"
+   "sha256": "6cbde4cd31eb26796c7be8b3a595104ace0b55f5cc0349e85eaad454b2be56b3"
   },
   {
    "path": "sub-15/eeg/sub-15_task-motorexecution_events.json",
@@ -559,7 +559,7 @@
   },
   {
    "path": "sub-15/nirs/sub-15_task-motorexecution_nirs.json",
-   "sha256": "9dc913d18dc31bf7edf05b49bd02e94be158d5ce9e68659c603895e0bc4eb6b6"
+   "sha256": "93b027215b6a1a5336d3110e0df403c960ac9aa4c5c528e213e6ff3aa017467f"
   },
   {
    "path": "task-motorexecution_events.json",

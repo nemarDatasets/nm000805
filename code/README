@@ -1,20 +1,11 @@
 # code/ of this NEMAR deposit
 
-- conversion/scripts/: the fnirs_bids converter exactly as it was at commit fc98802212 (the commit that wrote this tree; GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/figshare_1619640.json when one was used).
-- conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).
-- conversion/run.sh: re-runs the conversion from sourcedata/figshare_1619640/ into a new directory (python + requirements.txt).
+- conversion/scripts/: the fnirs_bids converter, snapshot 2f8dfbcdfb (the fNIRS files were written by version d609946830; see GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/figshare_1619640.json when one was used).
+- conversion/inputs/: note on the converter's input records, which are not included.
+- conversion/run.sh: the command used to re-run the conversion. It does not run from this copy alone: it needs the original Figshare archives and the input records, which are not included.
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
-- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv, PNG plots); see qc/README.
+- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv); see qc/README.
 - processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.
 - summary.json: conversion summary written by the converter.
-
-## Corrected-copy reproduction
-
-- conversion/scripts is the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb (actual converter that wrote the scientific data: d609946830; GeneratedBy is kept unchanged), with the portable dataset config and facts where used.
-- run.sh reads original data and conversion inputs from sourcedata/; the source-code map is there only. The explicit metadata overlay preserves subsequent paper-match and modality metadata.
-
-## Corrected-copy reproduction
-
-- conversion/scripts is the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb (actual converter that wrote the scientific data: d609946830; GeneratedBy is kept unchanged), with the portable dataset config and facts where used.
-- run.sh reads original data and conversion inputs from sourcedata/; the source-code map is there only. The explicit metadata overlay preserves subsequent paper-match and modality metadata.
+- conversion/metadata_overlay/: the curated metadata applied on top of the converter output.

@@ -1,5 +1,5 @@
 {
-  "Name": "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)",
+  "Name": "EEG-fNIRShybrid SMR BCI data S1-S8",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -7,31 +7,42 @@
     "Buccino, Alessio"
   ],
   "ReferencesAndLinks": [
-    "https://doi.org/10.6084/m9.figshare.1619640",
-    "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640",
-    "https://doi.org/10.1371/journal.pone.0146610",
-    "https://doi.org/10.6084/m9.figshare.1619641"
+    "https://doi.org/10.6084/m9.figshare.1619640.v1",
+    "https://doi.org/10.6084/m9.figshare.1619641.v1",
+    "https://doi.org/10.1371/journal.pone.0146610"
   ],
   "GeneratedBy": [
     {
       "Name": "fnirs_bids",
       "Version": "d609946830",
-      "CodeURL": "https://github.com/nemar-curation/bids-converter/tree/fnirs-bids/scripts/fnirs_bids",
-      "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR BIDS deposit"
+      "CodeURL": "https://github.com/nemarDatasets/nm000805/tree/main/code",
+      "Description": "Conversion of the public release to BIDS-NIRS"
     },
     {
       "Name": "fnirs_modal",
       "Version": "3f1686894c",
       "CodeURL": "https://github.com/eegdash/bids-converter/tree/fnirs-modal-1108/scripts/fnirs_modal",
-      "Description": "Adds the EEG recordings of the same public release to this NEMAR BIDS deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+      "Description": "Adds the EEG recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
     }
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.6084/m9.figshare.1619640",
-      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640"
+      "DOI": "10.6084/m9.figshare.1619640.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S1_S8/1619640/1",
+      "Version": "1"
+    },
+    {
+      "DOI": "10.6084/m9.figshare.1619641.v1",
+      "URL": "https://figshare.com/articles/dataset/EEG_fNIRShybrid_SMR_BCI_data_S9_S15/1619641/1",
+      "Version": "1"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1371/journal.pone.0146610).",
-  "DatasetVersion": "1.0.3"
+  "EthicsApprovals": [
+    "The research was approved by the Institutional Review Board (IRB) at University of Houston."
+  ],
+  "Funding": [
+    "Department of Biomedical Engineering and the Cullen College of Engineering at University of Houston"
+  ],
+  "Version": "1.0.26"
 }

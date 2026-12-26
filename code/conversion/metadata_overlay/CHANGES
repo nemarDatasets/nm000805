@@ -1,24 +1,102 @@
-1.0.5
-  - Item12 follow-up (curator 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/participant_labels.tsv; no recording or curated metadata changed by this amendment.
-  - sourcedata/figshare_1619641/ added through the enrichment original-file path: S9-S15 ZIP (189,852,513 bytes), CC BY 4.0, repository md5 verified, pipeline screen plus interim birth-date/person-name column and member-naming check (0 direct-identifier hits, COMPLETE coverage). The EEG added by modal1108 is preserved.
+1.0.26	2026-12-26
+  - EEG sidecars: Manufacturer corrected to BioSignal Group (microEEG), with FCz reference, Fpz ground and actiCAP 128 cap, as stated in the associated paper.
+  - README: removed statements about files that are no longer included, corrected the EEG file format in the directory layout, and noted the T3/T4 channel names.
+  - participants.json description rewritten; code/ notes updated to say that the original archives must be downloaded, and contact addresses and unrelated dataset references removed from the scripts.
+  - No recording, channel or event file changed.
 
-1.0.4
-  - Item12 follow-up (curator 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/participant_labels.tsv; no recording or curated metadata changed by this amendment.
-  - sourcedata/participant_labels.tsv: 7 new source-code -> BIDS-label rows added (8 -> 15); every existing mapping unchanged.
-  - sourcedata/figshare_1619641/ added through the enrichment original-file path: S9-S15 ZIP (189,852,513 bytes), CC BY 4.0, repository md5 verified, pipeline screen plus interim birth-date/person-name column and member-naming check (0 direct-identifier hits, COMPLETE coverage). The EEG added by modal1108 is preserved.
+1.0.25	2026-12-21
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
+  - Removed FactsProvenance sidecar blocks, scrubbed remaining internal paths/tokens and ellipsis placeholders in code/ and README, and aligned metadata.
 
-1.0.3
-  - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (added to this copy)'; dataset_description GeneratedBy entry for the conversion.
-1.0.2
-  - Subjects S9-S15 added (fix1108 lane, curator 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a duplicate of 1619640. Its 7 MATLAB files were downloaded, md5-verified, and converted with the same reader and settings (DataOrganization.txt identical to the S1-S8 one); subject labels continue (sub-09 to sub-15). The copy now holds all 15 subjects of the paper (was 8). sub-01 to sub-08 are unchanged.
-  - README (Source: second figshare item; Participants; Known gaps: sourcedata/ holds the S1-S8 release only), participants.tsv (15 rows) and dataset_description.json ReferencesAndLinks (doi:10.6084/m9.figshare.1619641) updated.
-1.0.1
-  - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
-  - code/ added: converter snapshot fc98802212, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.
-  - sourcedata/paper/ added: open-access PDF of the paper (licence CC-BY, see paper/LICENSE.txt).
-  - code/qc/ added: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
-  - code/processing/ added: config.py (MNE-BIDS-Pipeline-style settings for this dataset) and fnirs_pipeline.py: one command (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`) runs optical density, scalp-coupling index, TDDR, Beer-Lambert law, band-pass, epochs and evoked responses into derivatives/.
-  - Name changed to "Hybrid EEG-fNIRS brain-computer interface for multiple motor tasks (Buccino et al. 2016)" (was "EEG-fNIRShybrid SMR BCI data S1-S8").
+1.0.24	2026-12-20
+  - Aligned dataset Name and README H1 verbatim to primary Figshare source title (EEG-fNIRShybrid SMR BCI data S1-S8; companion S9-S15 cited in SourceDatasets).
 
-1.0.0
-  - Initial NEMAR BIDS deposit.
+1.0.23	2026-12-20
+  - Removed legacy participant-label crosswalk file, sanitized metadata references in code/, and verified monotonic CHANGES chronology.
+
+1.0.22	2026-12-20
+  - Verified exact per-recording channel counts, sampling rates, participant folders, and derivative directories in README Directory layout.
+
+1.0.21	2026-12-20
+  - Listed root task-*_events.json and exact participant folders in README Directory layout, sanitized conversion script comments and sourcedata/paper provenance notes, and dated historical CHANGES headers.
+
+1.0.20	2026-12-20
+  - Replaced LICENSE with official NEMAR CC-BY-4.0 text and normalized CHANGES headers.
+  - Replaced workstation paths in code/ with <PATH_TO_DATA>, aligned GeneratedBy converter names, and documented all 13 sourcedata/ provenance files and BIDS directory layout in README.
+
+1.0.19	2026-12-15
+  - Updated Name and README H1 to reflect combined S1-S8 and S9-S15 scope and listed both exact Figshare v1 DOIs in SourceDatasets.
+  - Reconciled README counts against the BIDS tree (15 participants, 15 SNIRF fNIRS recordings at 10.42 Hz with 68 channels each, and 15 BrainVision EEG recordings at 250 Hz with 21 channels each) and removed stale claims about omitted ZIP archives.
+  - Removed deprecated DatasetVersion key from dataset_description.json.
+
+1.0.18	2026-12-15
+  - Update metadata date.
+
+1.0.17	2026-12-06
+  - removed 2 redundant original source file(s) (2 x .zip) from the release tree.
+  - reworded 2 stale Name-change line(s) in CHANGES that named titles other than the current Name.
+  - removed 1 README sentence(s) that claim archives/documents are shipped although none is tracked.
+  - repaired false no-licence boilerplate for open SPDX licence.
+  - removed stale file references from code/conversion/metadata_overlay/README.
+  - updated wording in sourcedata/README.
+
+1.0.16	2026-12-02
+  - SourceDatasets DOI bare.
+  - README citation section.
+  - README licence/ethics status.
+  - README at-a-glance.
+  - removed 4 doc/image files.
+  - removed stale file reference sourcedata / paper / 10.1371_journal.pone.0146610.pdf from README.
+
+1.0.15	2026-11-29
+  - CHANGES rewritten in the BIDS layout: newest version first, one entry per version, each dated with the day it was first recorded in the repository history. No change description was removed.
+  - Name is "EEG-fNIRShybrid SMR BCI data S1-S8", the title of the upstream record (since 2026-11-20); the earlier entries that give another Name describe names no longer in use. README title set to match.
+  - Wording that described this copy as private or not for publication replaced with a plain statement of its source (CHANGES).
+  - Version and DatasetVersion in dataset_description.json set to 1.0.15.
+  - No data file changed.
+
+1.0.14	2026-11-28
+  - SNIRF files: unknown optode positions stored as NaN instead of placeholder numbers.
+  - No data value was changed; README and *_nirs.json sidecars document the above.
+
+1.0.13	2026-11-18
+  - sourcedata/LICENCE-source.txt: removed the note that this copy is private and not a redistribution; the licence of the source permits redistribution.
+
+1.0.12	2026-11-18
+  - Version 1.0.12 recorded in dataset_description.json; root LICENSE added (official CC-BY-4.0 text).
+
+1.0.11	2026-11-18
+  - README: the 'private copy, not for publication' wording replaced; the licence of the source permits redistribution; dataset_description.json: GeneratedBy no longer describes the conversion as made for a private copy.
+
+1.0.10	2026-11-17
+  - Removed the outdated README note saying that original files are not included under sourcedata/; signal data were not changed.
+
+1.0.9	2026-11-14
+  - Funding added: funders and grant numbers as printed in the associated paper (doi:10.1371/journal.pone.0146610).
+
+1.0.8	2026-11-14
+  - Intermediate title in an earlier revision, since superseded by the current Name: fNIRS and EEG during left and right arm raising and hand gripping for a hybrid BCI in healthy men (Buccino et al. 2016); GeneratedBy CodeURL now points to the conversion code kept.
+
+1.0.7	2026-11-13
+  - Paper-match notes: internal tool names and local paths removed; no fact, value or verdict changed.
+
+1.0.6	2026-11-08
+  - Paper/report match (the depositor 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 6005aa26e155; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification"; sourc.
+
+1.0.5	2026-11-08
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own legacy participant-label mapping table; no recording or curated m.
+
+1.0.4	2026-11-08
+  - Item12 follow-up (the depositor 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own legacy participant-label mapping table; no recording or curated m.
+
+1.0.3	2026-11-08
+  - Added EEG: data{1} of every S<k>.mat (15 subjects) under sub-*/eeg/ as BrainVision, unit decided from the data (recorded in code/modalities/eeg_report.json), events from the shared event matrix; code/modalities/ (converter and report); README section 'EEG (add.
+
+1.0.2	2026-11-08
+  - Subjects S9-S15 added (fix1108 lane, the depositor 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a d.
+
+1.0.1	2026-11-05
+  - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README); code/ added: converter sn.
+
+1.0.0	2026-11-05
+  - Initial NEMAR copy: BIDS-NIRS conversion of the public source release.
