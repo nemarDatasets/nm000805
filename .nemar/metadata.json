@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "enriched",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
-  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raising and hand gripping, plus rest) in a hybrid sensorimotor-rhythm brain-computer interface paradigm. The data were converted to BIDS from two Figshare releases (S1-S8 and S9-S15) and include BrainVision EEG at 250 Hz with 21 channels and SNIRF continuous-wave fNIRS at about 10.42 Hz with 34 optical channels at two wavelengths. About 6.2 hours of paired acquisition are provided.",
-  "methods_description": "EEG was recorded with a BioSignal Group microEEG (FCz reference, Fpz ground, Brain Products actiCAP) at 250 Hz, and fNIRS with a NIRx NIRScout 8-16 (34 channels, two wavelengths) simultaneously. Participants completed five blocks of 20 motor execution trials each (left arm, right arm, left hand grip, right hand grip, rest). The study was approved by the University of Houston IRB.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raising and hand gripping, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15), deposited by Alessio Buccino. The associated paper (Buccino, Keles and Omurtag, 2016, PLOS ONE) credits Hasan Keles and Abdulhakim Omurtag as co-authors. It provides BrainVision EEG at 250 Hz with 21 channels and SNIRF continuous-wave fNIRS at about 10.42 Hz with 34 optical channels at two wavelengths.",
+  "methods_description": "EEG was recorded with a BioSignal Group microEEG (250 Hz, FCz reference, Fpz ground, Brain Products actiCAP). fNIRS was acquired with a NIRx NIRScout 8-16 (34 channels, two wavelengths). Participants performed five blocks of 20 motor execution trials each: raising the left or right arm, gripping with the left or right hand, and rest.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -18,32 +18,32 @@
     },
     {
       "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH"
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
     },
     {
       "term": "Electroencephalography",
-      "subject_scheme": "MeSH"
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     },
     {
       "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH"
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
-      "term": "Psychomotor Performance",
-      "subject_scheme": "MeSH"
+      "term": "Motor Activity",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009043"
     },
     {
-      "term": "Hand Strength",
-      "subject_scheme": "MeSH"
+      "term": "hybrid BCI"
     },
     {
       "term": "motor execution"
     },
     {
       "term": "sensorimotor rhythm"
-    },
-    {
-      "term": "hybrid BCI"
     }
   ],
   "related_identifiers": [
@@ -101,5 +101,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "dbfb899e04701256f68acea549838bed3fc0ba8a69cd76d7c52ea366c5c2cdee"
+  "source_hash": "9f3a744ab0f0b1619a43d015119103c74e955711861c2e498fe125a043430a18"
 }
