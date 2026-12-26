@@ -18,7 +18,7 @@
   - Verified exact per-recording channel counts, sampling rates, participant folders, and derivative directories in README Directory layout.
 
 1.0.21	2026-12-20
-  - Listed root task-*_events.json and exact participant folders in README Directory layout, sanitized conversion script comments and sourcedata/paper provenance notes, and dated historical CHANGES headers.
+  - Listed root task-*_events.json and exact participant folders in README Directory layout, sanitized conversion script comments and paper provenance notes, and dated historical CHANGES headers.
 
 1.0.20	2026-12-20
   - Replaced LICENSE with official NEMAR CC-BY-4.0 text and normalized CHANGES headers.
@@ -38,7 +38,7 @@
   - removed 1 README sentence(s) that claim archives/documents are shipped although none is tracked.
   - repaired false no-licence boilerplate for open SPDX licence.
   - removed stale file references from code/conversion/metadata_overlay/README.
-  - updated wording in sourcedata/README.
+  - updated wording in the source-file notes.
 
 1.0.16	2026-12-02
   - SourceDatasets DOI bare.
@@ -96,7 +96,7 @@
   - Subjects S9-S15 added (fix1108 lane, the depositor 8 Nov 2026): the release is split over two figshare items by the same author with the same licence (CC BY 4.0): 1619640 (S1-S8) and 1619641 (S9-S15, doi:10.6084/m9.figshare.1619641), which the census had marked as a d.
 
 1.0.1	2026-11-05
-  - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README); code/ added: converter sn.
+  - sourcedata/ added: the original release files exactly as downloaded (1 files, 206,487,810 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes; code/ added: converter sn.
 
 1.0.0	2026-11-05
   - Initial NEMAR copy: BIDS-NIRS conversion of the public source release.
