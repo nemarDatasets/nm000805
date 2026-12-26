@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15`.
+Automated signal quality and feasibility summary for `EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)`.
 
 - **QC Status**: PASSED
 - **Modality**: EEG

@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "enriched",
-  "title": "EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15",
+  "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
   "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raises and hand grips, plus rest) for a hybrid sensorimotor-rhythm brain-computer interface. The data were originally released on Figshare by Buccino (S1-S8 and S9-S15) and are described in Buccino, Keles and Omurtag (2016), PLOS ONE (doi:10.1371/journal.pone.0146610); the BIDS metadata authorship follows the Figshare records, which list only Buccino, Alessio. Both releases are converted to BIDS, with BrainVision EEG (250 Hz, 21 channels) and SNIRF fNIRS (10.42 Hz, 34 optical channels at two wavelengths). The recordings total about 6.2 hours across five blocks of 20 trials per participant. Physical fNIRS optode coordinates are not available in the source data (NaN in SNIRF, n/a in the optode tables), and source/detector indices represent channel order only.",
   "methods_description": "EEG was acquired with a BioSignal Group microEEG (FCz reference, Fpz ground) using a Brain Products actiCAP at 250 Hz. fNIRS was acquired with a NIRx NIRScout 8-16 with 34 optical channels at two wavelengths, sampled at 10.42 Hz. Participants performed motor execution tasks (left or right arm raise, left or right hand grip, rest) in five blocks of 20 trials.",
   "license": "CC-BY-4.0",

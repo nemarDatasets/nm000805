@@ -1,4 +1,4 @@
-# EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15
+# EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)
 
 This BIDS conversion combines raw EEG and fNIRS recorded simultaneously from 15 healthy men during motor execution. It includes both modalities from all 15 MATLAB files across the two Figshare releases (eight participants and seven participants). Neither source ZIP archive, the MATLAB originals nor the paper PDF is included in the current tree.
 
@@ -9,6 +9,10 @@ This BIDS conversion combines raw EEG and fNIRS recorded simultaneously from 15 
 - Buccino, Keles and Omurtag (2016). [Hybrid EEG-fNIRS Asynchronous Brain-Computer Interface for Multiple Motor Tasks](https://doi.org/10.1371/journal.pone.0146610). *PLOS ONE*.
 
 Both Figshare records use the Creative Commons Attribution 4.0 International license (CC-BY-4.0). See LICENSE. Please cite both releases and the paper.
+
+## Directory layout
+
+The root contains the dataset description, license, change history, participant table and dictionary, and task event dictionary. Each of the 15 `sub-*` folders has an `eeg/` directory with a BrainVision triplet and a `nirs/` directory with a SNIRF recording. Both contain recording sidecars, channel tables and event tables. The fNIRS folders also contain optode tables and coordinate system descriptions.
 
 ## Recordings
 

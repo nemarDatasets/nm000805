@@ -41,7 +41,7 @@
   "wl1 = 760 nm and wl2 = 850 nm: the release names the arrays 'wavelength 1' / 'wavelength 2' and the paper lists 760 then 850 nm; NIRx NIRScout stores wavelength 1 = 760 nm in its .wl1 files; the mapping itself is not written in the release (reviewer to confirm)",
   "34 channel labels (Fc3A, Fc1A, Fc3L ...) but no source/detector pairs in the release: source/detector indices are the channel numbers 1-34, labels kept in the conversion notes"
  ],
- "name": "EEG-fNIRS hybrid SMR BCI data S1-S8 and S9-S15",
+ "name": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)",
  "extra_files": [
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S9.mat",
   "../1619641/EEG-fNIRS hybrid SMR BCI data S9-S15.zip!EEG-fNIRS hybrid SMR BCI data S9-S15/S10.mat",
