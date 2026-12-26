@@ -1,3 +1,5 @@
+1.0.32 2026-12-26
+	- Clarified in README.md that Name/H1 uses the exact upstream Figshare part-2 title (`S9-S15`, 10.6084/m9.figshare.1619641.v1) while this dataset combines both S1-S8 (1619640.v1) and S9-S15 (1619641.v1) for 15 subjects total.
 1.0.31	2026-12-26
   - Name is "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2)". Clarified the archive exclusions in README.md and condensed earlier release notes.
 

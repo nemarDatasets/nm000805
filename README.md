@@ -1,5 +1,7 @@
 # EEG-fNIRS hybrid SMR BCI data S9-S15
 
+Note on dataset title: The dataset Name and README H1 use the exact upstream Figshare record title for part 2 (`EEG-fNIRS hybrid SMR BCI data S9-S15`, DOI 10.6084/m9.figshare.1619641.v1) for automated provenance matching. This NEMAR dataset combines BOTH upstream records — S1-S8 (DOI 10.6084/m9.figshare.1619640.v1) and S9-S15 (DOI 10.6084/m9.figshare.1619641.v1) — for 15 subjects total.
+
 This BIDS conversion combines raw EEG and fNIRS recorded simultaneously from 15 healthy men during motor execution. It includes both modalities from all 15 MATLAB files across the two Figshare releases (eight participants and seven participants). The conversion excludes both source ZIP archives, all 15 MATLAB originals and the paper PDF.
 
 ## Source
