@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) – motor execution in 15 healthy men",
-  "description": "Simultaneous raw EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (left/right arm raise and left/right hand grip) for a hybrid sensorimotor-rhythm brain-computer interface. The BIDS conversion combines two Figshare releases (S1-S8 and S9-S15) and provides 21-channel EEG at 250 Hz and 34-channel (68 signal) continuous-wave fNIRS at 10.42 Hz per participant, with event tables for each modality.",
-  "methods_description": "EEG was recorded with a BioSignal Group microEEG (FCz reference, Fpz ground, Brain Products actiCAP) at 250 Hz with 21 channels. fNIRS was acquired with a NIRx NIRScout 8-16 using 12 sources and 12 detectors, giving 34 optical channels at two wavelengths (760 and 850 nm) sampled at 10.42 Hz. Participants completed five blocks of 20 trials each of motor execution tasks.",
+  "description": "Simultaneous EEG and fNIRS recordings from 15 healthy men performing motor execution tasks (arm raising and hand gripping, left and right, plus rest) for sensorimotor-rhythm brain-computer interface research. The dataset merges two Figshare releases (S1-S8 and S9-S15), both deposited by Alessio Buccino, and is organized in BIDS with BrainVision EEG (21 channels, 250 Hz) and SNIRF fNIRS (34 channels at two wavelengths, 10.42 Hz). It comprises about 6.2 hours of simultaneous acquisition across five blocks of 20 trials per participant. The associated data paper (Buccino, Keles and Omurtag, 2016, PLOS ONE, doi:10.1371/journal.pone.0146610) is co-authored by Hasan Omurtag and Hasan Onur Keles. The BIDS author list names only the Figshare depositor, so please cite the paper alongside both Figshare records.",
+  "methods_description": "EEG was recorded with a BioSignal Group microEEG using a Brain Products actiCAP, FCz reference and Fpz ground. fNIRS was acquired with a NIRx NIRScout 8-16 with 34 optical channels at two wavelengths. Participants performed five blocks of 20 motor execution trials (left/right arm raise, left/right hand grip, rest). Written informed consent was obtained and the IRB at University of Houston approved the study.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,7 +17,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Brain-Computer Interfaces",
+      "term": "Electroencephalography",
       "subject_scheme": "MeSH"
     },
     {
@@ -25,7 +25,7 @@
       "subject_scheme": "MeSH"
     },
     {
-      "term": "Electroencephalography",
+      "term": "Brain-Computer Interfaces",
       "subject_scheme": "MeSH"
     },
     {
@@ -81,7 +81,7 @@
     "nirs"
   ],
   "sizes": [
-    "1.06 GB (49 files)"
+    "577 MB (31 files)"
   ],
   "formats": [
     ".eeg",
@@ -97,5 +97,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "a1d4eaad0ef4f18153531dc47b1fece237aa3210d9ee43ae36045d3c16bcb8da"
+  "source_hash": "0f7337d87ced4e1fe08cb2b393d343a7ce7574e3cf7f18d5ea24382691edcd7e"
 }
