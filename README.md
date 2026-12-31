@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000805-blue)](https://doi.org/10.82901/nemar.nm000805)
+
 # EEG-fNIRShybrid SMR BCI data S1-S8 and S9-S15 (parts 1 and 2) – motor execution in 15 healthy men
 
 This BIDS conversion combines raw EEG and fNIRS recorded simultaneously from 15 healthy men during motor execution. It includes both modalities from all 15 MATLAB files across the two Figshare releases (eight participants and seven participants). The two source ZIP archives, 15 MATLAB originals and both copies of `DataOrganization.txt` are excluded. The paper is linked below.
